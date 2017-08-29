@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace Composable.Tests.Testing.Threading
 {
-    [TestFixture] public class ResourceAccessGuard_ExclusiveAccessResourceguard_specification
+    [TestFixture] public class ResourceAccessGuard_ExclusiveAccessResourceGuard_specification
     {
         [Test] public void When_one_thread_has_ExclusiveLock_other_thread_is_blocked_until_first_thread_disposes_lock()
         {
