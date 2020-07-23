@@ -1,6 +1,6 @@
 ﻿using System.Threading;
 
-namespace Composable.System.Threading
+namespace Composable.SystemCE.Reflection.Threading
 {
     static class ThreadExtensions
     {

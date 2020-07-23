@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Composable.System
+namespace Composable.SystemCE
 {
     class OptimizedLazy<TValue> where TValue : class
     {

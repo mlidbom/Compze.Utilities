@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Threading;
-using System.Threading.Tasks;
-using Composable.System.Collections;
-using Composable.System.Threading.ResourceAccess;
+using Composable.SystemCE.Collections;
+using Composable.SystemCE.Reflection.Threading.ResourceAccess;
 using JetBrains.Annotations;
 
-namespace Composable.System.Threading
+namespace Composable.SystemCE.Reflection.Threading
 {
     class MachineWideSingleThreaded
     {

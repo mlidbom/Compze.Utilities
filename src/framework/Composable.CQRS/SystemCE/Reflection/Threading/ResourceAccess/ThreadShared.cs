@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Threading;
-using Composable.System.Reflection;
 using JetBrains.Annotations;
 
-namespace Composable.System.Threading.ResourceAccess
+namespace Composable.SystemCE.Reflection.Threading.ResourceAccess
 {
     interface IThreadShared<out TResource>
     {
