@@ -2,19 +2,17 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Compze.SystemCE.LinqCE;
-using Compze.SystemCE.ThreadingCE.TasksCE;
 
 namespace Compze.SystemCE.ThreadingCE;
 
 static class ThreadPoolCE
 {
-   const string FakeTaskName = $"{nameof(ThreadPoolCE)}_{nameof(TryToEnsureSufficientIdleThreadsToRunTasksConcurrently)}";
    internal static void TryToEnsureSufficientIdleThreadsToRunTasksConcurrently(int threadCount)
    {
       for(var tries = 1; Idle <= threadCount && tries < 5; tries++)
       {
          var waitForAllThreadsToStart = new CountdownEvent(threadCount);
-         Task.WaitAll(1.Through(threadCount).Select(_ => TaskCE.Run(FakeTaskName, () =>
+         Task.WaitAll(1.Through(threadCount).Select(_ => Task.Run(() =>
          {
             waitForAllThreadsToStart.Signal(1);
             waitForAllThreadsToStart.Wait();

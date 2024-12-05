@@ -6,7 +6,7 @@ namespace Compze.Testing.Threading;
 
 interface IThreadGateVisitor
 {
-   Unit AwaitPassThrough();
+   void AwaitPassThrough();
 }
 
 interface IThreadGate : IThreadGateVisitor
@@ -24,12 +24,12 @@ interface IThreadGate : IThreadGateVisitor
    IThreadGate SetPostPassThroughAction(Action<ThreadSnapshot> action);
    IThreadGate SetPassThroughAction(Action<ThreadSnapshot> action);
 
-   Action<ThreadSnapshot> PassThroughAction { get; }
-
    ///<summary>Blocks until the gate is in a state which satisfies <see cref="condition"/> and then while owning the lock executes <see cref="action"/></summary>
    IThreadGate ExecuteWithExclusiveLockWhen(TimeSpan timeout, Func<bool> condition, Action action);
 
    bool TryAwait(TimeSpan timeout, Func<bool> condition);
+
+   Action<ThreadSnapshot> PassThroughAction { get; }
 
    bool IsOpen { get; }
    long Queued { get; }
