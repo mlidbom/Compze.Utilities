@@ -40,15 +40,9 @@ public class PluggableComponentsTestCase : XunitTestCase
                                                    ExceptionAggregator aggregator,
                                                    CancellationTokenSource cancellationTokenSource)
    {
-      TestContext.Current.Value = new TestContextData(_combination, TestMethod);
-      try
-      {
-         return await base.RunAsync(diagnosticMessageSink, messageBus, constructorArguments, aggregator, cancellationTokenSource);
-      }
-      finally
-      {
-         TestContext.Current.Value = null;
-      }
+      return await TestContext.RunTestInContextAsync(
+         new TestContextData(_combination, TestMethod),
+         () => base.RunAsync(diagnosticMessageSink, messageBus, constructorArguments, aggregator, cancellationTokenSource));
    }
 
    public override void Serialize(IXunitSerializationInfo data)
