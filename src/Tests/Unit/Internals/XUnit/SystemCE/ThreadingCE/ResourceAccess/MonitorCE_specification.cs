@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -6,19 +7,21 @@ using Compze.Tests.Infrastructure;
 using FluentAssertions;
 using FluentAssertions.Extensions;
 using NCrunch.Framework;
-using NUnit.Framework;
+using Xunit;
 using static FluentAssertions.FluentActions;
-using Compze.Tests.Infrastructure.NUnit;
+using Compze.Tests.Infrastructure.XUnit;
+using Compze.Tests.Infrastructure.XUnit.TestFrameworkExtensions;
 using Compze.Utilities.Threading.ResourceAccess;
 using Compze.Utilities.Threading.TasksCE;
 
 // ReSharper disable AccessToDisposedClosure
 
-namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
+namespace Compze.Tests.Unit.Internals.XUnit.SystemCE.ThreadingCE.ResourceAccess;
 
-[TestFixture] public class MonitorCE_specification : NUnitTestBase
+[Collection(nameof(NonParallelCollection))]
+public class MonitorCE_specification : XUnitTestBase
 {
-   [Test] public void When_one_thread_has_UpdateLock_other_thread_is_blocked_until_first_thread_disposes_lock_()
+   [XFact] public void When_one_thread_has_UpdateLock_other_thread_is_blocked_until_first_thread_disposes_lock_()
    {
       var monitor = MonitorCE.WithTimeout(1.Seconds());
 
@@ -26,7 +29,7 @@ namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
 
       using var otherThreadIsWaitingForLock = new ManualResetEventSlim(false);
       using var otherThreadGotLock = new ManualResetEventSlim(false);
-      var otherThreadTask = Task.Run(() =>
+      var otherThreadTask = TaskCE.Run(() =>
       {
          otherThreadIsWaitingForLock.Set();
          using(monitor.TakeUpdateLock())
@@ -44,30 +47,29 @@ namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
       Task.WaitAll(otherThreadTask);
    }
 
-   [Test] public void Owning_thread_can_reenter_the_lock_and_the_lock_is_only_exited_when_releasing_the_outermost_lock()
+   [XFact] public void Owning_thread_can_reenter_the_lock_and_the_lock_is_only_exited_when_releasing_the_outermost_lock()
    {
       var monitor = MonitorCE.WithTimeout(1.Seconds());
-
       using(monitor.TakeUpdateLock())
       {
          using(monitor.TakeUpdateLock()) {}
 
-         Invoking(() => Task.Run(() => monitor.TakeUpdateLock(timeout: 10.Milliseconds())).Wait())
-                                       .Should().Throw<Exception>();
+         Invoking(() => TaskCE.Run(() => monitor.TakeUpdateLock(timeout: 100.Milliseconds())).Wait())
+           .Should().Throw<Exception>();
       }
 
-      TaskCE.RunPrioritized(() => monitor.TakeUpdateLock(timeout: 0.Milliseconds())).Wait();
+      TaskCE.Run(() => monitor.TakeUpdateLock(timeout: 0.Milliseconds())).Wait();
    }
 
-   [TestFixture] public class An_exception_is_thrown_by_EnterUpdateLock_if_lock_is_not_acquired_within_timeout : NUnitTestBase
+   public class An_exception_is_thrown_by_EnterUpdateLock_if_lock_is_not_acquired_within_timeout : XUnitTestBase
    {
-      [Test, EnableRdi(false)] public void Exception_is_ObjectLockTimedOutException() =>
+      [XFact, EnableRdi(false)] public void Exception_is_ObjectLockTimedOutException() =>
          RunScenario(ownerThreadBlockTime: 20.Milliseconds(), timeToWaitForStackTrace: 5.Seconds(), monitorTimeout: 10.Milliseconds()).Should().BeOfType<EnterLockTimeoutException>();
 
-      [Test, EnableRdi(false)] public void If_owner_thread_blocks_for_less_than_fetchStackTraceTimeout_Exception_contains_owning_threads_stack_trace() =>
+      [XFact, EnableRdi(false)] public void If_owner_thread_blocks_for_less_than_fetchStackTraceTimeout_Exception_contains_owning_threads_stack_trace() =>
          RunScenario(ownerThreadBlockTime: 20.Milliseconds(), timeToWaitForStackTrace: 5.Seconds(), monitorTimeout: 5.Milliseconds()).Message.Should().Contain(nameof(DisposeInMethodSoItWillBeInTheCapturedCallStack));
 
-      [Test] public void If_owner_thread_blocks_for_more_than_fetchStackTraceTimeout_Exception_does_not_contain_owning_threads_stack_trace() =>
+      [XFact] public void If_owner_thread_blocks_for_more_than_fetchStackTraceTimeout_Exception_does_not_contain_owning_threads_stack_trace() =>
          RunScenario(ownerThreadBlockTime: 60.Milliseconds(), timeToWaitForStackTrace: 1.Milliseconds(), monitorTimeout: 5.Milliseconds()).Message.Should().NotContain(nameof(DisposeInMethodSoItWillBeInTheCapturedCallStack));
 
       internal static void DisposeInMethodSoItWillBeInTheCapturedCallStack(IDisposable disposable) => disposable.Dispose();
@@ -83,7 +85,7 @@ namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
          var threadOneHasTakenUpdateLock = new ManualResetEvent(false);
          var threadTwoIsAboutToTryToEnterUpdateLock = new ManualResetEvent(false);
 
-         TaskCE.RunPrioritized(() =>
+         TaskCE.Run(() =>
          {
             var @lock = monitor.TakeUpdateLock();
             threadOneHasTakenUpdateLock.Set();
@@ -94,13 +96,12 @@ namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
 
          threadOneHasTakenUpdateLock.WaitOne();
 
-         var thrownException = Invoking(
-                                         () => TaskCE.RunPrioritized(() =>
-                                                    {
-                                                       threadTwoIsAboutToTryToEnterUpdateLock.Set();
-                                                       monitor.TakeUpdateLock();
-                                                    })
-                                                   .Wait())
+         var thrownException = Invoking(() => TaskCE.Run(() =>
+                                                     {
+                                                        threadTwoIsAboutToTryToEnterUpdateLock.Set();
+                                                        monitor.TakeUpdateLock();
+                                                     })
+                                                    .Wait())
                               .Should().Throw<AggregateException>()
                               .Which.InnerExceptions.Single();
 
