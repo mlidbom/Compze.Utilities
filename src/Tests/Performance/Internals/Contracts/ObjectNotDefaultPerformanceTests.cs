@@ -6,19 +6,18 @@ using Compze.Tests.Infrastructure.XUnit.TestFrameworkExtensions;
 using Compze.Utilities.SystemCE;
 using Assert = Compze.Utilities.Contracts.Assert;
 
-namespace Compze.Tests.Performance.Internals.XUnit.Contracts;
+namespace Compze.Tests.Performance.Internals.Contracts;
 
 [Performance]
-public class NotNullOrDefaultPerformanceTests : UniversalTestBase
+public class ObjectNotDefaultPerformanceTests : UniversalTestBase
 {
-   [XF] public void Should_run_10_000_tests_in_2_Millisecond()
+   [XF] public void Should_run_10_000_tests_in_1_Millisecond()
    {
-      int? notNullOrDefault = 1;
+      const int one = 1;
 
       TimeAsserter.Execute(
-         action: () => Assert.Argument.NotNullOrDefault(notNullOrDefault),
+         action: () => Assert.Argument.NotDefault(one),
          iterations: 10_000,
-         maxTotal: 2.Milliseconds().EnvMultiply(instrumented: 6.0)
-      );
+         maxTotal: 1.Milliseconds().EnvMultiply(instrumented: 6));
    }
 }
