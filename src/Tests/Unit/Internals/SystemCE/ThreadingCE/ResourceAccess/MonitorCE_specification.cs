@@ -14,7 +14,7 @@ using Compze.Utilities.Threading.TasksCE;
 
 // ReSharper disable AccessToDisposedClosure
 
-namespace Compze.Tests.Unit.Internals.XUnit.SystemCE.ThreadingCE.ResourceAccess;
+namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.ResourceAccess;
 
 [Collection(nameof(NonParallelCollection))]
 public class MonitorCE_specification : XUnitTestBase

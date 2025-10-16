@@ -12,7 +12,7 @@ using static FluentAssertions.FluentActions;
 // ReSharper disable InconsistentNaming
 // ReSharper disable AccessToDisposedClosure
 
-namespace Compze.Tests.Unit.Internals.XUnit.Testing.Threading;
+namespace Compze.Tests.Unit.Internals.Testing.Threading;
 
 public class Given_a_locked_ThreadGate : XUnitTestBase
 {

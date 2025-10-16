@@ -7,7 +7,7 @@ using Compze.Tests.Infrastructure.XUnit;
 using Compze.Tests.Infrastructure.XUnit.TestFrameworkExtensions;
 using Compze.Utilities.Threading.TasksCE;
 
-namespace Compze.Tests.Unit.Internals.XUnit.SystemCE.ThreadingCE.TasksCE;
+namespace Compze.Tests.Unit.Internals.SystemCE.ThreadingCE.TasksCE;
 
 public class TaskCEExceptionsTests : XUnitTestBase
 {
