@@ -1,16 +1,17 @@
-
 using Compze.Tessaging.Hosting.Testing;
 using Compze.Tessaging.Hosting.Testing.Performance;
+using Compze.Tests.Infrastructure;
+using Compze.Tests.Infrastructure.XUnit;
+using Compze.Tests.Infrastructure.XUnit.TestFrameworkExtensions;
 using Compze.Utilities.SystemCE;
-using NUnit.Framework;
 using Assert = Compze.Utilities.Contracts.Assert;
-using Compze.Tests.Infrastructure.NUnit;
 
-namespace Compze.Tests.Performance.Internals.Contracts;
+namespace Compze.Tests.Performance.Internals.XUnit.Contracts;
 
-[TestFixture] public class NotNullOrDefaultPerformanceTests : NUnitTestBase
+[Performance]
+public class NotNullOrDefaultPerformanceTests : UniversalTestBase
 {
-   [Test] public void Should_run_10_000_tests_in_2_Millisecond()
+   [XF] public void Should_run_10_000_tests_in_2_Millisecond()
    {
       int? notNullOrDefault = 1;
 
