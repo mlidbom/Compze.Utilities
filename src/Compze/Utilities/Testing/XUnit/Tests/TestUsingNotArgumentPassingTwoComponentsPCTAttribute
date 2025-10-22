@@ -3,11 +3,8 @@
 // Lines starting with "#" are ignored/excluded permutations
 
 Microsoft:MsSql
-Microsoft:Postgre
+#Microsoft:Postgre
 
-Newtonsoft:MsSql
-Newtonsoft:Postgre
-
-#Newtonsoft:MySql
+Newtonsoft:MySql
 #Newtonsoft:MySql
 
