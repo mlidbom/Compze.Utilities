@@ -1,15 +1,15 @@
-using Xunit;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Xunit.Internal;
 using Xunit.Sdk;
 using Xunit.v3;
 
-namespace Compze.Utilities.Testing.XUnit.ComponentPermutations;
+namespace Compze.Utilities.Testing.XUnit.ComponentCombinations;
 
-#pragma warning disable CA1812
-class PluggableComponentsTheoryDiscoverer : TheoryDiscoverer
+class ComponentCombinationsTheoryDiscoverer : TheoryDiscoverer
 {
-#pragma warning restore CA1812
-
    public override async ValueTask<IReadOnlyCollection<IXunitTestCase>> Discover(
       ITestFrameworkDiscoveryOptions discoveryOptions,
       IXunitTestMethod testMethod,
@@ -20,14 +20,17 @@ class PluggableComponentsTheoryDiscoverer : TheoryDiscoverer
 
       var baseCases = await base.Discover(discoveryOptions, testMethod, factAttribute);
 
+      var pctAttribute = (ComponentCombinationsTheoryAttribute)factAttribute;
+
       var testCases = baseCases.Select(testCaseInterface =>
                                 {
                                    // This ensures ExecutionErrorTestCase and other special cases are preserved
                                    if(testCaseInterface is not XunitTestCase xunitTestCase)
                                       return testCaseInterface;
 
-                                   return new PluggableComponentsTestCase(
-                                      xunitTestCase,
+                                   return new ComponentCombinationTestCase(
+                                      testCase: xunitTestCase,
+                                      useTestMethodArguments: pctAttribute.UseTestMethodArgument,
                                       traits: testMethod.Traits.ToReadWrite(StringComparer.OrdinalIgnoreCase)
                                    );
                                 })
