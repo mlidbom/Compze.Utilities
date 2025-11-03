@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Compze.Utilities.Threading.TasksCE;
+using Compze.Utilities.SystemCE.ThreadingCE.TasksCE;
 
-namespace Compze.Utilities.Threading.Testing;
+namespace Compze.Utilities.SystemCE.ThreadingCE.Testing;
 
 ///<summary>
 /// Runs and monitors tasks on background threads.

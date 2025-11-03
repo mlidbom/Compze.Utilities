@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-namespace Compze.Utilities.Threading.TasksCE;
+namespace Compze.Utilities.SystemCE.ThreadingCE.TasksCE;
 
 [SuppressMessage("ReSharper", "InconsistentNaming")]
 public static class ConfigureAwaitCE

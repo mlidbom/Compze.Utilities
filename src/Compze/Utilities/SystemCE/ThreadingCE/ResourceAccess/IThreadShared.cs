@@ -2,7 +2,7 @@ using System;
 using Compze.Utilities.Functional;
 using Compze.Utilities.SystemCE.ActionFuncHarmonization;
 
-namespace Compze.Utilities.Threading.ResourceAccess;
+namespace Compze.Utilities.SystemCE.ThreadingCE.ResourceAccess;
 
 public interface IThreadShared
 {

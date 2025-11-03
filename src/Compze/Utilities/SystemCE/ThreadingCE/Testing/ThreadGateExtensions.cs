@@ -2,10 +2,10 @@ using System;
 using System.Threading.Tasks;
 using System.Transactions;
 using Compze.Utilities.Contracts;
+using Compze.Utilities.SystemCE.ThreadingCE.TasksCE;
 using Compze.Utilities.SystemCE.TransactionsCE.Testing;
-using Compze.Utilities.Threading.TasksCE;
 
-namespace Compze.Utilities.Threading.Testing;
+namespace Compze.Utilities.SystemCE.ThreadingCE.Testing;
 
 public static class ThreadGateExtensions
 {

@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace Compze.Utilities.Threading;
+namespace Compze.Utilities.SystemCE.ThreadingCE;
 
 static class ThreadCE
 {

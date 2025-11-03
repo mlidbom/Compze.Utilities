@@ -1,7 +1,7 @@
 using System;
 using Compze.Utilities.Contracts;
 
-namespace Compze.Utilities.Threading.Testing;
+namespace Compze.Utilities.SystemCE.ThreadingCE.Testing;
 
 public static class GatedCodeSectionExtensions
 {

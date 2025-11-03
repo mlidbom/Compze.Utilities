@@ -1,6 +1,6 @@
 using System;
 
-namespace Compze.Utilities.Threading.ResourceAccess;
+namespace Compze.Utilities.SystemCE.ThreadingCE.ResourceAccess;
 
 class AwaitingConditionTimeoutException : Exception
 {

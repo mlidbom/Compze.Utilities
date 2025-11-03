@@ -1,7 +1,7 @@
 using System;
 using System.Transactions;
 
-namespace Compze.Utilities.Threading.Testing;
+namespace Compze.Utilities.SystemCE.ThreadingCE.Testing;
 
 public class TransactionSnapshot(Transaction transaction)
 {
