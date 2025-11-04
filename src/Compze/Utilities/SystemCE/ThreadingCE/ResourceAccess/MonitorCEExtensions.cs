@@ -1,7 +1,7 @@
 using System;
 using Compze.Utilities.Contracts;
 
-namespace Compze.Utilities.Threading.ResourceAccess;
+namespace Compze.Utilities.SystemCE.ThreadingCE.ResourceAccess;
 
 static class MonitorCEExtensions
 {

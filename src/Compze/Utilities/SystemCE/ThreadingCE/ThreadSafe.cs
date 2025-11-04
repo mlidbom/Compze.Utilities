@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Compze.Utilities.Threading;
+namespace Compze.Utilities.SystemCE.ThreadingCE;
 
 static class OnlyWithinLocksThreadingHelpers
 {

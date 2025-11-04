@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace Compze.Utilities.Threading.ResourceAccess;
+namespace Compze.Utilities.SystemCE.ThreadingCE.ResourceAccess;
 
 class EnterLockTimeoutException : Exception
 {

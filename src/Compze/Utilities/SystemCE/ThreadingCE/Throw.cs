@@ -1,7 +1,7 @@
 using System;
 using Compze.Utilities.Functional;
 
-namespace Compze.Utilities.Threading;
+namespace Compze.Utilities.SystemCE.ThreadingCE;
 
 static class Throw<TException> where TException : Exception, new()
 {

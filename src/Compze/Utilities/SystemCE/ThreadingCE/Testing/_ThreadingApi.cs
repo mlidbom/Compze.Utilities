@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Compze.Utilities.Functional;
 
-namespace Compze.Utilities.Threading.Testing;
+namespace Compze.Utilities.SystemCE.ThreadingCE.Testing;
 
 public interface IThreadGateVisitor
 {
