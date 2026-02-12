@@ -9,7 +9,7 @@
      <AdditionalFiles Include="config.nsdepcop" />
    </ItemGroup>
    <ItemGroup>
-     <ProjectReference Include="..\..\Compze.Utilities.csproj" />
+     <ProjectReference Include="..\Compze.Utilities\Compze.Utilities.csproj" />
    </ItemGroup>
 
 	<ItemGroup>
