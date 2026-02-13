@@ -15,7 +15,7 @@
    </ItemGroup>
    <Import Project="..\..\CircularLibraryDependencySourceRewriter\src\CircularLibraryDependencySourceRewriter\CircularLibraryDependencySourceRewriter.targets" />
    <PropertyGroup>
-      <InternalizeSourceFrom>..\Compze.Utilities</InternalizeSourceFrom>
+      <InternalizeSourceFrom>..\Compze.Utilities.SystemCE;..\Compze.Utilities.SystemCE.ThreadingCE;..\Compze.Utilities.Functional</InternalizeSourceFrom>
       <InternalizeSourceTo>$(MSBuildProjectDirectory)\InternalizedSource</InternalizeSourceTo>
    </PropertyGroup>
 </Project>
