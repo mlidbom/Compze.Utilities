@@ -13,7 +13,7 @@ public static class AsFunc_from_async_Action
       {
          var executed = false;
          Func<Task> action = async () => { await Task.Yield(); executed = true; };
-         var result = await action.ToFunc()();
+         var result = await action.ToAsyncFunc()();
          executed.Must().BeTrue();
          result.Must().Be(unit.Value);
       }
@@ -25,7 +25,7 @@ public static class AsFunc_from_async_Action
       {
          var captured = "";
          Func<string, Task> action = async s => { await Task.Yield(); captured = s; };
-         var result = await action.ToFunc()("hello");
+         var result = await action.ToAsyncFunc()("hello");
          captured.Must().Be("hello");
          result.Must().Be(unit.Value);
       }
@@ -38,7 +38,7 @@ public static class AsFunc_from_async_Action
          var capturedA = "";
          var capturedB = 0;
          Func<string, int, Task> action = async (s, i) => { await Task.Yield(); capturedA = s; capturedB = i; };
-         var result = await action.ToFunc()("hello", 42);
+         var result = await action.ToAsyncFunc()("hello", 42);
          capturedA.Must().Be("hello");
          capturedB.Must().Be(42);
          result.Must().Be(unit.Value);
