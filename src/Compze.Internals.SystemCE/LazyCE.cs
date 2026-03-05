@@ -1,6 +1,6 @@
 using Compze.Threading.ResourceAccess;
 
-namespace Compze.Utilities.SystemCE;
+namespace Compze.Internals.SystemCE;
 
 public class LazyCE<TValue>(Func<TValue> factory)
    where TValue : class
