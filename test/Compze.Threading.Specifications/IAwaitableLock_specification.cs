@@ -2,8 +2,8 @@ using Compze.Internals.SystemCE;
 using Compze.Internals.SystemCE.Core.ThreadingCE.TasksCE;
 using Compze.Must;
 using Compze.Tests.Infrastructure;
+using Compze.Threading.Exceptions;
 using Compze.Threading.ResourceAccess;
-using Compze.Threading.ResourceAccess.Exceptions;
 using Compze.Threading.Specifications.TestInfrastructure;
 using Compze.Threading.Testing;
 using Compze.xUnitBDD;
@@ -20,7 +20,7 @@ public class IAwaitableLock_specification : UniversalTestBase
 {
    [XF] public void When_one_thread_has_UpdateLock_other_thread_is_blocked_until_first_thread_disposes_lock_()
    {
-      var monitor = IAwaitableLock.New(LockTimeout.Seconds(30));
+      var monitor = IAwaitableMonitor.New(LockTimeout.Seconds(30));
       var insideLockSection = GatedCodeSection.Closed(WaitTimeout.Seconds(30), "insideLock");
 
       using var runner = TestingTaskRunner.WithTimeout(30.Seconds());
@@ -35,7 +35,7 @@ public class IAwaitableLock_specification : UniversalTestBase
 
    [XF] public void Owning_thread_can_reenter_the_lock_and_the_lock_is_only_exited_when_releasing_the_outermost_lock()
    {
-      var monitor = IAwaitableLock.New(LockTimeout.Seconds(1));
+      var monitor = IAwaitableMonitor.New(LockTimeout.Seconds(1));
       using(monitor.TakeUpdateLock())
       {
          using(monitor.TakeUpdateLock()) {}
@@ -51,13 +51,13 @@ public class IAwaitableLock_specification : UniversalTestBase
    {
       [XF] public void defaults_to_LockTimeout_Default_when_no_timeout_is_specified()
       {
-         var @lock = IAwaitableLock.New();
+         var @lock = IAwaitableMonitor.New();
          @lock.LockTimeout.Must().Be(LockTimeout.Default);
       }
 
       [XF] public void returns_the_timeout_specified_at_creation()
       {
-         var @lock = IAwaitableLock.New(lockTimeout: LockTimeout.Seconds(7));
+         var @lock = IAwaitableMonitor.New(lockTimeout: LockTimeout.Seconds(7));
          @lock.LockTimeout.Must().Be(LockTimeout.Seconds(7));
       }
    }
@@ -66,20 +66,20 @@ public class IAwaitableLock_specification : UniversalTestBase
    {
       [XF] public void defaults_to_WaitTimeout_Default_when_no_timeout_is_specified()
       {
-         var @lock = IAwaitableLock.New();
+         var @lock = IAwaitableMonitor.New();
          @lock.WaitTimeout.Must().Be(WaitTimeout.Default);
       }
 
       [XF] public void returns_the_timeout_specified_at_creation()
       {
-         var @lock = IAwaitableLock.New(waitTimeout: WaitTimeout.Seconds(7));
+         var @lock = IAwaitableMonitor.New(waitTimeout: WaitTimeout.Seconds(7));
          @lock.WaitTimeout.Must().Be(WaitTimeout.Seconds(7));
       }
    }
 
    public class When_a_thread_waiting_in_TakeUpdateLockWhen_is_interrupted : IAwaitableLock_specification
    {
-      readonly IAwaitableLock _lock = IAwaitableLock.New(LockTimeout.Seconds(30));
+      readonly IAwaitableMonitor _lock = IAwaitableMonitor.New(LockTimeout.Seconds(30));
       readonly ManualResetEventSlim _threadIsWaiting = new(false);
       readonly ManualResetEventSlim _threadCompleted = new(false);
       Exception? _thrownException;
@@ -136,7 +136,7 @@ public class IAwaitableLock_specification : UniversalTestBase
 
       static Exception RunScenario(TimeSpan ownerThreadBlockTime, LockTimeout monitorTimeout, WaitTimeout? timeToWaitForStackTrace = null)
       {
-         var monitor = IAwaitableLock.New(monitorTimeout);
+         var monitor = IAwaitableMonitor.New(monitorTimeout);
          if(timeToWaitForStackTrace.HasValue)
          {
 #pragma warning disable CS0618 // Type or member is obsolete
