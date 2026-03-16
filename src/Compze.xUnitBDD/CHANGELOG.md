@@ -1,7 +1,9 @@
 # Changelog
 
-All notable changes to Compze.xUnitMatrix will be documented in this file.
+All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## TODO
+## 0.5.0-beta
+
+-Initial release
