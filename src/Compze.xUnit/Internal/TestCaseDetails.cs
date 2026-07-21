@@ -1,6 +1,6 @@
 using Xunit.v3;
 
-namespace Compze.xUnit;
+namespace Compze.xUnit.Internal;
 
 // ReSharper disable PrimaryConstructorParameterCaptureDisallowed
 class TestCaseDetails(

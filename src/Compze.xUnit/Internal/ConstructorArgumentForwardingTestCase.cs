@@ -1,6 +1,6 @@
 using Xunit.v3;
 
-namespace Compze.xUnit;
+namespace Compze.xUnit.Internal;
 
 /// <summary>
 /// The purpose of this class is just to act as a go-between so that

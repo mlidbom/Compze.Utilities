@@ -1,7 +1,8 @@
 using Compze.xUnit;
 using Xunit.v3;
+using Compze.xUnit.Internal;
 
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix.Private;
 
 class ArgumentDiscardingTestCase : ConstructorArgumentForwardingTestCase
 {

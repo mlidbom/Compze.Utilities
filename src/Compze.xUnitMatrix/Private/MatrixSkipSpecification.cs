@@ -1,4 +1,4 @@
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix.Private;
 
 #pragma warning disable CA1711 // Name accurately describes a collection of skip specifications
 class MatrixSkipSpecification

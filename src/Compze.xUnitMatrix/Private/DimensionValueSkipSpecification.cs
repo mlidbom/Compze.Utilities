@@ -1,4 +1,4 @@
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix.Private;
 
 /// <summary>Represents a single dimension value that is skipped, together with the reason it is skipped.</summary>
 class DimensionValueSkipSpecification
