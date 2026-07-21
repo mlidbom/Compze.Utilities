@@ -1,8 +1,8 @@
 using Compze.Internals.SystemCE.ReflectionCE;
-using Compze.Must.Serialization;
+using Compze.Must._private.Serialization;
 using Newtonsoft.Json;
 
-namespace Compze.Must;
+namespace Compze.Must._private;
 
 static class AssertionContextWriter
 {

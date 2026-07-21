@@ -3,7 +3,7 @@ using Compze.Contracts;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
-namespace Compze.Must.Serialization;
+namespace Compze.Must._private.Serialization;
 
 class ExcludingMembersContractResolver(MemberFilteringContractResolver baseResolver, IReadOnlySet<MemberInfo> excludedMembers) : DefaultContractResolver
 {

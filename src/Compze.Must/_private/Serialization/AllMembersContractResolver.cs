@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Compze.Must.Serialization;
+namespace Compze.Must._private.Serialization;
 
 class AllMembersContractResolver : MemberFilteringContractResolver
 {
