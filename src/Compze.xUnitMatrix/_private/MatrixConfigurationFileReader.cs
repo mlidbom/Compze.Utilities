@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using Compze.Contracts;
 using Compze.Internals.SystemCE;
 
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix._private;
 
 static class MatrixConfigurationFileReader
 {

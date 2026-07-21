@@ -2,8 +2,9 @@ using Compze.xUnit;
 using Xunit.Internal;
 using Xunit.Sdk;
 using Xunit.v3;
+using Compze.xUnit._internal;
 
-namespace Compze.xUnitBDD;
+namespace Compze.xUnitBDD._private;
 
 #pragma warning disable CA1812 // Avoid uninstantiated internal classes : This class is instantiated by xUnit via reflection.
 class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer

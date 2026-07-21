@@ -3,8 +3,9 @@ using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using Compze.xUnit;
 using Xunit.Sdk;
 using Xunit.v3;
+using Compze.xUnit._internal;
 
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix._private;
 
 class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfExecutingXunitTestCase
 {

@@ -2,7 +2,7 @@ using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using Xunit.Sdk;
 using Xunit.v3;
 
-namespace Compze.xUnitMatrix;
+namespace Compze.xUnitMatrix._private;
 
 #pragma warning  disable CA1812 // Avoid uninstantiated internal classes # this is used by xUnit via reflection
 class MatrixTheoryDiscoverer : TheoryDiscoverer
