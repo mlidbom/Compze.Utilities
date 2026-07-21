@@ -3,7 +3,7 @@ using Compze.Internals.SystemCE.TextCE;
 using DiffPlex;
 using DiffPlex.Renderer;
 
-namespace Compze.Must.Private;
+namespace Compze.Must._private;
 
 static class DiffGenerator
 {

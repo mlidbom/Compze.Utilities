@@ -1,4 +1,4 @@
-namespace Compze.Must.Private;
+namespace Compze.Must._private;
 
 abstract class AssertionContext : IAssertionContext
 {

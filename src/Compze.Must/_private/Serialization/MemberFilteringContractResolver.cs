@@ -2,7 +2,7 @@ using System.Reflection;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
-namespace Compze.Must.Private.Serialization;
+namespace Compze.Must._private.Serialization;
 
 abstract class MemberFilteringContractResolver : DefaultContractResolver
 {
