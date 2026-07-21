@@ -1,4 +1,4 @@
-namespace Compze.xUnitMatrix.Private;
+namespace Compze.xUnitMatrix._private;
 
 ///<summary>
 /// Thrown when <see cref="MatrixCombination.Current"/> is accessed while no matrix test is running on the current async context.

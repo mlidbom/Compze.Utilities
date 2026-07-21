@@ -1,7 +1,7 @@
 using Compze.xUnit;
-using Compze.xUnit.Internal;
+using Compze.xUnit._internal;
 
-namespace Compze.xUnitBDD.Private;
+namespace Compze.xUnitBDD._private;
 
 class ExclusiveFactTestCase : ConstructorArgumentForwardingTestCase
 {

@@ -1,7 +1,7 @@
 using Compze.Underscore;
 using Compze.Internals.SystemCE.LinqCE;
 
-namespace Compze.xUnitMatrix.Private;
+namespace Compze.xUnitMatrix._private;
 
 class MatrixConfigurationFileLine
 {
