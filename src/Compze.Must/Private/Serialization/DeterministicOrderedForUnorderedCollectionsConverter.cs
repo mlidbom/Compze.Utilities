@@ -2,7 +2,7 @@ using System.Collections;
 using Compze.Internals.SystemCE.ReflectionCE;
 using Newtonsoft.Json;
 
-namespace Compze.Must.Serialization;
+namespace Compze.Must.Private.Serialization;
 
 /// <summary>
 /// Ensures dictionaries and sets serialize in a deterministic order for reliable comparison.

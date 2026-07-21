@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace Compze.Must;
+namespace Compze.Must.Private;
 
 static class CallName
 {

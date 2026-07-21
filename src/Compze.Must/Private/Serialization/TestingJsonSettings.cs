@@ -6,7 +6,7 @@ using Newtonsoft.Json.Serialization;
 #pragma warning disable CA2326 // TypeNameHandling is safe for testing serialization
 #pragma warning disable CA2327
 
-namespace Compze.Must.Serialization;
+namespace Compze.Must.Private.Serialization;
 
 static class TestingJsonSettings
 {

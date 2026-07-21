@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace Compze.Must.Serialization;
+namespace Compze.Must.Private.Serialization;
 
 /// <summary>
 /// Custom converter that prevents serialization of Exception objects to avoid stack overflow
