@@ -5,6 +5,13 @@
   <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
     <Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
+  <!-- A local trial build: dotnet pack -p:CompzeLocalPackSuffix=trial.1 appends the suffix to each package's version, and so to
+       the versions its packages of this repository depend on, as Compze's C-Pack does, so that a consumer can try a build
+       before its release without a version that the release would take. Here, where each project's version is known. -->
+  <PropertyGroup Condition="'$(CompzeLocalPackSuffix)' != ''">
+    <Version Condition="$(Version.Contains('-'))">$(Version).$(CompzeLocalPackSuffix)</Version>
+    <Version Condition="!$(Version.Contains('-'))">$(Version)-$(CompzeLocalPackSuffix)</Version>
+  </PropertyGroup>
   <!-- A package belongs to a release family, which gives it its version: ReleaseFamilies.props. -->
   <Target Name="CompzeRequireAReleaseFamily" BeforeTargets="Build;Pack"
           Condition="'$(IsPackable)' != 'false' And '$(IsTestProject)' != 'true' And '$(ReleaseFamily)' == ''">
