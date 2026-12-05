@@ -36,4 +36,7 @@
   <Folder Name="/Code policies/">
     <Project Path="test/Compze.Utilities.Tests.CodePolicies/Compze.Utilities.Tests.CodePolicies.csproj" />
   </Folder>
+  <Folder Name="/Test infrastructure/">
+    <Project Path="test/Compze.Utilities.Tests.Infrastructure/Compze.Utilities.Tests.Infrastructure.csproj" />
+  </Folder>
 </Solution>

@@ -34,6 +34,7 @@
     <ProjectReference Include="..\Compze.Contracts.Specifications\Compze.Contracts.Specifications.csproj" />
     <ProjectReference Include="..\Compze.Underscore.Specifications\Compze.Underscore.Specifications.csproj" />
     <ProjectReference Include="..\Compze.Unit.Specifications\Compze.Unit.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.Utilities.Tests.Infrastructure\Compze.Utilities.Tests.Infrastructure.csproj" />
     <ProjectReference Include="..\Compze.xUnitBDD.Tests\Compze.xUnitBDD.Tests.csproj" />
     <ProjectReference Include="..\Compze.xUnitMatrix.Tests\Compze.xUnitMatrix.Tests.csproj" />
   </ItemGroup>
