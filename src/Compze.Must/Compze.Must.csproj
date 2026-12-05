@@ -15,6 +15,6 @@
     <ProjectReference Include="..\Compze.Unit\Compze.Unit.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Compze.Threading" Version="0.17.0-alpha" />
+    <ProjectReference Include="..\Compze.Threading\Compze.Threading.csproj" />
   </ItemGroup>
 </Project>
