@@ -23,6 +23,9 @@
        and judge it. AssemblyScanCoveragePolicy fails on a project of the solution that is missing here. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Threading\Compze.Threading.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Threading.Interprocess\Compze.Threading.Interprocess.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Threading.Testing\Compze.Threading.Testing.csproj" />
     <ProjectReference Include="..\..\src\Compze.Underscore\Compze.Underscore.csproj" />
     <ProjectReference Include="..\..\src\Compze.Unit\Compze.Unit.csproj" />
     <ProjectReference Include="..\..\src\Compze.xUnit\Compze.xUnit.csproj" />

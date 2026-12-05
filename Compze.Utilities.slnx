@@ -13,6 +13,11 @@
     <Project Path="src/Compze.Must/Compze.Must.csproj" />
     <Project Path="test/Compze.Must.Specifications/Compze.Must.Specifications.csproj" />
   </Folder>
+  <Folder Name="/Compze.Threading/">
+    <Project Path="src/Compze.Threading/Compze.Threading.csproj" />
+    <Project Path="src/Compze.Threading.Interprocess/Compze.Threading.Interprocess.csproj" />
+    <Project Path="src/Compze.Threading.Testing/Compze.Threading.Testing.csproj" />
+  </Folder>
   <Folder Name="/Compze.Underscore/">
     <Project Path="src/Compze.Underscore/Compze.Underscore.csproj" />
     <Project Path="test/Compze.Underscore.Specifications/Compze.Underscore.Specifications.csproj" />
