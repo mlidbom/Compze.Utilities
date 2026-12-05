@@ -25,7 +25,7 @@ abstract class AssertionContext : IAssertionContext
 #pragma warning restore CS8604 // Possible null reference argument.
 #pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
 
-   public static readonly string Separator = "-".Repeat(50).Join();
+   public static readonly string Separator = new string('-', 50);
 }
 
 class AssertionContext<T>(T actual, string expression, SerializationRules serializationRules) : AssertionContext(actual, expression, serializationRules), IAssertionContext<T>

@@ -9,6 +9,10 @@
     <Project Path="src/Compze.Contracts/Compze.Contracts.csproj" />
     <Project Path="test/Compze.Contracts.Specifications/Compze.Contracts.Specifications.csproj" />
   </Folder>
+  <Folder Name="/Compze.Must/">
+    <Project Path="src/Compze.Must/Compze.Must.csproj" />
+    <Project Path="test/Compze.Must.Specifications/Compze.Must.Specifications.csproj" />
+  </Folder>
   <Folder Name="/Compze.Underscore/">
     <Project Path="src/Compze.Underscore/Compze.Underscore.csproj" />
     <Project Path="test/Compze.Underscore.Specifications/Compze.Underscore.Specifications.csproj" />

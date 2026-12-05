@@ -51,7 +51,7 @@ public class ScenariosThatOnceKilledTheTestProcess
    ///<summary>Once the JSON was too long, Must refused each object after it, and Newtonsoft went on to the next: that took<br/>
    /// over seven minutes for a million.</summary>
    [XF(Explicit = true)] public void a_list_of_a_million_objects() =>
-      MessageOf(() => 1.Through(1_000_000).Select(it => new Numbered(it)).ToList().Must().Satisfy(_ => false))
+      MessageOf(() => Enumerable.Range(1, 1_000_000).Select(it => new Numbered(it)).ToList().Must().Satisfy(_ => false))
         .Must().Contain("The value's JSON grows longer than Must serializes");
 
    [XF(Explicit = true)] public void a_value_nested_deeper_than_Must_serializes() =>

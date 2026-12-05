@@ -118,7 +118,7 @@ public class When_a_failing_assertion_shows_a_value_Must_cannot_fully_serialize 
 
    public class too_long_to_show_in_full : When_a_failing_assertion_shows_a_value_Must_cannot_fully_serialize
    {
-      readonly List<string> _actual = [..1.Through(10_000).Select(it => $"the item numbered {it}")];
+      readonly List<string> _actual = [..Enumerable.Range(1, 10_000).Select(it => $"the item numbered {it}")];
       readonly string _message;
 
       public too_long_to_show_in_full() => _message = MessageOf(() => _actual.Must().Satisfy(_ => false));

@@ -1,5 +1,5 @@
 using System.Text;
-using Compze.Internals.SystemCE.TextCE;
+using System.Globalization;
 using DiffPlex;
 using DiffPlex.Renderer;
 
@@ -51,14 +51,14 @@ static class DiffGenerator
          // Add deleted pieces (only to expected line)
          for(int i = 0; i < block.DeleteCountA; i++)
          {
-            expectedLine.AppendInvariant($"[-{oldPieces[oldIndex]}]");
+            expectedLine.Append(CultureInfo.InvariantCulture, $"[-{oldPieces[oldIndex]}]");
             oldIndex++;
          }
 
          // Add inserted pieces (only to actual line)
          for(int i = 0; i < block.InsertCountB; i++)
          {
-            actualLine.AppendInvariant($"[+{newPieces[newIndex]}]");
+            actualLine.Append(CultureInfo.InvariantCulture, $"[+{newPieces[newIndex]}]");
             newIndex++;
          }
       }

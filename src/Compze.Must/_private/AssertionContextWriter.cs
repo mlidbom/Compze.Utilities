@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE.ReflectionCE;
 using Compze.Must._private.Serialization;
 
 namespace Compze.Must._private;
@@ -120,7 +119,7 @@ static class AssertionContextWriter
                        """;
             } else // A complex type
             {
-               if(!value.GetType().Methods().HasMeaningfulToStringOverride())
+               if(!value.GetType().HasMeaningfulToStringOverride())
                {
                   return $"""
                           {expression} was a {value.GetType().GetFullNameCompilable()} with:

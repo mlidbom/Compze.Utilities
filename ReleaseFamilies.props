@@ -10,12 +10,14 @@
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Contracts'">Compze.Contracts</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Unit'">Compze.Unit</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Underscore'">Compze.Underscore</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Must'">Compze.Must</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.xUnit' Or '$(MSBuildProjectName)' == 'Compze.xUnitBDD' Or '$(MSBuildProjectName)' == 'Compze.xUnitMatrix'">Compze.xUnit</ReleaseFamily>
   </PropertyGroup>
   <PropertyGroup>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Contracts'">0.7.3</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.6.1-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.6.1-beta</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.13.0-alpha</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.13.0-beta</Version>
   </PropertyGroup>
 </Project>
