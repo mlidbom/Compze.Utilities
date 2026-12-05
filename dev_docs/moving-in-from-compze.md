@@ -27,7 +27,7 @@ made, and what is left.
 |---|---|---|---|
 | Compze.Contracts, Compze.Unit, Compze.Underscore, Compze.xUnit | 2026-12-05, from Compze `utilities-move-to-their-own-fproj` | Contracts 0.7.3, Unit and Underscore 0.6.1-beta, the xUnit family 0.13.0-beta | Compze main 408b354a4 |
 | Compze.Must | 2026-12-05 | 0.13.0-alpha, taking Compze.Threading 0.17.0-alpha from the feeds | Compze main 389b64f79 |
-| Compze.Threading | | | |
+| Compze.Threading, Compze.Threading.Interprocess, Compze.Threading.Testing | 2026-12-05 | 0.19.0-alpha | Compze's branch `utilities-move-to-their-own-fproj`, waiting to merge (below) |
 
 - **xUnitMatrix** depends on xunit alone: `Lazy<T>` and `ConfigureAwait(false)` where it used Compze.Threading's, and a
   copy of SystemCE's `CartesianProduct`.
@@ -36,44 +36,30 @@ made, and what is left.
 - **Must** has copies of the SystemCE conveniences it used: `StringCE`, `TypeCE`, `EnumCE`, `LambdaExpressionCE`, and
   `DeclaredTypeCE` with `DeclaredTypeOf<T>` and `ComparisonOperatorsOf<T>`, which keep its failure messages as they were.
 - **The code policies** are copies of Compze's generic ones, in `test/Compze.Utilities.Tests.CodePolicies`.
+- **The Threading family** depends on nothing of Compze's: Threading.Interprocess dropped its unused Compze.Internals.SystemCE
+  reference; Threading.Testing has copies of SystemCE's `TaskCE.RunAsync`, `RunOnDedicatedThreadAsync` and
+  `ThreadPoolCE.DescribeState`, dropped its gates' log lines with Compze.Internals.Logging, and dropped
+  `IThreadGate.FailTransactionOnPreparePostPassThrough`, a breaking change its changelog says how to upgrade from.
+- **The specification harness,** `test/Compze.Utilities.Tests.Infrastructure`, holds copies of what the Threading family's
+  specifications used of Compze.Tests.Infrastructure, Compze.Internals.Testing and SystemCE, nothing more; what Compze's
+  harness logged goes to the running test's output. Four specifications of SystemCE's own async locks stayed in Compze, in
+  Compze.Internals.SystemCE.Tests.
+- **The benchmarks** of `caf()`, `LazyCE` and the monitor are in `test/Compze.Threading.Benchmarks`.
+- **Moved along:** the changelogs of the retired Compze.InterprocessObject and Compze.Threading.Interprocess.MemoryPack, with
+  their tags, and the exception document of `LazyCE`'s raw `Monitor`.
 
 ## What is left
 
-**The Threading family** (Compze.Threading, Compze.Threading.Interprocess, Compze.Threading.Testing):
+**Compze's Threading switch** is ready on Compze's branch `utilities-move-to-their-own-fproj`, package-free: packed, its
+packages have the same dependencies as main's. Every Compze project stays on the Threading versions Compze's packages were
+released with, its tests too: Threading 0.17.0-alpha, Threading.Interprocess 0.18.0-alpha, Threading.Testing 0.9.2-alpha.
+Interprocess requires exactly its own family's Threading, and reaches Compze's tests through Compze.Hosting, Tessaging and
+DbPool, so the tests can't run a newer family while Compze's packages stay; Compze moves to the family later, as a release
+of its own (`compze-owner-rep`, 2026-12-05). It merges after Compze takes DbPool 0.18.0-alpha, whose Interprocess matches:
+with DbPool 0.16.0-alpha, Compze's `Sql.*.Testing` resolve an Interprocess that requires Threading 0.16.3-alpha. Until then
+`compze-owner-rep` holds Compze's `src/Compze.Threading*`, `test/Compze.Threading.*` and the three Threading benchmarks.
+An unreleased Threading.Interprocess design, Compze branch `interprocess-object-maps-its-file` (036f2e8fc), is ported here
+after the move, as a later release of the family.
 
-- **Its version:** above each package's, so 0.19.0-alpha: Threading.Interprocess released 0.18.0-alpha from Compze on
-  2026-12-05.
-- **Former package ids** whose tags come along: Compze.Threading.Internal, Compze.Utilities.SystemCE.ThreadingCE,
-  Compze.Utilities.SystemCE.ThreadingCE.Testing, Compze.InterprocessObject. Check each against the rename history first.
-- **Its specifications** need a harness here: DbPool's, `test/Compze.DbPool.Tests.Infrastructure` in
-  mlidbom/Compze.DbPool, holds copies of most. What they use of Compze's code, from `C-Get-AssemblyUses` on 2026-12-05:
-  - **Compze.Tests.Infrastructure:** `UniversalTestBase`, `SpecificationTaskCE` (`AwaitCompletionWithinAsync`,
-    `CompletesWithinAsync`), `IntentionalSpecificationException`, `EveryThreadPoolThreadHeld.Run`,
-    `ExplicitTestInAChildProcess`, `ManagedAllocation.BytesAllocatedBy`, `TemporaryDirectory`,
-    `TaskTimeoutDiagnosticsCE.WaitAsyncDumpingTheProcessOnTimeout`.
-  - **Compze.Internals.Testing:** `TimeAsserter.Execute` and `ExecuteThreaded`, `StopwatchCE`.
-  - **SystemCE:** `TimeSpanCE.Milliseconds` and `Seconds`, `EnumerableCE.ForEach` and `Through`, `TaskCE.RunAsync`,
-    `RunOnDedicatedThreadAsync`, `WaitUnwrappingException`, `ResultUnwrappingException`,
-    `TaskCEExceptionHandling.WithAggregateExceptionsAsync`; and SystemCE's own async locks, in the specifications that stay
-    in Compze (below).
-- **Threading and Threading.Interprocess use nothing of Compze's** any more: Interprocess's SystemCE reference goes.
-- **Specifications of SystemCE's own types** in Threading.Specifications stay in Compze: `AsyncLockCE_specification`,
-  `ThrowOnReentrancyAsyncLock_specification`, `A_reentrant_async_lock`, `A_throw_on_reentrancy_async_lock`. Compze's
-  switch moves them to Compze.Internals.SystemCE.Tests.
-- **Threading.Testing** copies SystemCE's `TaskCE.RunAsync`, `RunOnDedicatedThreadAsync` and `ThreadPoolCE.DescribeState`,
-  drops its log lines and so Compze.Internals.Logging, and drops `IThreadGate.FailTransactionOnPreparePostPassThrough`.
-  Its callers in Compze's tests write `SetPostPassThroughAction(_ => Transaction.Current.FailOnPrepare(exception))`.
-- **Threading.Interprocess** drops its Compze.Internals.SystemCE reference, if `caf()` was all it used.
-- **Compze.Tests.Benchmarks'** three Threading benchmarks, `CafBenchmarks`, `LazyCEBenchmarks` and `MonitorBenchmarks`,
-  move to a benchmarks project here.
-- **Must** then references Compze.Threading as a project.
-
-- **Held in Compze** by `compze-owner-rep` from 2026-12-05 18:48 until the Threading switch merges: src/Compze.Threading*,
-  test/Compze.Threading.*, and the three Threading benchmarks. An unreleased Threading.Interprocess design, Compze branch
-  `interprocess-object-maps-its-file` (036f2e8fc), is ported here after the move, as a later release of the family.
-- **Compze's versions:** in `CompzePackagesFromOtherRepositories.props`, the projects under src/ keep the versions they were
-  released with (Threading 0.17.0-alpha, Threading.Interprocess 0.18.0-alpha, Threading.Testing 0.9.2-alpha), the rest take
-  the family's new release, as for Contracts, Unit and Underscore.
-
-**DbPool** then takes its packages from here alone and drops its private copy of `caf()`: a DbPool release, on
-`compze-owner-rep`'s go.
+**DbPool** then takes its packages from here, at the versions released here. Its private copy of `caf()` is already gone.
+A DbPool release, on `compze-owner-rep`'s go.
