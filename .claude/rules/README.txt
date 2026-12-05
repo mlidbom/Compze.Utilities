@@ -6,8 +6,8 @@ Project rules, read by both humans and the agent.
 - `02-compze-utilities/` — always-on rules of this repository: what it is, building, testing and releasing, the C# MCP
   bindings, warnings
 - `03-compze-library-design/` — always-on design rules of Compze's public libraries: copies of Compze's own,
-  `.claude/rules/02-universal-compze/01-strategy` in mlidbom/Compze, as of 2026-12-05. A change to one is made to the
-  other.
+  `.claude/rules/02-universal-compze/01-strategy` in mlidbom/Compze, as of 2026-12-05, but for the code policies' project
+  name here. A change to one is made to the other.
 - `path-scoped/` — rules that load only when touching matching files; `01-shared/` holds links into the catalog
 
 **Start here:** [`path-scoped/01-shared/rules-folder.md`](path-scoped/01-shared/rules-folder.md) — how the folder is
