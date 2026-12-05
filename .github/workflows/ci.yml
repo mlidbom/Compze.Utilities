@@ -18,6 +18,10 @@ concurrency:
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "true"
+  # Performance specifications run as stress tests, their time limits not asserted, as in Compze's CI: a shared runner's timings say
+  # little. COMPOSABLE_MACHINE_SLOWNESS multiplies the limits, should stress-test-only be turned off.
+  COMPOSABLE_PERFORMANCE_TESTS_STRESS_TEST_ONLY: "true"
+  COMPOSABLE_MACHINE_SLOWNESS: "5.0"
 
 jobs:
   build-and-test:

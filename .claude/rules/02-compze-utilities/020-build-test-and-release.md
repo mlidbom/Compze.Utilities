@@ -7,6 +7,10 @@ dotnet build Compze.Utilities.slnx       # zero warnings: read the count it ends
 dotnet test Compze.Utilities.slnx --no-build
 ```
 
+Performance specifications (the harness's `TimeAsserter`) read two environment variables: `COMPOSABLE_PERFORMANCE_TESTS_STRESS_TEST_ONLY`
+set to `true` runs them as stress tests, their time limits not asserted, and `COMPOSABLE_MACHINE_SLOWNESS` multiplies the limits. CI
+sets them to `true` and `5.0`; a plain local `dotnet test` sets neither, and enforces the limits as written.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on pushes to main and pull requests: the build and every specification, on Linux in
