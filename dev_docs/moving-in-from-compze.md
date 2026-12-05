@@ -45,11 +45,18 @@ made, and what is left.
   2026-12-05.
 - **Former package ids** whose tags come along: Compze.Threading.Internal, Compze.Utilities.SystemCE.ThreadingCE,
   Compze.Utilities.SystemCE.ThreadingCE.Testing, Compze.InterprocessObject. Check each against the rename history first.
-- **Its specifications** (Threading.Specifications, Threading.InternalSpecifications, Threading.Testing.Specifications,
-  Threading.Tests) use Compze.Tests.Infrastructure (`UniversalTestBase`, `SpecificationTaskCE`,
-  `IntentionalSpecificationException`, `EveryThreadPoolThreadHeld`, `ExplicitTestInAChildProcess`, `ManagedAllocation`,
-  `TaskTimeoutDiagnosticsCE`), Compze.Internals.Testing (`TimeAsserter`, `StopwatchCE`, `EnvMultiply`) and SystemCE. They
-  need a harness here: DbPool's, `test/Compze.DbPool.Tests.Infrastructure` in mlidbom/Compze.DbPool, holds copies of most.
+- **Its specifications** need a harness here: DbPool's, `test/Compze.DbPool.Tests.Infrastructure` in
+  mlidbom/Compze.DbPool, holds copies of most. What they use of Compze's code, from `C-Get-AssemblyUses` on 2026-12-05:
+  - **Compze.Tests.Infrastructure:** `UniversalTestBase`, `SpecificationTaskCE` (`AwaitCompletionWithinAsync`,
+    `CompletesWithinAsync`), `IntentionalSpecificationException`, `EveryThreadPoolThreadHeld.Run`,
+    `ExplicitTestInAChildProcess`, `ManagedAllocation.BytesAllocatedBy`, `TemporaryDirectory`,
+    `TaskTimeoutDiagnosticsCE.WaitAsyncDumpingTheProcessOnTimeout`.
+  - **Compze.Internals.Testing:** `TimeAsserter.Execute` and `ExecuteThreaded`, `StopwatchCE`.
+  - **SystemCE:** `TimeSpanCE.Milliseconds` and `Seconds`, `EnumerableCE.ForEach` and `Through`, `TaskCE.RunAsync`,
+    `RunOnDedicatedThreadAsync`, `WaitUnwrappingException`, `ResultUnwrappingException`,
+    `TaskCEExceptionHandling.WithAggregateExceptionsAsync`; and SystemCE's own async locks, in the specifications that stay
+    in Compze (below).
+- **Threading and Threading.Interprocess use nothing of Compze's** any more: Interprocess's SystemCE reference goes.
 - **Specifications of SystemCE's own types** in Threading.Specifications stay in Compze: `AsyncLockCE_specification`,
   `ThrowOnReentrancyAsyncLock_specification`, `A_reentrant_async_lock`, `A_throw_on_reentrancy_async_lock`. Compze's
   switch moves them to Compze.Internals.SystemCE.Tests.
