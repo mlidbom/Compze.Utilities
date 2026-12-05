@@ -11,22 +11,12 @@
     <PackageReference Include="JetBrains.Annotations.Sources" Version="2025.2.4" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Compze.Contracts" Version="$(CompzeContractsVersion)" />
-    <PackageReference Include="Compze.Underscore" Version="$(CompzeUnderscoreVersion)" />
-    <PackageReference Include="Compze.Unit" Version="$(CompzeUnitVersion)" />
+    <ProjectReference Include="..\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\Compze.Underscore\Compze.Underscore.csproj" />
+    <ProjectReference Include="..\Compze.Unit\Compze.Unit.csproj" />
   </ItemGroup>
-  <!-- Compze.Internals.SystemCE — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Internals_SystemCE)' == 'true'">
-    <PackageReference Include="Compze.Internals.SystemCE" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Internals_SystemCE)' != 'true'">
-    <ProjectReference Include="..\Compze.Internals.SystemCE\Compze.Internals.SystemCE.csproj" />
-  </ItemGroup>
-  <!-- Compze.Threading — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Threading)' == 'true'">
-    <PackageReference Include="Compze.Threading" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Threading)' != 'true'">
-    <ProjectReference Include="..\Compze.Threading\Compze.Threading.csproj" />
+  <ItemGroup>
+    <PackageReference Include="Compze.Internals.SystemCE" Version="0.19.0-internal" />
+    <PackageReference Include="Compze.Threading" Version="0.17.0-alpha" />
   </ItemGroup>
 </Project>

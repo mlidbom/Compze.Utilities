@@ -16,7 +16,7 @@
     <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Compze.Must" Version="0.12.1-alpha" />
+    <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
   </ItemGroup>
   <!-- Every other project of the solution, so that the build puts its assembly beside this one, where the code policies load
        and judge it. AssemblyScanCoveragePolicy fails on a project of the solution that is missing here. -->
