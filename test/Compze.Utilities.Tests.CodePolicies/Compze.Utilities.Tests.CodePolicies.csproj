@@ -32,6 +32,7 @@
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
     <ProjectReference Include="..\..\src\Compze.xUnitMatrix\Compze.xUnitMatrix.csproj" />
     <ProjectReference Include="..\Compze.Contracts.Specifications\Compze.Contracts.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.Threading.Benchmarks\Compze.Threading.Benchmarks.csproj" />
     <ProjectReference Include="..\Compze.Threading.InternalSpecifications\Compze.Threading.InternalSpecifications.csproj" />
     <ProjectReference Include="..\Compze.Threading.Specifications\Compze.Threading.Specifications.csproj" />
     <ProjectReference Include="..\Compze.Threading.Testing.Specifications\Compze.Threading.Testing.Specifications.csproj" />
