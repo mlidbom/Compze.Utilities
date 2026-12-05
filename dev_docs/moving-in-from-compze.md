@@ -27,7 +27,7 @@ made, and what is left.
 |---|---|---|---|
 | Compze.Contracts, Compze.Unit, Compze.Underscore, Compze.xUnit | 2026-12-05, from Compze `utilities-move-to-their-own-fproj` | Contracts 0.7.3, Unit and Underscore 0.6.1-beta, the xUnit family 0.13.0-beta | Compze main 408b354a4 |
 | Compze.Must | 2026-12-05 | 0.13.0-alpha, taking Compze.Threading 0.17.0-alpha from the feeds | Compze main 389b64f79 |
-| Compze.Threading, Compze.Threading.Interprocess, Compze.Threading.Testing | 2026-12-05 | 0.19.0-alpha | Compze's branch `utilities-move-to-their-own-fproj`, waiting to merge (below) |
+| Compze.Threading, Compze.Threading.Interprocess, Compze.Threading.Testing | 2026-12-05 | 0.19.0-alpha | Compze main 8309b1a45, on the versions Compze's packages were released with (below) |
 
 - **xUnitMatrix** depends on xunit alone: `Lazy<T>` and `ConfigureAwait(false)` where it used Compze.Threading's, and a
   copy of SystemCE's `CartesianProduct`.
@@ -48,18 +48,16 @@ made, and what is left.
 - **Moved along:** the changelogs of the retired Compze.InterprocessObject and Compze.Threading.Interprocess.MemoryPack, with
   their tags, and the exception document of `LazyCE`'s raw `Monitor`.
 
+## Compze and DbPool on the Threading family
+
+Every Compze project, its tests too, stays on the Threading versions Compze's packages were released with: Threading
+0.17.0-alpha, Threading.Interprocess 0.18.0-alpha, Threading.Testing 0.9.2-alpha. Interprocess requires exactly its own
+family's Threading, and reaches Compze's tests through Compze.Hosting, Tessaging and DbPool, so the tests can't run a newer
+family while Compze's packages stay. DbPool's packages stay on the same versions; its specifications take the other
+families' releases from here (DbPool main cb48807). Compze and DbPool move to the Threading family later, together, each as
+a release of its own (`compze-owner-rep`, 2026-12-05).
+
 ## What is left
 
-**Compze's Threading switch** is ready on Compze's branch `utilities-move-to-their-own-fproj`, package-free: packed, its
-packages have the same dependencies as main's. Every Compze project stays on the Threading versions Compze's packages were
-released with, its tests too: Threading 0.17.0-alpha, Threading.Interprocess 0.18.0-alpha, Threading.Testing 0.9.2-alpha.
-Interprocess requires exactly its own family's Threading, and reaches Compze's tests through Compze.Hosting, Tessaging and
-DbPool, so the tests can't run a newer family while Compze's packages stay; Compze moves to the family later, as a release
-of its own (`compze-owner-rep`, 2026-12-05). It merges after Compze takes DbPool 0.18.0-alpha, whose Interprocess matches:
-with DbPool 0.16.0-alpha, Compze's `Sql.*.Testing` resolve an Interprocess that requires Threading 0.16.3-alpha. Until then
-`compze-owner-rep` holds Compze's `src/Compze.Threading*`, `test/Compze.Threading.*` and the three Threading benchmarks.
 An unreleased Threading.Interprocess design, Compze branch `interprocess-object-maps-its-file` (036f2e8fc), is ported here
-after the move, as a later release of the family.
-
-**DbPool** then takes its packages from here, at the versions released here. Its private copy of `caf()` is already gone.
-A DbPool release, on `compze-owner-rep`'s go.
+as a later release of the family, 0.20.0-alpha.
