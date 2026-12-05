@@ -4,6 +4,12 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.13.0-beta
+
+- **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
+- **Released together with Compze.xUnit, Compze.xUnitBDD and Compze.xUnitMatrix, at one version,** whatever changed: the version jumps to the family's.
+- **Requires exactly Compze.xUnit 0.13.0-beta** (was 0.3.0-alpha or newer), as it uses its internals.
+
 ## 0.8.0-beta
 
 - **An `[XF]` declared on an abstract class fails, instead of silently never running:** an `[XF]` runs only in the class that declares it, and xUnit never runs an abstract class, so such a fact ran in no class at all, and nothing said so. Now each class derived from the abstract class lists the fact as a test that fails, saying to make it a `[Fact]`, which runs in every derived class.

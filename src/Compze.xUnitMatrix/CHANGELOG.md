@@ -4,6 +4,13 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.13.0-beta
+
+- **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
+- **Released together with Compze.xUnit, Compze.xUnitBDD and Compze.xUnitMatrix, at one version,** whatever changed: the version jumps to the family's.
+- **Depends on xunit alone:** no longer on Compze.Internals.SystemCE, nor so on Compze.Threading. Its awaits use `ConfigureAwait(false)` in place of `caf()`.
+- **Requires exactly Compze.xUnit 0.13.0-beta** (was 0.3.0-alpha), as it uses its internals.
+
 ## 0.12.5-beta
 
 - **Awaits through `caf()` from Compze.Threading,** where it moved from Compze.Internals.SystemCE. Code of yours that calls `caf()` needs `using Compze.Threading.Tasks;` once this upgrade brings the new Compze.Internals.SystemCE.

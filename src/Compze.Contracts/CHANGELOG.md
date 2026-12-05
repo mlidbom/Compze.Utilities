@@ -4,6 +4,11 @@ All notable changes to Compze.Contracts will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.7.3
+
+- **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
+- **A `NotDefault` check that passes allocates nothing.** It boxed the default value of the checked type: 24 bytes for each value checked.
+
 ## 0.7.2
 
 - When an `Assert` given a message factory fails, the exception's message is the factory's message as written. It was wrapped as if it were a code expression, such as `Argument.Assert(The tokenizer gives no part of speech that is …)`.
