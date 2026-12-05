@@ -7,6 +7,7 @@ cadence:
 |---|---|---|
 | Compze.Contracts | Compze.Contracts | Fluent runtime assertions for preconditions, invariants and state checks. |
 | Compze.Unit | Compze.Unit | The `Unit` type the BCL lacks. |
+| Compze.Must | Compze.Must | Assertions whose failure messages do the debugging for you, with a fluent API that is trivially easy to extend. |
 | Compze.Underscore | Compze.Underscore | Code that reads the way you would describe the algorithm in words: the pipe forward operator and friends. |
 | Compze.xUnit | Compze.xUnit, Compze.xUnitBDD, Compze.xUnitMatrix | xUnit v3 extensions: BDD-style specifications, and every test run against every combination of pluggable components. |
 
