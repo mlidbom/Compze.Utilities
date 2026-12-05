@@ -11,8 +11,11 @@ on:
 permissions:
   contents: read
 
+# A group per tag, not one for all: GitHub keeps one run of a group pending and cancels the pending one a third run replaces,
+# so the tags of several families pushed at once would cancel each other's releases. The shared feed's update takes
+# concurrent publishers, and nuget.org does.
 concurrency:
-  group: publish
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 
 env:
