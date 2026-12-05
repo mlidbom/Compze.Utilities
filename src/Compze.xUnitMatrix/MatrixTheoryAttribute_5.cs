@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE.CollectionsCE.GenericCE;
 
 // ReSharper disable ExplicitCallerInfoArgument
 
@@ -22,7 +21,7 @@ public abstract class MatrixTheoryAttribute<TDimension1, TDimension2, TDimension
    string? sourceFilePath,
    int sourceLineNumber)
    : MatrixTheoryAttribute(configurationFileName: configurationFileName,
-                                          dimensionEnumTypes: EnumerableCE.OfTypes<TDimension1, TDimension2, TDimension3, TDimension4, TDimension5>().ToArray(),
+                                          dimensionEnumTypes: [typeof(TDimension1), typeof(TDimension2), typeof(TDimension3), typeof(TDimension4), typeof(TDimension5)],
                                           sourceFilePath: sourceFilePath,
                                           sourceLineNumber: sourceLineNumber)
    where TDimension1 : Enum

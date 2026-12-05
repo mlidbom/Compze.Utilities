@@ -1,6 +1,3 @@
-using Compze.Internals.SystemCE;
-using Compze.Threading;
-using Compze.Threading.Tasks;
 using Xunit.Sdk;
 using Xunit.v3;
 using Compze.xUnit._internal;
@@ -12,7 +9,7 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
    static readonly IReadOnlyList<string> HiddenArgumentNames = ["components", "???"]; //the ???: is Xunit being confused because we have no arguments declared on the test methods.
 
    static string ReplaceArgumentNames(string testMethodName) =>
-      HiddenArgumentNames.Aggregate(testMethodName, (current, hidden) => current.ReplaceOrdinal($"{hidden}: ", ""));
+      HiddenArgumentNames.Aggregate(testMethodName, (current, hidden) => current.Replace($"{hidden}: ", "", StringComparison.Ordinal));
 
    // ReSharper disable once UnusedMember.Global
    [Obsolete("Called by deserializer", error: true)]
@@ -35,7 +32,7 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
       FixtureMappingManager methodFixtureMappings)
    {
       return await MatrixCombination.RunInContextAsync(
-                new LazyCE<MatrixCombination>(() => Combination),
+                new Lazy<MatrixCombination>(() => Combination),
                 async () => await XunitRunnerHelper.RunXunitTestCase(
                                new ArgumentDiscardingTestCase(this),
                                messageBus,
@@ -45,6 +42,6 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
                                aggregator,
                                explicitOption,
                                constructorArguments,
-                               methodFixtureMappings).caf()).caf();
+                               methodFixtureMappings).ConfigureAwait(false)).ConfigureAwait(false);
    }
 }

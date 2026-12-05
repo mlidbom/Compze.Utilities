@@ -1,4 +1,3 @@
-using Compze.Threading.Tasks;
 using Xunit;
 using Xunit.Sdk;
 using Xunit.v3;
@@ -19,7 +18,7 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
       if(WhyTheConfigurationCannotBeUsed((MatrixTheoryAttribute)factAttribute, testMethod) is {} whyTheConfigurationCannotBeUsed)
          return [ConfigurationError(discoveryOptions, testMethod, factAttribute, whyTheConfigurationCannotBeUsed)];
 
-      var theoryTestCases = await base.Discover(new ReadOnlyDiscoveryOptionsWithTheoryPreEnumeration(discoveryOptions), testMethod, factAttribute).caf();
+      var theoryTestCases = await base.Discover(new ReadOnlyDiscoveryOptionsWithTheoryPreEnumeration(discoveryOptions), testMethod, factAttribute).ConfigureAwait(false);
       return [..theoryTestCases.Select(ToMatrixTestCase)];
    }
 

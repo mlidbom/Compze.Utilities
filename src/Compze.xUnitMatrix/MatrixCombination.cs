@@ -1,6 +1,4 @@
-using Compze.Threading;
 using System.ComponentModel;
-using Compze.Threading.Tasks;
 using Xunit.Sdk;
 using Compze.xUnitMatrix._private;
 
@@ -87,14 +85,14 @@ public sealed class MatrixCombination : IXunitSerializable
       }
    }
 
-   static readonly AsyncLocal<LazyCE<MatrixCombination>?> CurrentInternal = new();
+   static readonly AsyncLocal<Lazy<MatrixCombination>?> CurrentInternal = new();
 
-   internal static async Task<TReturn> RunInContextAsync<TReturn>(LazyCE<MatrixCombination> combination, Func<Task<TReturn>> executeTest)
+   internal static async Task<TReturn> RunInContextAsync<TReturn>(Lazy<MatrixCombination> combination, Func<Task<TReturn>> executeTest)
    {
       CurrentInternal.Value = combination;
       try
       {
-         return await executeTest().caf();
+         return await executeTest().ConfigureAwait(false);
       }
       finally
       {

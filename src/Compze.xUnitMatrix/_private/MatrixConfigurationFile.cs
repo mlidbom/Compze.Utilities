@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using Compze.Internals.SystemCE;
 
 namespace Compze.xUnitMatrix._private;
 
@@ -51,7 +50,7 @@ class MatrixConfigurationFile
 
       return combinations;
 
-      static bool IsBlankOrComment(string trimmedLineText) => trimmedLineText.IsNullEmptyOrWhiteSpace() || trimmedLineText.StartsWith(Comment, StringComparison.Ordinal);
+      static bool IsBlankOrComment(string trimmedLineText) => string.IsNullOrWhiteSpace(trimmedLineText) || trimmedLineText.StartsWith(Comment, StringComparison.Ordinal);
    }
 
    string[] ReadLines()

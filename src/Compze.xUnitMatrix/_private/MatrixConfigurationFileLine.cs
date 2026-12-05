@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE.LinqCE;
 
 namespace Compze.xUnitMatrix._private;
 
