@@ -6,6 +6,9 @@ namespace Compze.Contracts;
 // ReSharper disable once InconsistentNaming
 public static class TStructNotDefault
 {
+   [MethodImpl(MethodImplOptions.AggressiveInlining)]
+   static bool IsDefault<T>(T value) where T : struct => EqualityComparer<T>.Default.Equals(value, default);
+
    extension(ContractAsserter @this)
    {
       ///<summary>Throws if the value equals <c>default(T)</c>.</summary>
@@ -14,7 +17,7 @@ public static class TStructNotDefault
                                             [CallerArgumentExpression(nameof(value))] string expression = "")
          where T : struct
       {
-         if(value.Equals(default(T))) @this.ThrowFailed(expression);
+         if(IsDefault(value)) @this.ThrowFailed(expression);
          return @this;
       }
 
@@ -27,8 +30,8 @@ public static class TStructNotDefault
          where T1 : struct
          where T2 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
          return @this;
       }
 
@@ -44,9 +47,9 @@ public static class TStructNotDefault
          where T2 : struct
          where T3 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
          return @this;
       }
 
@@ -65,10 +68,10 @@ public static class TStructNotDefault
          where T3 : struct
          where T4 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
          return @this;
       }
 
@@ -90,11 +93,11 @@ public static class TStructNotDefault
          where T4 : struct
          where T5 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
-         if(value5.Equals(default(T5))) @this.ThrowFailed(expression5);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
+         if(IsDefault(value5)) @this.ThrowFailed(expression5);
          return @this;
       }
 
@@ -119,12 +122,12 @@ public static class TStructNotDefault
          where T5 : struct
          where T6 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
-         if(value5.Equals(default(T5))) @this.ThrowFailed(expression5);
-         if(value6.Equals(default(T6))) @this.ThrowFailed(expression6);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
+         if(IsDefault(value5)) @this.ThrowFailed(expression5);
+         if(IsDefault(value6)) @this.ThrowFailed(expression6);
          return @this;
       }
 
@@ -152,13 +155,13 @@ public static class TStructNotDefault
          where T6 : struct
          where T7 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
-         if(value5.Equals(default(T5))) @this.ThrowFailed(expression5);
-         if(value6.Equals(default(T6))) @this.ThrowFailed(expression6);
-         if(value7.Equals(default(T7))) @this.ThrowFailed(expression7);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
+         if(IsDefault(value5)) @this.ThrowFailed(expression5);
+         if(IsDefault(value6)) @this.ThrowFailed(expression6);
+         if(IsDefault(value7)) @this.ThrowFailed(expression7);
          return @this;
       }
 
@@ -189,14 +192,14 @@ public static class TStructNotDefault
          where T7 : struct
          where T8 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
-         if(value5.Equals(default(T5))) @this.ThrowFailed(expression5);
-         if(value6.Equals(default(T6))) @this.ThrowFailed(expression6);
-         if(value7.Equals(default(T7))) @this.ThrowFailed(expression7);
-         if(value8.Equals(default(T8))) @this.ThrowFailed(expression8);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
+         if(IsDefault(value5)) @this.ThrowFailed(expression5);
+         if(IsDefault(value6)) @this.ThrowFailed(expression6);
+         if(IsDefault(value7)) @this.ThrowFailed(expression7);
+         if(IsDefault(value8)) @this.ThrowFailed(expression8);
          return @this;
       }
 
@@ -230,15 +233,15 @@ public static class TStructNotDefault
          where T8 : struct
          where T9 : struct
       {
-         if(value1.Equals(default(T1))) @this.ThrowFailed(expression1);
-         if(value2.Equals(default(T2))) @this.ThrowFailed(expression2);
-         if(value3.Equals(default(T3))) @this.ThrowFailed(expression3);
-         if(value4.Equals(default(T4))) @this.ThrowFailed(expression4);
-         if(value5.Equals(default(T5))) @this.ThrowFailed(expression5);
-         if(value6.Equals(default(T6))) @this.ThrowFailed(expression6);
-         if(value7.Equals(default(T7))) @this.ThrowFailed(expression7);
-         if(value8.Equals(default(T8))) @this.ThrowFailed(expression8);
-         if(value9.Equals(default(T9))) @this.ThrowFailed(expression9);
+         if(IsDefault(value1)) @this.ThrowFailed(expression1);
+         if(IsDefault(value2)) @this.ThrowFailed(expression2);
+         if(IsDefault(value3)) @this.ThrowFailed(expression3);
+         if(IsDefault(value4)) @this.ThrowFailed(expression4);
+         if(IsDefault(value5)) @this.ThrowFailed(expression5);
+         if(IsDefault(value6)) @this.ThrowFailed(expression6);
+         if(IsDefault(value7)) @this.ThrowFailed(expression7);
+         if(IsDefault(value8)) @this.ThrowFailed(expression8);
+         if(IsDefault(value9)) @this.ThrowFailed(expression9);
          return @this;
       }
    }

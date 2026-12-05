@@ -12,8 +12,6 @@
     <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Compze.Internals.SystemCE" Version="0.19.0-internal" />
-    <PackageReference Include="Compze.Internals.Testing" Version="0.5.2-alpha" />
     <PackageReference Include="Compze.Must" Version="0.12.1-alpha" />
     <ProjectReference Include="..\..\src\Compze.Contracts\Compze.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />

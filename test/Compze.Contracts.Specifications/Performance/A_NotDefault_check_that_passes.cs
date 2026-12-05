@@ -1,19 +1,19 @@
-using Compze.Internals.Testing;
-using Compze.Internals.Testing.Performance;
-using Compze.Internals.SystemCE;
+using Compze.Must;
 using Compze.xUnitBDD;
 
 namespace Compze.Contracts.Specifications.Performance;
 
-public class ObjectNotDefaultPerformanceTests
+public class A_NotDefault_check_that_passes
 {
-   [XF] public void Should_run_10_000_tests_in_5_Millisecond()
+   [XF] public void allocates_nothing()
    {
       const int one = 1;
+      Contract.Argument.NotDefault(one);
 
-      TimeAsserter.Execute(
-         action: () => Contract.Argument.NotDefault(one),
-         iterations: 10_000,
-         maxTotal: 5.Milliseconds().EnvMultiply(instrumented: 6));
+      var allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+      for(var iteration = 0; iteration < 10_000; iteration++)
+         Contract.Argument.NotDefault(one);
+
+      (GC.GetAllocatedBytesForCurrentThread() - allocatedBefore).Must().Be(0L);
    }
 }
