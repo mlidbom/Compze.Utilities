@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="ReleaseFamilies.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Compze.Contracts/">
+    <Project Path="src/Compze.Contracts/Compze.Contracts.csproj" />
+    <Project Path="test/Compze.Contracts.Specifications/Compze.Contracts.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/Compze.Underscore/">
+    <Project Path="src/Compze.Underscore/Compze.Underscore.csproj" />
+    <Project Path="test/Compze.Underscore.Specifications/Compze.Underscore.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/Compze.Unit/">
+    <Project Path="src/Compze.Unit/Compze.Unit.csproj" />
+    <Project Path="test/Compze.Unit.Specifications/Compze.Unit.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/Compze.xUnit/">
+    <Project Path="src/Compze.xUnit/Compze.xUnit.csproj" />
+    <Project Path="src/Compze.xUnitBDD/Compze.xUnitBDD.csproj" />
+    <Project Path="src/Compze.xUnitMatrix/Compze.xUnitMatrix.csproj" />
+    <Project Path="test/Compze.xUnitBDD.Tests/Compze.xUnitBDD.Tests.csproj" />
+    <Project Path="test/Compze.xUnitMatrix.Tests/Compze.xUnitMatrix.Tests.csproj" />
+  </Folder>
+</Solution>

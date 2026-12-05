@@ -1,0 +1,21 @@
+<Project>
+  <!-- The release families. A family's packages are released together, at one version, under one tag:
+       <family>/v<version>, as Compze.xUnit/v0.13.0-beta. A family is named after its lead package. Each family releases when
+       it changes, on its own cadence, whatever the others do.
+
+       To release a family: raise its version below, add that version's section to the CHANGELOG.md of each of its packages,
+       and push the tag on a commit whose CI run passed. .github/scripts/check_the_release.py reads this file, so keep its
+       shape: one ReleaseFamily line per family, naming its packages, and one Version line per family. -->
+  <PropertyGroup>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Contracts'">Compze.Contracts</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Unit'">Compze.Unit</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Underscore'">Compze.Underscore</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.xUnit' Or '$(MSBuildProjectName)' == 'Compze.xUnitBDD' Or '$(MSBuildProjectName)' == 'Compze.xUnitMatrix'">Compze.xUnit</ReleaseFamily>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Contracts'">0.7.3</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.6.1-beta</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.6.1-beta</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.13.0-beta</Version>
+  </PropertyGroup>
+</Project>
