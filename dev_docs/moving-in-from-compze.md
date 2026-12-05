@@ -26,7 +26,7 @@ made, and what is left.
 | Family | Moved in | First release from here | Compze's switch |
 |---|---|---|---|
 | Compze.Contracts, Compze.Unit, Compze.Underscore, Compze.xUnit | 2026-12-05, from Compze `utilities-move-to-their-own-fproj` | Contracts 0.7.3, Unit and Underscore 0.6.1-beta, the xUnit family 0.13.0-beta | Compze main 408b354a4 |
-| Compze.Must | 2026-12-05 | 0.13.0-alpha, taking Compze.Threading 0.17.0-alpha from the feeds | pending |
+| Compze.Must | 2026-12-05 | 0.13.0-alpha, taking Compze.Threading 0.17.0-alpha from the feeds | Compze main 389b64f79 |
 | Compze.Threading | | | |
 
 - **xUnitMatrix** depends on xunit alone: `Lazy<T>` and `ConfigureAwait(false)` where it used Compze.Threading's, and a
@@ -67,6 +67,13 @@ made, and what is left.
 - **Compze.Tests.Benchmarks'** three Threading benchmarks, `CafBenchmarks`, `LazyCEBenchmarks` and `MonitorBenchmarks`,
   move to a benchmarks project here.
 - **Must** then references Compze.Threading as a project.
+
+- **Held in Compze** by `compze-owner-rep` from 2026-12-05 18:48 until the Threading switch merges: src/Compze.Threading*,
+  test/Compze.Threading.*, and the three Threading benchmarks. An unreleased Threading.Interprocess design, Compze branch
+  `interprocess-object-maps-its-file` (036f2e8fc), is ported here after the move, as a later release of the family.
+- **Compze's versions:** in `CompzePackagesFromOtherRepositories.props`, the projects under src/ keep the versions they were
+  released with (Threading 0.17.0-alpha, Threading.Interprocess 0.18.0-alpha, Threading.Testing 0.9.2-alpha), the rest take
+  the family's new release, as for Contracts, Unit and Underscore.
 
 **DbPool** then takes its packages from here alone and drops its private copy of `caf()`: a DbPool release, on
 `compze-owner-rep`'s go.
