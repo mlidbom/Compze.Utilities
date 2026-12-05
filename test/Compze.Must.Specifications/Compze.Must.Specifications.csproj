@@ -22,4 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Compze.Utilities.Tests.Infrastructure\Compze.Utilities.Tests.Infrastructure.csproj" />
+  </ItemGroup>
 </Project>

@@ -6,3 +6,5 @@ global using static Compze.Must.MustActions;
 global using Xunit;
 global using Compze.Must;
 global using Compze.xUnitBDD;
+global using Compze.Utilities.Tests.Infrastructure;
+global using Compze.Utilities.Tests.Infrastructure.XUnit;
