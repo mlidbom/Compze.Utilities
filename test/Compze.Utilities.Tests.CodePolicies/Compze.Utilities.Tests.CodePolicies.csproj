@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Judge the actual NuGet dependency graph, including framework references omitted from the runtime deps file. -->
+    <None Include="$(MSBuildProjectExtensionsPath)/project.assets.json" Link="CodePolicyRestoreGraph.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Compze.Must" Version="0.12.1-alpha" />
+  </ItemGroup>
+  <!-- Every other project of the solution, so that the build puts its assembly beside this one, where the code policies load
+       and judge it. AssemblyScanCoveragePolicy fails on a project of the solution that is missing here. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Underscore\Compze.Underscore.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Unit\Compze.Unit.csproj" />
+    <ProjectReference Include="..\..\src\Compze.xUnit\Compze.xUnit.csproj" />
+    <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
+    <ProjectReference Include="..\..\src\Compze.xUnitMatrix\Compze.xUnitMatrix.csproj" />
+    <ProjectReference Include="..\Compze.Contracts.Specifications\Compze.Contracts.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.Underscore.Specifications\Compze.Underscore.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.Unit.Specifications\Compze.Unit.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.xUnitBDD.Tests\Compze.xUnitBDD.Tests.csproj" />
+    <ProjectReference Include="..\Compze.xUnitMatrix.Tests\Compze.xUnitMatrix.Tests.csproj" />
+  </ItemGroup>
+</Project>

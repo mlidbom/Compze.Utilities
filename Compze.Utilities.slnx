@@ -24,4 +24,7 @@
     <Project Path="test/Compze.xUnitBDD.Tests/Compze.xUnitBDD.Tests.csproj" />
     <Project Path="test/Compze.xUnitMatrix.Tests/Compze.xUnitMatrix.Tests.csproj" />
   </Folder>
+  <Folder Name="/Code policies/">
+    <Project Path="test/Compze.Utilities.Tests.CodePolicies/Compze.Utilities.Tests.CodePolicies.csproj" />
+  </Folder>
 </Solution>
