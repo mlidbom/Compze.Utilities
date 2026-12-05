@@ -27,25 +27,9 @@
     </PackageReference>
     <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
   </ItemGroup>
-  <!-- Compze.Internals.SystemCE — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Internals_SystemCE)' == 'true'">
-    <PackageReference Include="Compze.Internals.SystemCE" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Internals_SystemCE)' != 'true'">
-    <ProjectReference Include="..\..\src\Compze.Internals.SystemCE\Compze.Internals.SystemCE.csproj" />
-  </ItemGroup>
-  <!-- Compze.Must — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Must)' == 'true'">
-    <PackageReference Include="Compze.Must" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_Must)' != 'true'">
-    <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
-  </ItemGroup>
-  <!-- Compze.xUnitMatrix — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_xUnitMatrix)' == 'true'">
-    <PackageReference Include="Compze.xUnitMatrix" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_xUnitMatrix)' != 'true'">
+  <ItemGroup>
+    <PackageReference Include="Compze.Internals.SystemCE" Version="0.19.0-internal" />
+    <PackageReference Include="Compze.Must" Version="0.12.1-alpha" />
     <ProjectReference Include="..\..\src\Compze.xUnitMatrix\Compze.xUnitMatrix.csproj" />
   </ItemGroup>
 </Project>

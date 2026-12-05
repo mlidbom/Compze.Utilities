@@ -8,11 +8,7 @@
   <ItemGroup>
     <PackageReference Include="xunit.v3.extensibility.core" Version="[4.0.3, 5.0.0)" />
   </ItemGroup>
-  <!-- Compze.xUnit — flex reference -->
-  <ItemGroup Condition="'$(UsePackageReference_Compze_xUnit)' == 'true'">
-    <PackageReference Include="Compze.xUnit" Version="*-*" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsePackageReference_Compze_xUnit)' != 'true'">
+  <ItemGroup>
     <ProjectReference Include="..\Compze.xUnit\Compze.xUnit.csproj" />
   </ItemGroup>
 </Project>
