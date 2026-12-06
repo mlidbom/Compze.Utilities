@@ -2,7 +2,7 @@
 another Compze package the public feeds serve would fail at runtime against each other, as a TypeLoadException,
 MissingMethodException or MemberAccessException.
 
-Usage: python3 binding_check.py <folder of the release's packages> <a checkout of mlidbom/Compze>
+Usage: python3 binding_check.py <folder of the release's packages> <a checkout of mlidbom/Compze> <record to write>
 
 Compze's tool does the checking: .github/scripts/PostReleaseBindingCheck, whose README says what it checks and what to do
 when it fails. It checks the release's packages together with the newest published version of every other Compze package
@@ -17,6 +17,11 @@ discontinued, so it is left out of the check, and the ids left out as deprecated
 A release checks what it changes: it fails only on breaks between a package it publishes and another package. The tool also
 finds breaks between two published packages, which a release of another family neither causes nor fixes: those are reported
 in a section of their own, and don't fail the release.
+
+Once the check passes, it writes the record of the versions it checked, which publish.yml attaches to the release's GitHub
+release: a JSON object whose `thisRelease` maps each package of the release to its version, and whose `published` maps each
+other package it checked them beside to the version it checked. Compze's upgrade report, C-Get-CompzeUpgradeReport, reads it
+to tell which of a consumer's packages the release checked beside its own, though they are no newest version any more.
 """
 import dataclasses
 import gzip
@@ -86,10 +91,10 @@ def newest_served(package_id: str) -> tuple[str, str] | None:
     return max(served, key=lambda it: precedence(it[0])) if served else None
 
 
-def id_of(nupkg: pathlib.Path) -> str:
+def id_and_version_of(nupkg: pathlib.Path) -> tuple[str, str]:
     with zipfile.ZipFile(nupkg) as archive:
         nuspec = archive.read(next(it for it in archive.namelist() if it.endswith(".nuspec") and "/" not in it)).decode("utf-8")
-    return re.search(r"<id>([^<]+)</id>", nuspec)[1]
+    return re.search(r"<id>([^<]+)</id>", nuspec)[1], re.search(r"<version>([^<]+)</version>", nuspec)[1]
 
 
 @dataclasses.dataclass
@@ -151,16 +156,22 @@ def check(this_release: list[pathlib.Path], published: list[str], compze: pathli
     print("\nNo break involves a package of this release.")
 
 
-def main(release_folder: pathlib.Path, compze: pathlib.Path) -> None:
+def write_record(record: pathlib.Path, this_release: dict[str, str], published: dict[str, str]) -> None:
+    """The record of the versions the check checked, as the module's doc comment describes it."""
+    record.write_text(json.dumps({"thisRelease": this_release, "published": published}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def main(release_folder: pathlib.Path, compze: pathlib.Path, record: pathlib.Path) -> None:
     this_release = sorted(release_folder.glob("*.nupkg"))
     if not this_release:
         sys.exit(f"{release_folder} holds no packages.")
-    released_ids = {id_of(it) for it in this_release}
+    released_versions = dict(id_and_version_of(it) for it in this_release)
     registrations = nuget_org_resource("RegistrationsBaseUrl/3.6.0")
-    listed = compze_package_ids() - released_ids
+    listed = compze_package_ids() - released_versions.keys()
     deprecated = {it for it in listed if is_deprecated_on_nuget_org(it, registrations)}
     with tempfile.TemporaryDirectory() as download_folder:
         published: list[str] = []
+        published_versions: dict[str, str] = {}
         for package_id in sorted(listed - deprecated):
             newest = newest_served(package_id)
             if newest is None:
@@ -169,14 +180,16 @@ def main(release_folder: pathlib.Path, compze: pathlib.Path) -> None:
             nupkg = pathlib.Path(download_folder) / f"{package_id}.{version}.nupkg"
             urllib.request.urlretrieve(f"{feed}{package_id.lower()}/{version}/{package_id.lower()}.{version}.nupkg", nupkg)
             published.append(str(nupkg))
-        print(f"Checking {', '.join(sorted(released_ids))} against the newest published versions of {len(published)} other Compze packages.")
+            published_versions[package_id] = version
+        print(f"Checking {', '.join(sorted(released_versions))} against the newest published versions of {len(published)} other Compze packages.")
         if deprecated:
             print(f"Left out as retired, nuget.org marking the newest version of each deprecated: {', '.join(sorted(deprecated))}.")
         sys.stdout.flush()
         check(this_release, published, compze)
+    write_record(record, released_versions, published_versions)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         sys.exit(__doc__)
-    main(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]))
+    main(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]))

@@ -1,6 +1,6 @@
 # Publishes a release of one release family when its tag, <family>/v<version>, is pushed on a commit whose CI run passed:
 # the family's packages to the shared feed and to nuget.org, and a GitHub release with that version's sections of its
-# packages' changelogs once the shared feed serves them. ReleaseFamilies.props says which packages each family holds, and
+# packages' changelogs, and the record of the versions the binding check checked, once the shared feed serves them. ReleaseFamilies.props says which packages each family holds, and
 # its version. Nothing waits for nuget.org.
 name: Publish
 
@@ -99,7 +99,8 @@ jobs:
   # Compze's, DbPool's and the other families' packages are released without this family: the release must not break what
   # they use. Compze's post-release binding check, from the pinned commit of Compze, checks the family's packages against the
   # newest published version of every other Compze package that isn't retired, and fails on a break that involves one of the
-  # family's packages. binding_check.py says what is retired, and how breaks between other packages are reported.
+  # family's packages. binding_check.py says what is retired, and how breaks between other packages are reported. Its record
+  # of the versions it checked goes into the GitHub release, where Compze's upgrade report reads it.
   binding-check:
     needs: pack
     runs-on: ubuntu-latest
@@ -123,7 +124,13 @@ jobs:
           path: release
 
       - name: Check the release against the published Compze packages
-        run: python3 .github/scripts/binding_check.py release compze
+        run: python3 .github/scripts/binding_check.py release compze binding-checked-versions.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.pack.outputs.artifact }}-binding-checked-versions
+          path: binding-checked-versions.json
+          if-no-files-found: error
 
   # The shared feed, nuget.deskmancer.com, serves the release within minutes, before nuget.org has validated it.
   shared-feed:
@@ -136,7 +143,7 @@ jobs:
 
   # Once the shared feed serves the release, consumers can restore it: the GitHub release says so then, not after nuget.org.
   github-release:
-    needs: [pack, shared-feed]
+    needs: [pack, binding-check, shared-feed]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -149,7 +156,12 @@ jobs:
         with:
           name: ${{ needs.pack.outputs.artifact }}-symbols-and-notes
           path: release
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.pack.outputs.artifact }}-binding-checked-versions
+          path: release
 
+      # The record of the versions the binding check checked is an asset of the release, as binding_check.py describes it.
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -157,7 +169,7 @@ jobs:
           VERSION: ${{ needs.pack.outputs.version }}
         run: |
           prerelease=$([[ "$VERSION" == *-* ]] && echo --prerelease || true)
-          gh release create "$GITHUB_REF_NAME" release/*.nupkg --repo "$GITHUB_REPOSITORY" --title "$FAMILY $VERSION" --notes-file release/release-notes.md --latest=false $prerelease
+          gh release create "$GITHUB_REF_NAME" release/*.nupkg release/binding-checked-versions.json --repo "$GITHUB_REPOSITORY" --title "$FAMILY $VERSION" --notes-file release/release-notes.md --latest=false $prerelease
 
   nuget-org:
     needs: [pack, binding-check]
