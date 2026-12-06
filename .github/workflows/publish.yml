@@ -98,9 +98,9 @@ jobs:
 
   # Compze's, DbPool's and the other families' packages are released without this family: the release must not break what
   # they use. Compze's post-release binding check, from the pinned commit of Compze, checks the family's packages against the
-  # newest published version of every other Compze package that isn't retired, and fails on a break that involves one of the
-  # family's packages. binding_check.py says what is retired, and how breaks between other packages are reported. Its record
-  # of the versions it checked goes into the GitHub release, where Compze's upgrade report reads it.
+  # newest published version of every other Compze package that isn't retired, and fails only on a failure that involves one
+  # of the family's packages: it reports those between other packages apart. binding_check.py says what is retired. Its
+  # record of the versions it checked goes into the GitHub release, where Compze's upgrade report reads it.
   binding-check:
     needs: pack
     runs-on: ubuntu-latest
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: mlidbom/Compze
-          ref: fbcaabf1b77614b17ca0f1068571dd8670e3a64b
+          ref: bcdd59964c2a4f747f97cb8aeb433bad5f5647ff
           path: compze
           persist-credentials: false
 

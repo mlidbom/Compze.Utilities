@@ -14,16 +14,15 @@ it.
 A retired id is one that nuget.org no longer lists, or whose newest version on nuget.org is marked deprecated: it is
 discontinued, so it is left out of the check, and the ids left out as deprecated are reported.
 
-A release checks what it changes: it fails only on breaks between a package it publishes and another package. The tool also
-finds breaks between two published packages, which a release of another family neither causes nor fixes: those are reported
-in a section of their own, and don't fail the release.
+A release checks what it changes: the tool fails it only on failures that involve a package it publishes, and passes its
+exit code on through this script. The failures it finds between two published packages, which a release of another family
+neither causes nor fixes, it prints in a section of their own, and they don't fail the release.
 
 Once the check passes, it writes the record of the versions it checked, which publish.yml attaches to the release's GitHub
 release: a JSON object whose `thisRelease` maps each package of the release to its version, and whose `published` maps each
 other package it checked them beside to the version it checked. Compze's upgrade report, C-Get-CompzeUpgradeReport, reads it
 to tell which of a consumer's packages the release checked beside its own, though they are no newest version any more.
 """
-import dataclasses
 import gzip
 import json
 import pathlib
@@ -97,63 +96,15 @@ def id_and_version_of(nupkg: pathlib.Path) -> tuple[str, str]:
     return re.search(r"<id>([^<]+)</id>", nuspec)[1], re.search(r"<version>([^<]+)</version>", nuspec)[1]
 
 
-@dataclasses.dataclass
-class PackagePairBreaks:
-    """The breaks the tool reports between two packages: the line naming the pair, as `<referencing package> against
-    <referenced package>:`, each package with its version and its origin, and a line for each break."""
-    pair: str
-    involves_this_release: bool
-    breaks: list[str] = dataclasses.field(default_factory=list)
-
-    def __str__(self) -> str:
-        return "\n".join([self.pair, *self.breaks])
-
-
-# hack: reads the text the tool prints, its BindingFailureReport, at the commit of Compze that publish.yml pins: an opening
-#   sentence, then for each pair of packages a line naming them, each as `<id> <version> (this release)` or `(published)`,
-#   and a line for each break, indented by two spaces. A pin to a commit whose report reads otherwise fails the check here.
-# todo:compze: once the tool fails only on breaks that involve a package of the release, and reports the others apart, this
-#   script passes its exit code on again, and the parsing goes.
-PAIR = re.compile(r"\S+ \S+ \((this release|published)\) against \S+ \S+ \((this release|published)\):")
-OPENING_SENTENCE = "Post-release binding check:"
-
-
-def breaks_in(report: str) -> list[PackagePairBreaks]:
-    pairs: list[PackagePairBreaks] = []
-    for line in report.splitlines():
-        if not line or line.startswith(OPENING_SENTENCE):
-            continue
-        if pair := PAIR.fullmatch(line):
-            pairs.append(PackagePairBreaks(line, "this release" in pair.groups()))
-        elif line.startswith("  ") and pairs:
-            pairs[-1].breaks.append(line)
-        else:
-            sys.exit(f"The binding check printed a line this script can't read: {line!r}. All it printed:\n{report}")
-    return pairs
-
-
 def check(this_release: list[pathlib.Path], published: list[str], compze: pathlib.Path) -> None:
+    """Runs the tool, which prints the failures it finds, and exits with its exit code when it fails the release."""
     tool = str(compze / TOOL)
     subprocess.run(["dotnet", "build", tool, "--configuration", "Release", "--verbosity", "quiet"], check=True)
     result = subprocess.run(["dotnet", "run", "--project", tool, "--configuration", "Release", "--no-build", "--",
-                             "--this-release", *map(str, this_release), "--published", *published],
-                            stdout=subprocess.PIPE, text=True)
-    if result.returncode == 0:
-        print("They bind.")
-        return
-    pairs = breaks_in(result.stdout)
-    if not pairs:
-        sys.exit(f"The binding check failed, with exit code {result.returncode}, and reported no breaks. All it printed:\n{result.stdout}")
-    between_published = [it for it in pairs if not it.involves_this_release]
-    of_this_release = [it for it in pairs if it.involves_this_release]
-    if between_published:
-        print("\nBreaks between published packages, which this release neither causes nor fixes: reported, not failing it.\n")
-        print("\n\n".join(map(str, between_published)))
-    if of_this_release:
-        print("\nBreaks of this release: once it is out, these packages would fail at runtime against each other.\n")
-        print("\n\n".join(map(str, of_this_release)))
-        sys.exit(1)
-    print("\nNo break involves a package of this release.")
+                             "--this-release", *map(str, this_release), "--published", *published])
+    if result.returncode != 0:
+        sys.exit(result.returncode)
+    print("No failure involves a package of this release.")
 
 
 def write_record(record: pathlib.Path, this_release: dict[str, str], published: dict[str, str]) -> None:
