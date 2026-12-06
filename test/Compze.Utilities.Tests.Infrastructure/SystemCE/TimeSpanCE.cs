@@ -59,7 +59,9 @@ public static class TimeSpanCE
       if(time >= OneMillisecond)
          return $"{time.ToStringInvariant(WholeSecondsFormat())}.{FractionOfASecondInGroupsOfThreeDigits()}";
 
-      return time >= OneMicrosecond ? $"{time.TotalMicroseconds()} microseconds" : $"{time.TotalNanoseconds()} nanoseconds";
+      return time >= OneMicrosecond
+                ? $"{time.TotalMicroseconds().ToString(CultureInfo.InvariantCulture)} microseconds"
+                : $"{time.TotalNanoseconds().ToString(CultureInfo.InvariantCulture)} nanoseconds";
 
       string WholeSecondsFormat() => time.Days > 0 ? @"d\.hh\:mm\:ss"
                                      : time >= OneMinute ? @"hh\:mm\:ss"
