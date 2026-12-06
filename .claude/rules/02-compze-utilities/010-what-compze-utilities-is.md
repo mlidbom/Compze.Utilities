@@ -15,13 +15,12 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 - **Compze.Contracts:** fluent runtime assertions for preconditions, invariants and state checks. netstandard2.0.
 - **Compze.Unit:** the `Unit` type. netstandard2.0.
 - **Compze.Underscore:** the pipe forward operator and friends. netstandard2.0.
-- **Compze.Must:** assertions whose failure messages do the debugging for you. It takes Compze.Threading from the feeds
-  until the Threading family moves here.
+- **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
+  project.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;
   Compze.xUnitMatrix, each test run against every combination of pluggable components. They depend on xunit alone.
-
-The Threading family (Compze.Threading, Compze.Threading.Interprocess, Compze.Threading.Testing) is still in Compze's
-repository, and moves here next.
+- **Compze.Threading:** Compze.Threading, Compze.Threading.Interprocess and Compze.Threading.Testing: synchronization
+  within a process, across processes, and tools for testing concurrent code.
 
 ## Layout
 
