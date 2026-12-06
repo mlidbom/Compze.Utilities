@@ -4,6 +4,11 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.14.0-alpha
+
+- **Requires a newer minor version of Compze.Threading:** 0.20.0-alpha (was 0.17.0-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: its API is the same as in 0.17.0-alpha. Nothing else changes in Compze.Must.
+  - Code of yours that also references Compze.Threading.Interprocess needs it at 0.20.0-alpha: each version of it requires exactly its own family's Compze.Threading, and 0.18.0-alpha requires 0.17.0-alpha.
+
 ## 0.13.0-alpha
 
 - **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
