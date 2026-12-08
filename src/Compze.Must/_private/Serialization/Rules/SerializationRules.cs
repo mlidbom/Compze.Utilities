@@ -20,12 +20,9 @@ namespace Compze.Must._private.Serialization.Rules;
 /// <remarks>
 /// A type rule is a <see cref="JsonConverter"/> that claims the values of the types it applies to; the first one that
 /// does wins. The Newtonsoft settings that realize a set of rules are built once per <see cref="MemberVisibility"/> and
-/// cached in the instance, so the contracts Newtonsoft builds per type are reused for as long as the rules are.<br/>
-/// Rules are values: two instances that hold equal rules are equal. Each assertion chain with rules of its own makes them anew,
-/// and <see cref="TakingPrecedenceOver"/> gives it the one instance of such rules in use, <see cref="RulesInUse"/>: so every
-/// chain with equal rules shares its settings, and the contracts.
+/// cached in the instance, so the contracts Newtonsoft builds per type are reused for as long as the rules are.
 /// </remarks>
-partial class SerializationRules : IEquatable<SerializationRules>
+class SerializationRules
 {
    public static readonly SerializationRules None = new([], [], omitsTypeNames: false);
 
@@ -45,39 +42,19 @@ partial class SerializationRules : IEquatable<SerializationRules>
    public SerializationRules WithTypeRule(JsonConverter typeRule) => new(_excludedMembers, [.._typeRules, typeRule], _omitsTypeNames);
    public SerializationRules WithTypeNamesOmitted() => new(_excludedMembers, _typeRules, omitsTypeNames: true);
 
-   /// <summary>
-   /// These rules first, then <paramref name="globalRules"/>, so that where both have a rule for a type, these win: the one instance of
-   /// such rules in use, which every assertion chain with equal rules shares.
-   /// </summary>
+   /// <summary>These rules first, then <paramref name="globalRules"/>, so that where both have a rule for a type, these win.</summary>
    public SerializationRules TakingPrecedenceOver(SerializationRules globalRules) =>
-      ReferenceEquals(this, None)
+      this == None
          ? globalRules
-         : RulesInUse.TheOneEqualTo(new SerializationRules([.._excludedMembers, ..globalRules._excludedMembers],
-                                                           [.._typeRules, ..globalRules._typeRules],
-                                                           _omitsTypeNames || globalRules._omitsTypeNames));
+         : new SerializationRules([.._excludedMembers, ..globalRules._excludedMembers],
+                                  [.._typeRules, ..globalRules._typeRules],
+                                  _omitsTypeNames || globalRules._omitsTypeNames);
 
    public bool Excludes(Type objectType, MemberInfo member) => _excludedMembers.Any(it => it.Matches(objectType, member));
 
    public JsonConverter? TypeRuleFor(Type type) => _typeRules.FirstOrDefault(it => it.CanConvert(type));
 
    public JsonSerializerSettings SettingsFor(MemberVisibility visibility) => _settingsByVisibility.GetOrAdd(visibility, CreateSettings);
-
-   public bool Equals(SerializationRules? other) =>
-      other is not null
-   && _omitsTypeNames == other._omitsTypeNames
-   && _excludedMembers.SequenceEqual(other._excludedMembers)
-   && _typeRules.SequenceEqual(other._typeRules);
-
-   public override bool Equals(object? obj) => Equals(obj as SerializationRules);
-
-   public override int GetHashCode()
-   {
-      var hash = new HashCode();
-      hash.Add(_omitsTypeNames);
-      foreach(var excludedMember in _excludedMembers) hash.Add(excludedMember);
-      foreach(var typeRule in _typeRules) hash.Add(typeRule);
-      return hash.ToHashCode();
-   }
 
    JsonSerializerSettings CreateSettings(MemberVisibility visibility) =>
       new()

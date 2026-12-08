@@ -18,13 +18,4 @@ public static class ManagedAllocation
       GC.KeepAlive(created);
       return allocatedAfter - allocatedBefore;
    }
-
-   ///<summary>The bytes of managed memory that one call of <paramref name="action"/> allocates on the calling thread, exactly: unlike<br/>
-   /// <see cref="BytesAllocatedBy"/>, what only a first call allocates counts, such as what a cache builds the first time it is asked.</summary>
-   public static long BytesAllocatedByOneCallOf(Action action)
-   {
-      var allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
-      action();
-      return GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;
-   }
 }
