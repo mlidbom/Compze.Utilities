@@ -25,8 +25,10 @@ public class When_a_failure_message_shows_the_members_of_a_value : UniversalTest
          try
          {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
-            // Give each assertion its own serialization rules so each culture orders the members afresh.
-            return Invoking(() => temperatures.Must(serialization: it => it.WithoutTypeNames()).Satisfy(it => it.Uppsala < it.Åre))
+            // Give each culture's assertion rules that no other assertion has, excluding a member no type has, so that each culture orders the
+            // members afresh: assertions with equal rules share the order the first one found.
+            return Invoking(() => temperatures.Must(serialization: it => it.WithoutTypeNames().ExcludeMember(typeof(Temperatures), $"no member, only so that {culture} has rules of its own"))
+                                             .Satisfy(it => it.Uppsala < it.Åre))
                   .Must().Throw<AssertionFailedException>().Which.Message;
          }
          finally

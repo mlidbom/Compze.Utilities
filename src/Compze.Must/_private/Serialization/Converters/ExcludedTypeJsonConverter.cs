@@ -10,9 +10,16 @@ namespace Compze.Must._private.Serialization.Converters;
 /// <remarks>
 /// An open generic type, such as <c>typeof(List&lt;&gt;)</c>, excludes every type constructed from it and every type derived from one.
 /// </remarks>
-class ExcludedTypeJsonConverter(Type excluded) : WriteOnlyJsonConverter
+/// <remarks>
+/// It is a value, as the <see cref="Rules.SerializationRules"/> it is a rule of are: two that exclude one type are equal.
+/// </remarks>
+class ExcludedTypeJsonConverter(Type excluded) : WriteOnlyJsonConverter, IEquatable<ExcludedTypeJsonConverter>
 {
    readonly Type _excluded = excluded;
+
+   public bool Equals(ExcludedTypeJsonConverter? other) => other is not null && _excluded == other._excluded;
+   public override bool Equals(object? obj) => Equals(obj as ExcludedTypeJsonConverter);
+   public override int GetHashCode() => _excluded.GetHashCode();
 
    public override bool CanConvert(Type objectType) =>
       _excluded.IsAssignableFrom(objectType) || _excluded.IsGenericTypeDefinition && IsConstructedFromTheExcludedDefinition(objectType);
