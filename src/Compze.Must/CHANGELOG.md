@@ -4,6 +4,12 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.14.1-alpha
+
+- **Assertion chains with equal serialization rules of their own share what Must builds to serialize each type by those rules.** Each `Must(serialization: …)` call makes its chain's rules anew, and for each such chain Must built again Newtonsoft's contract for every type the assertion serialized, compiling code at run time for each. Now a `DeepEqual` on a new chain allocates what one on a chain that used the rules before does: a third of what it did, for a value of two types. No failure message changes.
+- **Requires a newer patch version of Compze.Threading:** 0.20.1-alpha (was 0.20.0-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: nothing changed in it.
+  - Code of yours that also references Compze.Threading.Interprocess needs it at 0.20.1-alpha: each version of it requires exactly its own family's Compze.Threading.
+
 ## 0.14.0-alpha
 
 - **Requires a newer minor version of Compze.Threading:** 0.20.0-alpha (was 0.17.0-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: its API is the same as in 0.17.0-alpha. Nothing else changes in Compze.Must.
