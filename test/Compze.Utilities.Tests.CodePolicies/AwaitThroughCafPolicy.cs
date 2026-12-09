@@ -1,5 +1,6 @@
 using System.Reflection;
 using Compze.Must;
+using Compze.Threading.Tasks;
 using Compze.Utilities.Tests.CodePolicies.Infrastructure;
 using Compze.xUnitBDD;
 
@@ -9,8 +10,7 @@ namespace Compze.Utilities.Tests.CodePolicies;
 /// ConfigureAwait methods that caf replaces, as <c>.claude/rules/path-scoped/csharp-code.md</c> asks of every await in library code<br/>
 /// that depends on Compze.Threading: those of <see cref="Task"/>, <see cref="Task{TResult}"/>, <see cref="ValueTask"/> and<br/>
 /// <see cref="ValueTask{TResult}"/>, every overload, and the one for the <see cref="IAsyncDisposable"/> of an <c>await using</c>.</summary>
-///<remarks>Which libraries: Compze.Must and the Compze.Threading family, <see cref="LibrariesThatAwaitThroughCaf"/>. None of them is in<br/>
-/// this repository yet, so today the policy passes having scanned nothing: it starts judging each as it moves in. The other libraries<br/>
+///<remarks>Which libraries: Compze.Must and the Compze.Threading family, <see cref="LibrariesThatAwaitThroughCaf"/>. The other libraries<br/>
 /// must not depend on Compze.Threading, where caf lives, and await through <c>ConfigureAwait(false)</c> or not at all:<br/>
 /// <see cref="LibrariesThatMustNotDependOnCompzeThreading"/>. Every library is in one of the two lists, or the policy fails.</remarks>
 ///<remarks>Why: <c>ConfigureAwait(false)</c> only declines to resume on a captured <see cref="SynchronizationContext"/>, so the code<br/>
@@ -64,8 +64,7 @@ public static partial class AwaitThroughCafPolicy
          ]);
    }
 
-   ///<summary>The libraries that await through caf: Compze.Threading, where it lives, and those built on it. None of them is in this<br/>
-   /// repository yet.</summary>
+   ///<summary>The libraries that await through caf: Compze.Threading, where it lives, and those built on it.</summary>
    static readonly IReadOnlySet<string> LibrariesThatAwaitThroughCaf = new HashSet<string>(StringComparer.Ordinal)
    {
       "Compze.Must", "Compze.Threading", "Compze.Threading.Interprocess", "Compze.Threading.Testing"
@@ -82,18 +81,15 @@ public static partial class AwaitThroughCafPolicy
       "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix", "Compze.Threading.Analyzers"
    };
 
-   ///<summary>The full names of caf's own awaitables, which are built on the BCL's configured awaiters: each calls ConfigureAwait once,<br/>
-   /// as it is constructed. Named rather than referenced, since Compze.Threading is not in this repository yet: should one be renamed,<br/>
-   /// the policy fails, naming its constructor's call to ConfigureAwait.</summary>
-   static readonly IReadOnlySet<string> CafsAwaitables = new HashSet<string>(StringComparer.Ordinal)
+   ///<summary>caf's own awaitables, which are built on the BCL's configured awaiters: each calls ConfigureAwait once, as it is<br/>
+   /// constructed.</summary>
+   static readonly IReadOnlySet<Type> CafsAwaitables = new HashSet<Type>
    {
-      "Compze.Threading.Tasks.TaskAwaitableResumingOnTheThreadPool",
-      "Compze.Threading.Tasks.TaskAwaitableResumingOnTheThreadPool`1",
-      "Compze.Threading.Tasks.ValueTaskAwaitableResumingOnTheThreadPool",
-      "Compze.Threading.Tasks.ValueTaskAwaitableResumingOnTheThreadPool`1"
+      typeof(TaskAwaitableResumingOnTheThreadPool),
+      typeof(TaskAwaitableResumingOnTheThreadPool<>),
+      typeof(ValueTaskAwaitableResumingOnTheThreadPool),
+      typeof(ValueTaskAwaitableResumingOnTheThreadPool<>)
    };
-
-   static bool IsOneOfCafsAwaitables(Type type) => type.Assembly.GetName().Name == "Compze.Threading" && CafsAwaitables.Contains(type.FullName!);
 
    static readonly IReadOnlySet<Type> TaskTypes = new HashSet<Type> { typeof(Task), typeof(Task<>), typeof(ValueTask), typeof(ValueTask<>) };
 
@@ -101,7 +97,7 @@ public static partial class AwaitThroughCafPolicy
 
    static List<string> CallsToAConfigureAwaitThatCafReplacesIn(IEnumerable<Type> types) =>
    [
-      .. types.Where(type => !IsOneOfCafsAwaitables(type))
+      .. types.Where(type => !CafsAwaitables.Contains(type))
               .SelectMany(type => type.GetMethods(DeclaredByTheType).Concat<MethodBase>(type.GetConstructors(DeclaredByTheType)))
               .SelectMany(method => method.MethodsItsBodyCalls()
                                           .Where(IsAConfigureAwaitThatCafReplaces)
