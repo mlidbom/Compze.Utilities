@@ -32,8 +32,24 @@ public static partial class AwaitThroughCafPolicy
          await using var stream = new MemoryStream().ConfigureAwait(false);
       }
 
+      internal static async Task EnumeratesInAnAwaitForeach()
+      {
+         await foreach(var _ in AnAsyncIterator().ConfigureAwait(false)) {}
+      }
+
+      internal static async Task EnumeratesWithACancellationTokenInAnAwaitForeach(CancellationToken cancellation)
+      {
+         await foreach(var _ in AnAsyncIterator().WithCancellation(cancellation).ConfigureAwait(false)) {}
+      }
+
       internal static ConfiguredTaskAwaitable ReturnsATaskConfiguredButNotAwaited() => AnAsyncMethod().ConfigureAwait(false);
 
       static async Task AnAsyncMethod() => await Task.Yield();
+
+      static async IAsyncEnumerable<int> AnAsyncIterator()
+      {
+         await Task.Yield();
+         yield return 1;
+      }
    }
 }
