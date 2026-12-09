@@ -4,6 +4,12 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.15.0-alpha
+
+- **`ContainExactlyInAnyOrder`: a collection's contents, in any order.** `actual.Must().ContainExactlyInAnyOrder(expected)` passes when the collection holds each element of `expected` as many times as `expected` does, and nothing else, whatever the order of either. It compares elements as `SequenceEqual` does, by their own `Equals`, so a set's own comparer doesn't decide. Its failure shows what `expected` holds that the collection lacks, in `expected`'s order, and what the collection holds that `expected` lacks, in the collection's order, then both: no more sorting both sides before `SequenceEqual`, nor reading two sorted lists to see what differs. Like the other collection assertions, it takes its element type from the collection, fails a `null` collection, and throws an `ArgumentNullException` for a `null` `expected`. It takes time in proportion to the product of the two collections' lengths.
+- **Requires a newer minor version of Compze.Threading:** 0.24.1-alpha (was 0.20.0-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: what it added since 0.20.0-alpha is `caf()` for `await foreach`, and suppressions of CA2000 where `caf()` passes an object on. Nothing in its API that 0.20.0-alpha had changed.
+  - Code of yours that also references Compze.Threading.Interprocess needs it at 0.24.1-alpha: each version of it requires exactly its own family's Compze.Threading.
+
 ## 0.14.0-alpha
 
 - **Requires a newer minor version of Compze.Threading:** 0.20.0-alpha (was 0.17.0-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: its API is the same as in 0.17.0-alpha. Nothing else changes in Compze.Must.
