@@ -34,7 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq 'length')
+          # All of the commit's runs, filtered here: GitHub's status filter can leave out a passed workflow_dispatch run.
+          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion --jq '[.[] | select(.conclusion == "success")] | length')
           if [ "$passed" -eq 0 ]; then
             echo "::error::No CI run of $GITHUB_SHA has passed: run ci.yml on it, then push the tag again."
             exit 1
