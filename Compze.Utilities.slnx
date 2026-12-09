@@ -15,6 +15,7 @@
   </Folder>
   <Folder Name="/Compze.Threading/">
     <Project Path="src/Compze.Threading/Compze.Threading.csproj" />
+    <Project Path="src/Compze.Threading.Analyzers/Compze.Threading.Analyzers.csproj" />
     <Project Path="src/Compze.Threading.Interprocess/Compze.Threading.Interprocess.csproj" />
     <Project Path="src/Compze.Threading.Testing/Compze.Threading.Testing.csproj" />
     <Project Path="test/Compze.Threading.Benchmarks/Compze.Threading.Benchmarks.csproj" />
