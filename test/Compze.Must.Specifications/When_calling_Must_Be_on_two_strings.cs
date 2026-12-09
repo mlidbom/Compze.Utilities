@@ -55,7 +55,7 @@ public class When_calling_Must_Be_on_two_strings : UniversalTestBase
                                             Expected Second line
                                             Third line
                                             --------------------------------------------------
-                                            """);
+                                            """.ReplaceLineEndings());
          }
       }
    }
@@ -93,7 +93,7 @@ public class When_calling_Must_Be_on_two_strings : UniversalTestBase
                                             --------------------------------------------------
                                             First Expected-Second Third
                                             --------------------------------------------------
-                                            """);
+                                            """.ReplaceLineEndings());
          }
       }
    }

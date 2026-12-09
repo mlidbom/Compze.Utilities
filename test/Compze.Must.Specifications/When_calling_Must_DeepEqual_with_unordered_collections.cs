@@ -69,7 +69,7 @@ public class When_calling_Must_DeepEqual_with_unordered_collections : UniversalT
                                                  "c": 3
                                                }
                                                --------------------------------------------------
-                                               """);
+                                               """.ReplaceLineEndings());
          }
       }
    }

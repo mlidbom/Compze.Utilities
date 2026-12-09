@@ -82,7 +82,7 @@ public class When_calling_Must_Be : UniversalTestBase
                                          the first failing equivalency test was: 
                                             it => Equals(it, expected)
                                          --------------------------------------------------
-                                         """);
+                                         """.ReplaceLineEndings());
       }
    }
 
@@ -115,7 +115,7 @@ public class When_calling_Must_Be : UniversalTestBase
                                          the first failing equivalency test was: 
                                             it => Equals(it, expected)
                                          --------------------------------------------------
-                                         """);
+                                         """.ReplaceLineEndings());
       }
    }
 
@@ -177,7 +177,7 @@ public class When_calling_Must_Be : UniversalTestBase
                                          the first failing equivalency test was: 
                                             it => Equals(it, expected)
                                          --------------------------------------------------
-                                         """);
+                                         """.ReplaceLineEndings());
       }
    }
 

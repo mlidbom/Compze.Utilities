@@ -27,7 +27,7 @@ public class When_a_value_has_fields_that_its_base_classes_declare : UniversalTe
          DeepEqualFailureMessage().Must().Contain("""
                                                   -  "PrivateAutoProperty": "expected"
                                                   +  "PrivateAutoProperty": "actual"
-                                                  """);
+                                                  """.ReplaceLineEndings());
    }
 
    public class one_of_which_a_field_of_a_subclass_with_the_same_name_hides : When_a_value_has_fields_that_its_base_classes_declare
@@ -80,7 +80,7 @@ public class When_a_value_has_fields_that_its_base_classes_declare : UniversalTe
                                                   "CodePage": 3
                                                 }
                                                 --------------------------------------------------
-                                                """");
+                                                """".ReplaceLineEndings());
       }
 
       public class given_two_values_that_differ_only_in_the_field_that_hides_it : one_of_which_a_field_of_a_subclass_with_the_same_name_hides
@@ -104,7 +104,7 @@ public class When_a_value_has_fields_that_its_base_classes_declare : UniversalTe
                                                   -  "ClassWithAValueField.Value": "expected field",
                                                   +  "ClassWithAValueField.Value": "actual field",
                                                      "Value": "property"
-                                                  """);
+                                                  """.ReplaceLineEndings());
    }
 
    class ClassWithAPrivateField(string privateField)

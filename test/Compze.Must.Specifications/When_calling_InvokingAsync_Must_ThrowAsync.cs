@@ -69,7 +69,7 @@ public class When_calling_InvokingAsync_Must_ThrowAsync : UniversalTestBase
                             Expected a System.ArgumentException
                             but got a System.InvalidOperationException
                             --------------------------------------------------
-                            """);
+                            """.ReplaceLineEndings());
             }
          }
       }
@@ -122,7 +122,7 @@ public class When_calling_InvokingAsync_Must_ThrowAsync : UniversalTestBase
                             --------------------------------------------------
                             Expected a System.InvalidOperationException, but no exception was thrown
                             --------------------------------------------------
-                            """);
+                            """.ReplaceLineEndings());
             }
          }
       }

@@ -46,7 +46,7 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
                                     --------------------------------------------------
                                     C:\Program Files
                                     --------------------------------------------------
-                                    """);
+                                    """.ReplaceLineEndings());
    }
 
    public class that_is_a_null_list : When_asserting_on_a_subject_declared_nullable

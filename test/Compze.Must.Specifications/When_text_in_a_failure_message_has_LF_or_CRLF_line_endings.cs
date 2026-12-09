@@ -36,5 +36,5 @@ public class When_text_in_a_failure_message_has_LF_or_CRLF_line_endings : Univer
                                       -expected second
                                       +actual second
                                        third
-                                      """);
+                                      """.ReplaceLineEndings());
 }

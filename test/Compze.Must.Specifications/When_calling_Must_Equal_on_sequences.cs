@@ -75,6 +75,6 @@ public class When_calling_Must_SequenceEqual : UniversalTestBase
                                         ]
                                       }
                                       --------------------------------------------------
-                                      """");
+                                      """".ReplaceLineEndings());
    }
 }

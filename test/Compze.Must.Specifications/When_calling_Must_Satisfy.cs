@@ -86,6 +86,6 @@ public class When_calling_Must_Satisfy : UniversalTestBase
                                         "Status": "Unmarried"
                                       }
                                       --------------------------------------------------
-                                      """);
+                                      """.ReplaceLineEndings());
    }
 }

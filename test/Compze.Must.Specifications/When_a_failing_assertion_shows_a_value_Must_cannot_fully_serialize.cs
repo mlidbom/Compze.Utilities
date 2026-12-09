@@ -60,7 +60,7 @@ public class When_a_failing_assertion_shows_a_value_Must_cannot_fully_serialize 
             --------------------------------------------------
             Compze.Must.Specifications.When_a_failing_assertion_shows_a_value_Must_cannot_fully_serialize+HasAGetterThatThrows
             --------------------------------------------------
-            """);
+            """.ReplaceLineEndings());
 
       [XF] public void DeepEqual_fails_instead_of_comparing_values_that_are_equal() =>
          MessageOf(() => _actual.Must().DeepEqual(new HasAGetterThatThrows())).Must().Contain("DeepEqual could not compare the values, because Must could not serialize them both.");

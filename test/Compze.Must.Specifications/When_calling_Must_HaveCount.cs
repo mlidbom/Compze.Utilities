@@ -44,7 +44,7 @@ public class When_calling_Must_HaveCount : UniversalTestBase
                                  --------------------------------------------------
                                  5 was a System.Int32
                                  --------------------------------------------------
-                                 """);
+                                 """.ReplaceLineEndings());
 
 
    [XF] public void it_throws_when_expected_empty_but_not()

@@ -63,7 +63,7 @@ public class When_calling_Must_DeepEqual : UniversalTestBase
                                               "PublicProperty": "public_expected"
                                             }
                                             --------------------------------------------------
-                                            """");
+                                            """".ReplaceLineEndings());
          }
       }
 

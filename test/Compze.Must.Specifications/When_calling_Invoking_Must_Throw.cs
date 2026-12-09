@@ -39,7 +39,7 @@ public class When_calling_Invoking_Must_Throw : UniversalTestBase
                                                Expected a System.ArgumentException 
                                                but got a System.InvalidOperationException
                                                --------------------------------------------------
-                                               """);
+                                               """.ReplaceLineEndings());
          }
       }
    }
@@ -79,7 +79,7 @@ public class When_calling_Invoking_Must_Throw : UniversalTestBase
                                                --------------------------------------------------
                                                Expected a System.InvalidOperationException, but no exception was thrown
                                                --------------------------------------------------
-                                               """);
+                                               """.ReplaceLineEndings());
          }
       }
    }

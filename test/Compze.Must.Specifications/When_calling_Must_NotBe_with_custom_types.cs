@@ -78,7 +78,7 @@ public class When_calling_Must_NotBe_with_custom_types : UniversalTestBase
                                       "_value": 99
                                     }
                                     --------------------------------------------------
-                                    """);
+                                    """.ReplaceLineEndings());
 
       [XF] public void it_throws_and_includes_the_failing_predicate_in_the_message() =>
          Invoking(() => _actual.Must().NotBe(_unexpected))

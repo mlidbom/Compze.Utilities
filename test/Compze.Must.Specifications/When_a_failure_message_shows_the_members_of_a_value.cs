@@ -17,7 +17,7 @@ public class When_a_failure_message_shows_the_members_of_a_value : UniversalTest
                                       "_uppsala": 5,
                                       "Åre": 1
                                     }
-                                    """);
+                                    """.ReplaceLineEndings());
 
       string MessageIn(string culture)
       {
