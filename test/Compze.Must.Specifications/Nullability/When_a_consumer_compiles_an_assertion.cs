@@ -69,6 +69,7 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
       [XF] public void BeEmpty_narrows_the_context_to_a_non_nullable_sequence() => Compiling("IEnumerable<string> narrowed = subject.Must().BeEmpty().Actual;").WarningsAndErrors.Must().BeEmpty();
       [XF] public void NotBeEmpty_narrows_the_context_to_a_non_nullable_sequence() => Compiling("IEnumerable<string> narrowed = subject.Must().NotBeEmpty().Actual;").WarningsAndErrors.Must().BeEmpty();
       [XF] public void SequenceEqual_narrows_the_context_to_a_non_nullable_sequence() => Compiling("""IEnumerable<string> narrowed = subject.Must().SequenceEqual(new[] { "a" }).Actual;""").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void ContainExactlyInAnyOrder_narrows_the_context_to_a_non_nullable_sequence() => Compiling("""IEnumerable<string> narrowed = subject.Must().ContainExactlyInAnyOrder(new[] { "a" }).Actual;""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void Contain_narrows_the_context_to_a_non_nullable_sequence() => Compiling("""IEnumerable<string> narrowed = subject.Must().Contain("a").Actual;""").WarningsAndErrors.Must().BeEmpty();
    }
 
@@ -88,6 +89,7 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
    public class on_a_list_whose_elements_are_declared_nullable() : When_a_consumer_compiles_an_assertion("List<string?> subject")
    {
       [XF] public void SequenceEqual_with_strings_compiles_without_warnings() => Compiling("""subject.Must().SequenceEqual(["a", "b"]);""").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void ContainExactlyInAnyOrder_with_strings_compiles_without_warnings() => Compiling("""subject.Must().ContainExactlyInAnyOrder(["a", "b"]);""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void Contain_with_a_string_compiles_without_warnings() => Compiling("""subject.Must().Contain("a");""").WarningsAndErrors.Must().BeEmpty();
    }
 
@@ -97,6 +99,9 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
       [XF] public void SequenceEqual_with_no_expected_values_compiles_without_warnings() => Compiling("subject.Must().SequenceEqual([]);").WarningsAndErrors.Must().BeEmpty();
       [XF] public void SequenceEqual_with_values_of_a_narrower_type_than_the_elements_compiles_without_warnings() => Compiling("""subject.Must().SequenceEqual(["a"]);""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void SequenceEqual_with_values_of_several_types_compiles_without_warnings() => Compiling("""subject.Must().SequenceEqual([1, "a"]);""").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void ContainExactlyInAnyOrder_with_no_expected_values_compiles_without_warnings() => Compiling("subject.Must().ContainExactlyInAnyOrder([]);").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void ContainExactlyInAnyOrder_with_values_of_a_narrower_type_than_the_elements_compiles_without_warnings() => Compiling("""subject.Must().ContainExactlyInAnyOrder(["a"]);""").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void ContainExactlyInAnyOrder_with_values_of_several_types_compiles_without_warnings() => Compiling("""subject.Must().ContainExactlyInAnyOrder([1, "a"]);""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void Contain_with_an_item_of_a_narrower_type_than_the_elements_compiles_without_warnings() => Compiling("""subject.Must().Contain("a");""").WarningsAndErrors.Must().BeEmpty();
    }
 

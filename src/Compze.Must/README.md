@@ -174,7 +174,7 @@ accepted.Must().NotBeNull().BeTrue();
 ```
 
 A `null` *expected* value is different: it is a bug in the test. Where null can't be what anyone expects, as for
-`StartWith`, `Contain`, `SequenceEqual` and the comparisons, the assertion throws an `ArgumentNullException` naming the
+`StartWith`, `Contain`, `SequenceEqual`, `ContainExactlyInAnyOrder` and the comparisons, the assertion throws an `ArgumentNullException` naming the
 expected value's expression. The compiler warns about such a value first.
 
 Your own assertions accept nullable subjects the same way: build them on `RunAssertionThatANullValueFails`, as
@@ -337,7 +337,7 @@ await InvokingAsync(() => repository.SaveAsync(order))
 | Nullability | `NotBeNull` (narrows to the non-null type, and an `int?` to an `int`), `BeNull` |
 | Boolean | `BeTrue`, `BeFalse` |
 | Strings | `Contain`, `NotContain`, `StartWith`, `EndWith`, `BeNullOrEmpty`, `NotBeNullOrEmpty`, `NotBeNullOrWhiteSpace` |
-| Collections | `HaveCount`, `BeEmpty`, `NotBeEmpty`, `Contain`, `SequenceEqual` |
+| Collections | `HaveCount`, `BeEmpty`, `NotBeEmpty`, `Contain`, `SequenceEqual`, `ContainExactlyInAnyOrder` |
 | Comparison | `BeGreaterThan`, `BeGreaterThanOrEqualTo`, `BeLessThan`, `BeLessThanOrEqualTo`, `BePositive`, `BeNegative` |
 | Type | `BeExactType<T>`, `BeAssignableTo<T>` (both narrow the context to `T`) |
 | Value sets | `BeOneOf`, `BeValidEnumValue` |
@@ -349,6 +349,15 @@ it. So the expected values need no element type of their own: `names.Must().Sequ
 `shapes.Must().Contain(circle)` compile, as does `SequenceEqual(["a", "b"])` on a `List<string?>`. The assertions
 chained after one see a sequence, not the subject's own collection type. A struct collection, such as an
 `ImmutableArray<T>`, reaches them through `.AsEnumerable()`. A set's own comparer decides what it contains.
+
+`ContainExactlyInAnyOrder` is `SequenceEqual` with the order left out: it passes when the subject holds each expected
+element as many times as the expected values do, and nothing else. It compares elements as `SequenceEqual` does, by
+their own `Equals`. Its failure shows what the expected values hold that the subject lacks, and what the subject holds
+that they lack, so nobody has to sort both sides to compare them:
+
+```csharp
+openQuestions.Must().ContainExactlyInAnyOrder(["Which reading?", "Which meaning?"]);
+```
 
 ## Custom assertions with arguments
 

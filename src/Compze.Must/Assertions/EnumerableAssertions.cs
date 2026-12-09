@@ -55,4 +55,36 @@ public static class EnumerableAssertions
              {context.ExpressionValue(expectedExpression, expected)}
              """);
    }
+
+   /// <summary>
+   /// Asserts that the sequence holds exactly the elements of <paramref name="expected"/>, in any order: each element as many times<br/>
+   /// as <paramref name="expected"/> holds it, and nothing else. On failure it shows what <paramref name="expected"/> holds that the<br/>
+   /// sequence lacks, and what the sequence holds that <paramref name="expected"/> lacks, each in the order its collection has it.
+   /// </summary>
+   /// <remarks>
+   /// Elements are compared as <see cref="SequenceEqual{TElement}"/> compares them, by <see cref="EqualityComparer{T}.Default"/>.<br/>
+   /// A <see langword="null"/> sequence fails, so the returned context is non-nullable. A <see langword="null"/> <paramref name="expected"/><br/>
+   /// is a bug in the test: it throws an <see cref="ArgumentNullException"/>.
+   /// </remarks>
+   public static IAssertionContext<IEnumerable<TElement>> ContainExactlyInAnyOrder<TElement>(this IAssertionContext<IEnumerable<TElement>?> context, IEnumerable<TElement> expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
+   {
+      //review-naming: ContainExactlyInAnyOrder, after AssertJ's containsExactlyInAnyOrder, with Must's Contain. JAStudio suggested
+      //   HoldExactlyInAnyOrder. (Claude, 2026-12-09)
+      Argument.NotNull(expected, expectedExpression);
+      return context.RunAssertionThatANullValueFails(
+         it => DifferenceInElements<TElement>.Between(it, expected).IsNone,
+         messageOverride: _ => FailureMessage(DifferenceInElements<TElement>.Between(context.Actual._assert().NotNull(), expected)));
+
+      string FailureMessage(DifferenceInElements<TElement> difference) =>
+         $"""
+          {context.FailingAssertionHeading(nameof(ContainExactlyInAnyOrder), [new(expectedExpression, expected)])}
+          {ElementsIfAny($"What {expectedExpression} holds and {context.Expression} lacks", difference.Missing)}
+          {ElementsIfAny($"What {context.Expression} holds and {expectedExpression} lacks", difference.Extra)}
+          {context.ExpressionValue()}
+          {context.ExpressionValue(expectedExpression, expected)}
+          """.RemoveLinesWhere(it => it == AssertionContext.RemoveLine);
+
+      string ElementsIfAny(string description, IReadOnlyList<TElement> elements) =>
+         elements.Count == 0 ? AssertionContext.RemoveLine : context.ExpressionValue(description, elements);
+   }
 }

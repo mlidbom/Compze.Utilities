@@ -16,6 +16,7 @@ public class When_an_assertion_is_given_a_null_expected_value : UniversalTestBas
    [XF] public void StartWith_throws_ArgumentNullException() => Invoking(() => "text".Must().StartWith(_nullString)).Must().Throw<ArgumentNullException>();
    [XF] public void EndWith_throws_ArgumentNullException() => Invoking(() => "text".Must().EndWith(_nullString)).Must().Throw<ArgumentNullException>();
    [XF] public void SequenceEqual_throws_ArgumentNullException() => Invoking(() => _aSequence.Must().SequenceEqual(_nullSequence)).Must().Throw<ArgumentNullException>();
+   [XF] public void ContainExactlyInAnyOrder_throws_ArgumentNullException() => Invoking(() => _aSequence.Must().ContainExactlyInAnyOrder(_nullSequence)).Must().Throw<ArgumentNullException>();
    [XF] public void BeGreaterThan_throws_ArgumentNullException() => Invoking(() => "b".Must().BeGreaterThan(_nullString)).Must().Throw<ArgumentNullException>();
    [XF] public void BeGreaterThanOrEqualTo_throws_ArgumentNullException() => Invoking(() => "b".Must().BeGreaterThanOrEqualTo(_nullString)).Must().Throw<ArgumentNullException>();
    [XF] public void BeLessThan_throws_ArgumentNullException() => Invoking(() => "b".Must().BeLessThan(_nullString)).Must().Throw<ArgumentNullException>();

@@ -57,6 +57,7 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void BeEmpty_throws_AssertionFailedException() => Invoking(() => _subject.Must().BeEmpty()).Must().Throw<AssertionFailedException>();
       [XF] public void NotBeEmpty_throws_AssertionFailedException() => Invoking(() => _subject.Must().NotBeEmpty()).Must().Throw<AssertionFailedException>();
       [XF] public void SequenceEqual_throws_AssertionFailedException() => Invoking(() => _subject.Must().SequenceEqual(Array.Empty<int>())).Must().Throw<AssertionFailedException>();
+      [XF] public void ContainExactlyInAnyOrder_throws_AssertionFailedException() => Invoking(() => _subject.Must().ContainExactlyInAnyOrder(Array.Empty<int>())).Must().Throw<AssertionFailedException>();
       [XF] public void Contain_throws_AssertionFailedException() => Invoking(() => _subject.Must().Contain(1)).Must().Throw<AssertionFailedException>();
       [XF] public void BeNull_does_not_throw() => _subject.Must().BeNull();
 
@@ -120,6 +121,7 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void HaveCount_returns_a_context_holding_the_list() => _subject.Must().HaveCount(1).Actual.Must().ReferenceEqual(_subject);
       [XF] public void NotBeEmpty_returns_a_context_holding_the_list() => _subject.Must().NotBeEmpty().Actual.Must().ReferenceEqual(_subject);
       [XF] public void SequenceEqual_returns_a_context_holding_the_list() => _subject.Must().SequenceEqual([1]).Actual.Must().ReferenceEqual(_subject);
+      [XF] public void ContainExactlyInAnyOrder_returns_a_context_holding_the_list() => _subject.Must().ContainExactlyInAnyOrder([1]).Actual.Must().ReferenceEqual(_subject);
       [XF] public void Contain_returns_a_context_holding_the_list() => _subject.Must().Contain(1).Actual.Must().ReferenceEqual(_subject);
    }
 
