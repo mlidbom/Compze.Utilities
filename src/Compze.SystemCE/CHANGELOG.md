@@ -22,8 +22,8 @@ CA1305, "Specify IFormatProvider", is answered by the method's sname instead of 
   `AppendInvariant` comes from Compze.Internals.SystemCE: replace `using Compze.Internals.SystemCE.TextCE;` with
   `using Compze.SystemCE.TextCE;`. It now formats into a pooled buffer, then copies that into the builder.
 - **Breaking: `IntCE.ParseInvariant(text)` is `int.ParseInvariant(text)`.** `IntCE`'s `ToStringInvariant()` on an `int` is gone too,
-  and the same call, `count.ToStringInvariant()`, now reaches the new one for every `IFormattable`, with no change at the call. `IntCE`
-  keeps its sequences: `Through`, `Until` and `By`.
+  and the same call, `count.ToStringInvariant()`, now reaches the new one for every `IFormattable`, with no change at the call: a
+  package compiled against 0.1.0-beta that calls it still runs. `IntCE` keeps its sequences: `Through`, `Until` and `By`.
 
 ## 0.1.0-beta
 
