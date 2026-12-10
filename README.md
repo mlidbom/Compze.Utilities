@@ -9,6 +9,7 @@ cadence:
 | Compze.Unit | Compze.Unit | The `Unit` type the BCL lacks. |
 | Compze.Must | Compze.Must | Assertions whose failure messages do the debugging for you, with a fluent API that is trivially easy to extend. |
 | Compze.Underscore | Compze.Underscore | Code that reads the way you would describe the algorithm in words: the pipe forward operator and friends. |
+| Compze.SystemCE | Compze.SystemCE | Small conveniences over the BCL: `StartsWithOrdinal`, `5.Seconds()`, `1.Through(5)`, a list with value equality, and more. |
 | Compze.xUnit | Compze.xUnit, Compze.xUnitBDD, Compze.xUnitMatrix | xUnit v3 extensions: BDD-style specifications, and every test run against every combination of pluggable components. |
 
 Each package's own README.md, in `src/<package>`, says how to use it, and its CHANGELOG.md what changed in each version.

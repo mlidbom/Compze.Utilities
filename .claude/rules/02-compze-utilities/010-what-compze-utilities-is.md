@@ -15,6 +15,9 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 - **Compze.Contracts:** fluent runtime assertions for preconditions, invariants and state checks. netstandard2.0.
 - **Compze.Unit:** the `Unit` type. netstandard2.0.
 - **Compze.Underscore:** the pipe forward operator and friends. netstandard2.0.
+- **Compze.SystemCE:** small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`, `5.Seconds()` and
+  `FailureGatherer`. It depends on Compze.Contracts alone, and stays below Compze.Threading, so that every library here may use
+  it. Compze.Internals.SystemCE, in Compze, is Compze's own kitchen sink beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
   project.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;

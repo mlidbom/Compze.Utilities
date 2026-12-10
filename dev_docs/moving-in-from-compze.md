@@ -57,6 +57,21 @@ family while Compze's packages stay. DbPool's packages stay on the same versions
 families' releases from here (DbPool main cb48807). Compze and DbPool move to the Threading family later, together, each as
 a release of its own (`compze-owner-rep`, 2026-12-05).
 
+## Compze.SystemCE: what consumers rely on, split from Compze.Internals.SystemCE
+
+Not a family that moved whole: Magnus decided on 2026-12-10, on topic `088d0298ff9c4bf8853aa10467c27cac`, that what
+consumers rely on of Compze.Internals.SystemCE becomes a stable family here, while Compze.Internals.SystemCE stays in Compze
+as its internal kitchen sink, depending on this one. Compze's `dev_docs/WIP/systemce-split.md` is the inventory he approved:
+each public type, whether it moved, and why.
+
+- **Copied, not exported with history:** the types moved out of a package that stays, so `C-Export-ProjectsWithHistory`,
+  which moves whole projects, didn't fit. Their history is in Compze's.
+- **Their specifications came along** from Compze's Compze.Internals.SystemCE.Tests, and new ones cover what had none.
+- **It depends on Compze.Contracts alone,** below Compze.Threading: `FailureGatherer` awaits with `ConfigureAwait(false)`.
+- **What changed on the way** is in the package's CHANGELOG.md, 0.1.0-beta.
+- **Not done:** Must, xUnitMatrix, Threading.Testing and the specification harness keep their copies of SystemCE helpers.
+  Whether they take this family instead is a question of their own dependencies.
+
 ## What is left
 
 An unreleased Threading.Interprocess design, Compze branch `interprocess-object-maps-its-file` (036f2e8fc), is ported here
