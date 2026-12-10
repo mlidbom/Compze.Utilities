@@ -12,9 +12,10 @@ public static partial class IntCE
    // ReSharper disable once UnusedMember.Global Called by packages compiled against 0.1.0-beta, such as Compze.Sql.PostgreSql 0.12.5-alpha, which no inspection sees.
    public static string ToStringInvariant(int value)
    {
-      //todo: remove once Compze has released its packages against Compze.SystemCE 0.2.0-beta, as a breaking change to an API Compze's
-      //   packages use ships in two releases (the repository's rule on who depends on these packages; 2026-12-10): the published
-      //   Compze.Sql.PostgreSql 0.12.5-alpha calls it, and the release's binding check refuses a Compze.SystemCE without it.
+      //todo: remove once Compze.Sql.PostgreSql has released against 0.2.0-beta (its published 0.12.5-alpha binds
+      //   IntCE.ToStringInvariant(int)), as a breaking change to an API Compze's packages use ships in two releases (the repository's
+      //   rule on who depends on these packages; compze-owner-rep, 2026-12-10). Until then, the release's binding check refuses a
+      //   Compze.SystemCE without it.
       return value.ToStringInvariant();
    }
 }
