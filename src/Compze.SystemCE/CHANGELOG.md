@@ -4,6 +4,16 @@ All notable changes to Compze.SystemCE will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.3.0-beta
+
+- **New: `T.TryParseInvariant(text, out result)` on every `IParsable<T>`,** the try-form of `ParseInvariant`, with
+  `using Compze.SystemCE;`: `long.TryParseInvariant(text, out var count)`, `TimeSpan.TryParseInvariant(text, out var duration)`. It
+  reads by the invariant culture, and returns false, not an exception, for text that holds no value of the type, null included.
+- **New: `T.TryParseInvariant(text, styles, out result)` on every `INumberBase<T>`,** for numbers written in given `NumberStyles`:
+  `int.TryParseInvariant(text, NumberStyles.HexNumber, out var id)`.
+- Both take a nullable text and carry the nullability attributes of the BCL's `TryParse`, so the compiler knows the text isn't null
+  when they return true, as it does after `TryParse`.
+
 ## 0.2.0-beta
 
 Formatting and parsing by the invariant culture, for every type that can be formatted or parsed, so that the .NET analyzers' rule

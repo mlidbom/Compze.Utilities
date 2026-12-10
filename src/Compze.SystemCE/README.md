@@ -23,15 +23,18 @@ or a log line changes with the machine: `1,5` in Sweden, the day before the mont
 call. These say it in their name:
 
 ```csharp
+using System.Globalization;
 using Compze.SystemCE;
 using Compze.SystemCE.TextCE;
 using static Compze.SystemCE.StringCE;
 
-var key = Invariant($"focus:{size.Width}x{size.Height}:r{radius:0}"); // string.Create(CultureInfo.InvariantCulture, $"…")
-var shown = InCurrentCulture($"{count} windows moved");              // for text people read
-var argument = workerCount.ToStringInvariant();                      // any IFormattable: int, long, double, DateTime, TimeSpan…
+var key = Invariant($"focus:{size.Width}x{size.Height}:r{radius:0}");   // string.Create(CultureInfo.InvariantCulture, $"…")
+var shown = InCurrentCulture($"{count} windows moved");                 // for text people read
+var argument = workerCount.ToStringInvariant();                         // any IFormattable: int, long, double, DateTime, TimeSpan…
 var hex = vendorId.ToStringInvariant("X4");
-var count = long.ParseInvariant(text);                               // any IParsable<T>
+var count = long.ParseInvariant(text);                                  // any IParsable<T>
+if(long.TryParseInvariant(text, out var parsed)) { }                    // false, not an exception, for text that isn't a long
+if(int.TryParseInvariant(text, NumberStyles.HexNumber, out var id)) { } // with number styles: any INumberBase<T>
 report.AppendLineInvariant($"{name}: {elapsed.TotalMilliseconds:F2} ms");
 ```
 
