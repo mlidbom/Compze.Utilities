@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <!-- Environment.PhysicalCoreCount reads the processor topology from Windows and macOS through pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Small conveniences over .NET's base class library, each reading better than, or doing what, the BCL does not: string comparisons that say how they compare, such as StartsWithOrdinal; 5.Seconds(); 1.Through(5); an immutable list with value equality; running every step of a teardown and throwing all their failures; and more.</Description>
+    <PackageTags>compze;bcl;extensions;string;ordinal;timespan;value-equality</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Compze.Contracts\Compze.Contracts.csproj" />
+  </ItemGroup>
+</Project>
