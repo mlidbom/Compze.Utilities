@@ -1,6 +1,5 @@
+using Compze.Threading;
 using Compze.Threading.Tasks;
-using Compze.Utilities.Tests.Infrastructure.SystemCE.ThreadingCE;
-using Compze.Utilities.Tests.Infrastructure.SystemCE.ThreadingCE.TasksCE;
 
 namespace Compze.Utilities.Tests.Infrastructure.Diagnostics;
 
@@ -18,9 +17,9 @@ public static class TaskTimeoutDiagnosticsCE
       /// is late, it would run only once the pool frees up, and the dump would show the process after the stall instead of in it.</remarks>
       public async Task WaitAsyncDumpingTheProcessOnTimeout(TimeSpan timeout, string whatIsAwaited)
       {
-         var evidence = await TaskCE.RunOnDedicatedThreadAsync(() => ((IAsyncResult)@this).AsyncWaitHandle.WaitOne(timeout)
+         var evidence = await Task.RunOnDedicatedThreadAsync(() => ((IAsyncResult)@this).AsyncWaitHandle.WaitOne(timeout)
                                                                         ? null
-                                                                        : new TimeoutEvidence(ThreadPoolCE.DescribeState(), TestProcessDump.Write($"timeout awaiting {whatIsAwaited}"))).caf();
+                                                                        : new TimeoutEvidence(ThreadPool.DescribeState(), TestProcessDump.Write($"timeout awaiting {whatIsAwaited}"))).caf();
          if(evidence is null)
          {
             await @this.caf();
