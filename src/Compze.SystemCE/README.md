@@ -16,6 +16,28 @@ header.EqualsOrdinalIgnoreCase("Content-Type");
 name.ToLowerInvariantIntentional();          // lower case as the form wanted, such as for a file name: not to compare
 ```
 
+## Formatting and parsing by the invariant culture, saying so in the call
+
+A plain `$"…"`, `ToString()` or `Parse(text)` formats and reads numbers and dates by the current culture's rules, so a file name, a key
+or a log line changes with the machine: `1,5` in Sweden, the day before the month in Britain. The analyzers ask for a culture at each
+call. These say it in their name:
+
+```csharp
+using Compze.SystemCE;
+using Compze.SystemCE.TextCE;
+using static Compze.SystemCE.StringCE;
+
+var key = Invariant($"focus:{size.Width}x{size.Height}:r{radius:0}"); // string.Create(CultureInfo.InvariantCulture, $"…")
+var shown = InCurrentCulture($"{count} windows moved");              // for text people read
+var argument = workerCount.ToStringInvariant();                      // any IFormattable: int, long, double, DateTime, TimeSpan…
+var hex = vendorId.ToStringInvariant("X4");
+var count = long.ParseInvariant(text);                               // any IParsable<T>
+report.AppendLineInvariant($"{name}: {elapsed.TotalMilliseconds:F2} ms");
+```
+
+`Invariant($"…")` allocates only the string it returns, where `FormattableString.Invariant($"…")` also allocates a
+`FormattableString` and boxes each value.
+
 ## Time spans and integer sequences that read as they would be said
 
 ```csharp
@@ -52,7 +74,6 @@ FailureGatherer.RunEach("The host failed both to stop and to release its connect
 ## And more
 
 - `Join()` and `Join(separator)` at the end of a chain of strings.
-- `ParseInvariant` and `ToStringInvariant()` of an `int`, by the invariant culture.
 - `GetOrAdd` and `GetOrAddNewValue` on any `IDictionary<TKey, TValue>`.
 - `CartesianProduct()`: every combination that takes one item from each list.
 - `Environment.PhysicalCoreCount`: the physical cores the process may run on, where `Environment.ProcessorCount` counts hardware threads.

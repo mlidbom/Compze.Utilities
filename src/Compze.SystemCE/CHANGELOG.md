@@ -4,6 +4,27 @@ All notable changes to Compze.SystemCE will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.2.0-beta
+
+Formatting and parsing by the invariant culture, for every type that can be formatted or parsed, so that the .NET analyzers' rule
+CA1305, "Specify IFormatProvider", is answered by the method's sname instead of a `CultureInfo.InvariantCulture` at each call.
+
+- **New: `Invariant($"…")`, an interpolated string with each value formatted by the invariant culture,** with
+  `using static Compze.SystemCE.StringCE;`: `Invariant($"Waited {seconds:0.0} s")` is `"Waited 1.5 s"` on every machine. It allocates
+  only the string, where `FormattableString.Invariant($"…")` also allocates a `FormattableString` and boxes each value, and takes a `+`
+  of several interpolated strings as one. Its twin, `InCurrentCulture($"…")`, formats by the current culture, for text that people read.
+- **New: `ToStringInvariant(format)` on every `IFormattable`,** such as the numbers, `DateTime` and `TimeSpan`, with `using Compze.SystemCE;`:
+  `count.ToStringInvariant()`, `vendorId.ToStringInvariant("X4")`. Generic, so a value of a struct isn't boxed.
+- **New: `T.ParseInvariant(text)` on every `IParsable<T>`,** a static member of the type, with `using Compze.SystemCE;`:
+  `long.ParseInvariant(text)`, `DateTime.ParseInvariant(text)`.
+- **New: `AppendInvariant($"…")` and `AppendLineInvariant($"…")` on a `StringBuilder`,** with `using Compze.SystemCE.TextCE;`: they
+  append an interpolated string formatted by the invariant culture, and `AppendLineInvariant` a line terminator after it.
+  `AppendInvariant` comes from Compze.Internals.SystemCE: replace `using Compze.Internals.SystemCE.TextCE;` with
+  `using Compze.SystemCE.TextCE;`. It now formats into a pooled buffer, then copies that into the builder.
+- **Breaking: `IntCE.ParseInvariant(text)` is `int.ParseInvariant(text)`.** `IntCE`'s `ToStringInvariant()` on an `int` is gone too,
+  and the same call, `count.ToStringInvariant()`, now reaches the new one for every `IFormattable`, with no change at the call. `IntCE`
+  keeps its sequences: `Through`, `Until` and `By`.
+
 ## 0.1.0-beta
 
 - **The first release: the conveniences of Compze.Internals.SystemCE that are designed for every consumer, with an API kept stable.**
