@@ -37,8 +37,10 @@ made, and what is left.
   `DeclaredTypeCE` with `DeclaredTypeOf<T>` and `ComparisonOperatorsOf<T>`, which keep its failure messages as they were.
 - **The code policies** are copies of Compze's generic ones, in `test/Compze.Utilities.Tests.CodePolicies`.
 - **The Threading family** depends on nothing of Compze's: Threading.Interprocess dropped its unused Compze.Internals.SystemCE
-  reference; Threading.Testing has copies of SystemCE's `TaskCE.RunAsync`, `RunOnDedicatedThreadAsync` and
-  `ThreadPoolCE.DescribeState`, dropped its gates' log lines with Compze.Internals.Logging, and dropped
+  reference; Threading.Testing had copies of SystemCE's `TaskCE.RunAsync`, `RunOnDedicatedThreadAsync` and
+  `ThreadPoolCE.DescribeState`, until they moved into Compze.Threading in 0.26.0-alpha as `Task.RunOnThreadPoolAsync`,
+  `Task.RunOnDedicatedThreadAsync` and `ThreadPool.DescribeState`; it dropped its gates' log lines with
+  Compze.Internals.Logging, and dropped
   `IThreadGate.FailTransactionOnPreparePostPassThrough`, a breaking change its changelog says how to upgrade from.
 - **The specification harness,** `test/Compze.Utilities.Tests.Infrastructure`, holds copies of what the Threading family's
   specifications used of Compze.Tests.Infrastructure, Compze.Internals.Testing and SystemCE, nothing more; what Compze's
