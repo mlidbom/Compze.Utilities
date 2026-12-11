@@ -45,7 +45,7 @@ public sealed class MatrixCombination : IXunitSerializable
    // ReSharper disable once UnusedMember.Global
    public MatrixCombination() => DimensionValues = [];
 
-   MatrixCombination(IEnumerable<Enum> dimensionValues) => DimensionValues = dimensionValues.ToList();
+   MatrixCombination(IEnumerable<Enum> dimensionValues) => DimensionValues = [.. dimensionValues];
 
    void IXunitSerializable.Serialize(IXunitSerializationInfo info)
    {
@@ -71,7 +71,7 @@ public sealed class MatrixCombination : IXunitSerializable
       if(dimensionValueNames.Count != dimensionEnumTypes.Length)
          throw new ArgumentException($"Dimension values: [{string.Join(", ", dimensionValueNames)}] do not match the specified dimension enum types [{string.Join(", ", dimensionEnumTypes.Select(it => it.Name))}]");
 
-      return new MatrixCombination(dimensionValueNames.Zip(dimensionEnumTypes, NameToEnum).ToList());
+      return new MatrixCombination(dimensionValueNames.Zip(dimensionEnumTypes, NameToEnum));
    }
 
    static Enum NameToEnum(string dimensionValueName, Type dimensionEnumType)
