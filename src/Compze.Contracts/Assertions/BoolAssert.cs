@@ -4,11 +4,28 @@ using System.Runtime.CompilerServices;
 namespace Compze.Contracts;
 
 /// <summary>Boolean assertion extensions for <see cref="ContractAsserter"/>.</summary>
-public static class BoolAssert
+public static partial class BoolAssert
 {
    extension(ContractAsserter @this)
    {
+      ///<summary>Throws if <paramref name="value"/> is false, with <paramref name="message"/> as the exception's whole message, written as an<br/>
+      /// interpolated string: <c>Assert(found, $"No user {userId}")</c>. The message is formatted only when the assertion fails, so a<br/>
+      /// passing assertion allocates nothing, whatever values the message holds.</summary>
+      ///<remarks>An interpolated string with no values, or only constant ones, is a constant string, which the compiler passes to<br/>
+      /// <see cref="extension(ContractAsserter).Assert(bool, string)"/> as the asserted expression instead. Write such a message as a lambda, which costs nothing<br/>
+      /// when it captures nothing: <c>Assert(found, () => "No such user")</c>.</remarks>
+      [MethodImpl(MethodImplOptions.AggressiveInlining)]
+      public ContractAsserter Assert([DoesNotReturnIf(false)] bool value,
+                                     [InterpolatedStringHandlerArgument(nameof(value))] ref AssertInterpolatedStringHandler message)
+      {
+         if(!value) @this.ThrowFailedWithMessage(message.FormattedMessage());
+         return @this;
+      }
+
       ///<summary>Throws if <paramref name="value"/> is false, with the message <paramref name="createMessage"/> produces as the exception's whole message.</summary>
+      ///<remarks>A lambda that captures a value, such as <c>() => $"No user {userId}"</c>, costs a closure and a delegate on every call, also when<br/>
+      /// the assertion holds: write a message that is no more than an interpolated string as one, which<br/>
+      /// <see cref="extension(ContractAsserter).Assert(bool, ref AssertInterpolatedStringHandler)"/> formats only when the assertion fails.</remarks>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool value,
                                      Func<string> createMessage)

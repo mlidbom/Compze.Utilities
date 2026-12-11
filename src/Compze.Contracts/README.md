@@ -27,6 +27,15 @@ void Transfer(Account from, Account to, decimal amount)
 
 **All the assertion methods that do not take an explicit separate argument for the message use `CallerArgumentExpression` to ensure that you can know exactly what assertion failed**
 
+#### A message of your own
+```csharp
+Contract.State.Assert(user.IsActive, $"The user {user.Id} is not active");   // formatted only if the assertion fails
+Contract.State.Assert(found, () => DescribeWhatIsMissing());                 // for a message that takes real work
+```
+Written as an interpolated string, the message is formatted only when the assertion fails: a passing assertion allocates
+nothing, whatever values the message holds. A message with no values in it is a plain string, which `Assert` takes as the
+asserted expression instead: write it as a lambda, `() => "No such user"`, which costs nothing when it captures nothing.
+
 #### Mixing it up with Compze.Fluent
 ```csharp
 public OperationResult SomeBusinessMethod(Guid userId) =>
