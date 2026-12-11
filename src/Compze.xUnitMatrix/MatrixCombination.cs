@@ -26,7 +26,7 @@ public sealed class MatrixCombination : IXunitSerializable
    public static MatrixCombination Current => TryGetCurrent() ?? throw new NoCurrentMatrixCombinationException();
 #pragma warning restore CA1065
 
-   static MatrixCombination? TryGetCurrent() => CurrentInternal.Value?.Value;
+   static MatrixCombination? TryGetCurrent() => CurrentInternal.Value;
 
    /// <summary>
    /// The chosen value for each dimension, in dimension order: <c>DimensionValues[i]</c> is a value of the i-th dimension's
@@ -85,14 +85,15 @@ public sealed class MatrixCombination : IXunitSerializable
       }
    }
 
-   static readonly AsyncLocal<Lazy<MatrixCombination>?> CurrentInternal = new();
+   static readonly AsyncLocal<MatrixCombination?> CurrentInternal = new();
 
-   internal static async Task<TReturn> RunInContextAsync<TReturn>(Lazy<MatrixCombination> combination, Func<Task<TReturn>> executeTest)
+   /// <summary>Runs <paramref name="testCase"/>, whose <see cref="Current"/> is this combination.</summary>
+   internal async Task<TReturn> RunUnderItAsync<TReturn>(Func<Task<TReturn>> testCase)
    {
-      CurrentInternal.Value = combination;
+      CurrentInternal.Value = this;
       try
       {
-         return await executeTest().ConfigureAwait(false);
+         return await testCase().ConfigureAwait(false);
       }
       finally
       {

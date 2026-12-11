@@ -19,7 +19,11 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
       : base(testCase, testCaseDisplayName: ReplaceArgumentNames(testCase.TestCaseDisplayName))
    {}
 
-   MatrixCombination Combination => (MatrixCombination)TestMethodArguments[0]!;
+   /// <summary>
+   /// The combination this test case runs against: none for a matrix theory skipped as a whole, which xUnit discovers as one<br/>
+   /// test case with no arguments, and runs only to report it skipped.
+   /// </summary>
+   MatrixCombination? Combination => TestMethodArguments.Length == 0 ? null : (MatrixCombination)TestMethodArguments[0]!;
 
    public async ValueTask<RunSummary> Run(
       ExplicitOption explicitOption,
@@ -31,17 +35,23 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
       ExecutionScheduler scheduler,
       FixtureMappingManager methodFixtureMappings)
    {
-      return await MatrixCombination.RunInContextAsync(
-                new Lazy<MatrixCombination>(() => Combination),
-                async () => await XunitRunnerHelper.RunXunitTestCase(
-                               new ArgumentDiscardingTestCase(this),
-                               messageBus,
-                               cancellationTokenSource,
-                               parallelMode,
-                               scheduler,
-                               aggregator,
-                               explicitOption,
-                               constructorArguments,
-                               methodFixtureMappings).ConfigureAwait(false)).ConfigureAwait(false);
+      return Combination is {} combination
+                ? await combination.RunUnderItAsync(RunItAsync).ConfigureAwait(false)
+                : await RunItAsync().ConfigureAwait(false);
+
+      async Task<RunSummary> RunItAsync()
+      {
+         var withoutArguments = new ArgumentDiscardingTestCase(this);
+         await using(withoutArguments.ConfigureAwait(false))
+            return await XunitRunnerHelper.RunXunitTestCase(withoutArguments,
+                                                            messageBus,
+                                                            cancellationTokenSource,
+                                                            parallelMode,
+                                                            scheduler,
+                                                            aggregator,
+                                                            explicitOption,
+                                                            constructorArguments,
+                                                            methodFixtureMappings).ConfigureAwait(false);
+      }
    }
 }
