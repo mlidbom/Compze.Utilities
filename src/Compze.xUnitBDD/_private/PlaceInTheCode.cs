@@ -3,7 +3,8 @@ using System.Reflection;
 namespace Compze.xUnitBDD._private;
 
 /// <summary>
-/// Where a part of a <see cref="ScenarioOfTheClass"/> is built, by which the scenario keeps it: the file and line of the call<br/>
+/// Where a part of a <see cref="ScenarioOfTheClass"/> is built, by which, and by the combination it is built under, the<br/>
+/// scenario keeps it: the file and line of the call<br/>
 /// to <see cref="ISharesOneScenario.Once{TPart}"/>, and the method that builds the part, the lambda that call is given.
 /// </summary>
 /// <remarks>The method that builds the part tells two calls on one line apart, which the file and line alone can't.</remarks>
