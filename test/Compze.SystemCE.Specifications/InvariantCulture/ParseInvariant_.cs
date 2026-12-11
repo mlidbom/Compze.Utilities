@@ -6,8 +6,8 @@ namespace Compze.SystemCE.Specifications.InvariantCulture;
 
 public class ParseInvariant_
 {
-   [XF] public void reads_a_negative_integer_written_with_the_hyphen_minus_whatever_the_current_culture() =>
-      InACultureThatFormatsUnlikeTheInvariantOne(() => int.ParseInvariant("-42")).Must().Be(-42);
+   [XF] public void throws_a_FormatException_for_a_negative_integer_written_with_the_current_cultures_minus_sign() =>
+      Invoking(() => InACultureThatFormatsUnlikeTheInvariantOne(() => int.ParseInvariant($"{MinusSign}42"))).Must().Throw<FormatException>();
 
    [XF] public void reads_a_fraction_written_with_a_decimal_point_whatever_the_current_culture() =>
       InACultureThatFormatsUnlikeTheInvariantOne(() => double.ParseInvariant("-1.5")).Must().Be(-1.5);
@@ -29,6 +29,9 @@ public class ParseInvariant_
 
    [XF] public void throws_a_FormatException_for_text_that_holds_no_value_of_the_type() =>
       Invoking(() => int.ParseInvariant("forty-two")).Must().Throw<FormatException>();
+
+   [XF] public void the_culture_of_these_specifications_reads_a_negative_integer_written_with_its_minus_sign() =>
+      InACultureThatFormatsUnlikeTheInvariantOne(() => int.Parse($"{MinusSign}42", CultureInfo.CurrentCulture)).Must().Be(-42);
 
    [XF] public void the_culture_of_these_specifications_reads_a_date_day_first() =>
       InACultureThatFormatsUnlikeTheInvariantOne(() => DateTime.Parse("12/10/2026 14:30:00", CultureInfo.CurrentCulture))

@@ -7,7 +7,9 @@ namespace Compze.SystemCE.Specifications.InvariantCulture;
 /// Made from the invariant culture, so that it is the same on every machine, whatever culture data its .NET has.</summary>
 static class ACultureThatFormatsUnlikeTheInvariantOne
 {
-   ///<summary>The minus sign, U+2212, which Swedish and others write where the invariant culture writes the ASCII hyphen-minus.</summary>
+   ///<summary>The minus sign, U+2212, which Swedish and others write where the invariant culture writes the ASCII hyphen-minus.<br/>
+   /// .NET reads the hyphen-minus too where a culture's minus sign is this one, so text with the hyphen-minus reads the same by either culture:<br/>
+   /// it is text with this minus sign that only the current culture reads.</summary>
    internal const string MinusSign = "−";
 
    ///<summary>The 10th of December 2026 at 14:30: <c>12/10/2026 14:30:00</c> in the invariant culture, month first,<br/>
