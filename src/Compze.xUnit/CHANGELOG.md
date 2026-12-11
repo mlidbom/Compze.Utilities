@@ -4,6 +4,10 @@ All notable changes to Compze.xUnit will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.15.0-beta
+
+- **Internal only:** it holds the combination a test case runs under, which Compze.xUnitMatrix sets and Compze.xUnitBDD reads, so that Compze.xUnitBDD's `ISharesOneScenario` keeps a scenario apart for each. Nothing changed for a consumer.
+
 ## 0.14.0-beta
 
 - **Internal only:** it holds what Compze.xUnitBDD and Compze.xUnitMatrix share for a test that runs only in the class that declares it, and fails if that class is abstract. Nothing changed for a consumer.

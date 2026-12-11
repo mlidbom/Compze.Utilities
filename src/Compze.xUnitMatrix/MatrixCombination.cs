@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Xunit.Sdk;
+using Compze.xUnit._internal;
 using Compze.xUnitMatrix._private;
 
 namespace Compze.xUnitMatrix;
@@ -26,7 +27,7 @@ public sealed class MatrixCombination : IXunitSerializable
    public static MatrixCombination Current => TryGetCurrent() ?? throw new NoCurrentMatrixCombinationException();
 #pragma warning restore CA1065
 
-   static MatrixCombination? TryGetCurrent() => CurrentInternal.Value?.Value;
+   static MatrixCombination? TryGetCurrent() => CurrentInternal.Value;
 
    /// <summary>
    /// The chosen value for each dimension, in dimension order: <c>DimensionValues[i]</c> is a value of the i-th dimension's
@@ -44,7 +45,7 @@ public sealed class MatrixCombination : IXunitSerializable
    // ReSharper disable once UnusedMember.Global
    public MatrixCombination() => DimensionValues = [];
 
-   MatrixCombination(IEnumerable<Enum> dimensionValues) => DimensionValues = dimensionValues.ToList();
+   MatrixCombination(IEnumerable<Enum> dimensionValues) => DimensionValues = [.. dimensionValues];
 
    void IXunitSerializable.Serialize(IXunitSerializationInfo info)
    {
@@ -70,7 +71,7 @@ public sealed class MatrixCombination : IXunitSerializable
       if(dimensionValueNames.Count != dimensionEnumTypes.Length)
          throw new ArgumentException($"Dimension values: [{string.Join(", ", dimensionValueNames)}] do not match the specified dimension enum types [{string.Join(", ", dimensionEnumTypes.Select(it => it.Name))}]");
 
-      return new MatrixCombination(dimensionValueNames.Zip(dimensionEnumTypes, NameToEnum).ToList());
+      return new MatrixCombination(dimensionValueNames.Zip(dimensionEnumTypes, NameToEnum));
    }
 
    static Enum NameToEnum(string dimensionValueName, Type dimensionEnumType)
@@ -85,14 +86,18 @@ public sealed class MatrixCombination : IXunitSerializable
       }
    }
 
-   static readonly AsyncLocal<Lazy<MatrixCombination>?> CurrentInternal = new();
+   static readonly AsyncLocal<MatrixCombination?> CurrentInternal = new();
 
-   internal static async Task<TReturn> RunInContextAsync<TReturn>(Lazy<MatrixCombination> combination, Func<Task<TReturn>> executeTest)
+   /// <summary>
+   /// Runs <paramref name="testCase"/>, whose <see cref="Current"/> is this combination, and which the rest of the xUnit family<br/>
+   /// sees run under it: <see cref="CombinationATestCaseRunsUnder.OfTheTestCaseThatRunsNow"/>.
+   /// </summary>
+   internal async Task<TReturn> RunUnderItAsync<TReturn>(Func<Task<TReturn>> testCase)
    {
-      CurrentInternal.Value = combination;
+      CurrentInternal.Value = this;
       try
       {
-         return await executeTest().ConfigureAwait(false);
+         return await new CombinationATestCaseRunsUnder(DimensionValues).RunUnderItAsync(testCase).ConfigureAwait(false);
       }
       finally
       {

@@ -4,6 +4,11 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.15.0-beta
+
+- **Works with Compze.xUnitBDD's new `ISharesOneScenario`:** in a class that implements it, each combination has a scenario of its own, shared by the facts that run under it, since the class's constructors may build it from the combination. Nothing else changed.
+- **Requires exactly Compze.xUnit 0.15.0-beta** (was 0.14.0-beta), as it uses its internals.
+
 ## 0.14.0-beta
 
 - **A matrix theory declared in an abstract class fails, instead of silently never running:** a matrix theory runs only in the class that declares it, and xUnit never runs an abstract class, so such a theory ran in no class at all, and nothing said so. Now each class derived from the abstract class lists it as a test that fails, saying so.
