@@ -27,6 +27,10 @@ namespace Compze.xUnitMatrix;
 /// class constructor and the test method. The test method takes no parameters of its own.
 /// </para>
 /// <para>
+/// A matrix theory runs only in the class that declares it, and fails if that class is abstract: xUnit never runs an abstract
+/// class, so the matrix theory would run nowhere.
+/// </para>
+/// <para>
 /// <paramref name="configurationFileName"/> selects which combinations run: <see langword="null"/> runs the full Cartesian
 /// product of every enum value; a file name runs only the combinations listed in that file (one per line, with <c>*</c>
 /// wildcards — see the package README). To keep an unsupported combination visible in the runner but un-run, mark the test
@@ -79,20 +83,8 @@ public abstract class MatrixTheoryAttribute(
    int? IDataAttribute.Timeout => Timeout > 0 ? Timeout : null;
    string[]? IDataAttribute.Traits => null;
 
-   ValueTask<IReadOnlyCollection<ITheoryDataRow>> IDataAttribute.GetData(MethodInfo testMethod, DisposalTracker disposalTracker)
-   {
-      //refactor: MatrixTheoryDiscoverer.Discover already returns no test cases for a test method a class inherits, before xUnit's
-      //   theory discovery calls GetData, so this branch looks unreachable. Delete it once that is confirmed.
-      if(testMethod.DeclaringType != testMethod.ReflectedType) //Only run for the class that declares the test method.
-      {
-         return new ValueTask<IReadOnlyCollection<ITheoryDataRow>>(
-            [
-               new TheoryDataRow("skipped") { Skip = "Only runs in declaring class" }
-            ]);
-      }
-
-      return new ValueTask<IReadOnlyCollection<ITheoryDataRow>>(CombinationRowsFor(testMethod));
-   }
+   ValueTask<IReadOnlyCollection<ITheoryDataRow>> IDataAttribute.GetData(MethodInfo testMethod, DisposalTracker disposalTracker) =>
+      new(CombinationRowsFor(testMethod));
 
    /// <summary>
    /// One theory data row for each combination this matrix runs <paramref name="testMethod"/> with, skipped where a

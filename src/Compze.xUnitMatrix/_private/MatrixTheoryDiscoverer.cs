@@ -13,8 +13,8 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
       IXunitTestMethod testMethod,
       IFactAttribute factAttribute)
    {
-      if(testMethod.Method.DeclaringType != testMethod.TestClass.Class)
-         return [];
+      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, howToRunItInEachDerivedClass: "declare it in each of them instead") is {} testCasesWhenInherited)
+         return testCasesWhenInherited;
 
       if(WhyTheConfigurationCannotBeUsed((MatrixTheoryAttribute)factAttribute, testMethod) is {} whyTheConfigurationCannotBeUsed)
          return [FailingTestCase.InPlaceOf(testMethod, factAttribute, discoveryOptions, saying: whyTheConfigurationCannotBeUsed)];

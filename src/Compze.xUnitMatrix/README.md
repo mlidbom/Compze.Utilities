@@ -68,6 +68,8 @@ public class When_saving_data
 
 The constructor does setup using the current combination. Each test method is just an assertion. No parameters on the test methods — the combination flows via the attribute's static properties. In Test Explorer, each test appears once per combination with the combination shown in the test name.
 
+A matrix theory runs only in the class that declares it, and fails if that class is abstract, since xUnit never runs an abstract class.
+
 ### Skipping specific combinations
 
 Some combinations may not be supported. Skip them with `[Skip<T>]`:
