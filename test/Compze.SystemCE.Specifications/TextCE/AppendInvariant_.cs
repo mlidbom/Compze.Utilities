@@ -11,5 +11,5 @@ public class AppendInvariant_
         .Must().Be("Took -1.50 s on 12/10/2026 14:30:00");
 
    [XF] public void returns_the_builder_it_appended_to() =>
-      new StringBuilder().Must().Satisfy(builder => ReferenceEquals(builder.AppendInvariant($"{1}"), builder));
+      new StringBuilder().Must(builder => ReferenceEquals(builder.AppendInvariant($"{1}"), builder));
 }
