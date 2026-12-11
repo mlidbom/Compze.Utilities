@@ -30,6 +30,15 @@ public class ParseInvariant_
    [XF] public void throws_a_FormatException_for_text_that_holds_no_value_of_the_type() =>
       Invoking(() => int.ParseInvariant("forty-two")).Must().Throw<FormatException>();
 
+   [XF] public void given_NumberStyles_HexNumber_reads_a_hexadecimal_number() =>
+      InACultureThatFormatsUnlikeTheInvariantOne(() => int.ParseInvariant("ff", NumberStyles.HexNumber)).Must().Be(255);
+
+   [XF] public void given_NumberStyles_Number_reads_digits_grouped_by_commas_with_a_decimal_point_whatever_the_current_culture() =>
+      InACultureThatFormatsUnlikeTheInvariantOne(() => decimal.ParseInvariant("-1,234.5", NumberStyles.Number)).Must().Be(-1234.5m);
+
+   [XF] public void given_NumberStyles_Integer_throws_a_FormatException_for_a_hexadecimal_number() =>
+      Invoking(() => int.ParseInvariant("ff", NumberStyles.Integer)).Must().Throw<FormatException>();
+
    [XF] public void the_culture_of_these_specifications_reads_a_negative_integer_written_with_its_minus_sign() =>
       InACultureThatFormatsUnlikeTheInvariantOne(() => int.Parse($"{MinusSign}42", CultureInfo.CurrentCulture)).Must().Be(-42);
 
