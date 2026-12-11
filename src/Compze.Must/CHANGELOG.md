@@ -4,6 +4,13 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.18.0-alpha
+
+- **`Must(predicate)`: any check, at the start of a chain.** `items.Must(it => !it.Contains(item))` is the check `items.Must().Satisfy(it => !it.Contains(item))` makes, in one call. It takes `Satisfy`'s optional `failureMessage`, enumerates a lazy sequence once as `Satisfy` does, and returns the context, so assertions chain after it. Its failure shows the code as written, `items.Must(it => !it.Contains(item))`, then the value. `Satisfy` stays, for the middle of a chain, such as after `NotBeNull()`, `BeAssignableTo<T>()` or `Must(serialization: …)`.
+  - The compiler tells it from `Must(serialization: …)` by what the lambda returns, a bool or serialization rules, with or without the parameter's name. A lambda that would compile as either is ambiguous, such as `flag.Must(it => it)` on a `bool`, which `flag.Must().BeTrue()` says better.
+  - The README and the doc comments lead with it, where they pointed to `Satisfy` for a check no assertion makes.
+- **Requires a newer minor version of Compze.Contracts:** 0.8.0 (was 0.7.3). Upgrading to this version upgrades Compze.Contracts too, so its changelog applies to this upgrade as well: 0.8.0 adds an `Assert` overload whose message, written as an interpolated string, is formatted only when the assertion fails.
+
 ## 0.17.0-alpha
 
 One change below can break code of yours: it is marked **Breaking**.
