@@ -16,7 +16,7 @@
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading' Or '$(MSBuildProjectName)' == 'Compze.Threading.Interprocess' Or '$(MSBuildProjectName)' == 'Compze.Threading.Testing'">Compze.Threading</ReleaseFamily>
   </PropertyGroup>
   <PropertyGroup>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Contracts'">0.7.3</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Contracts'">0.8.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.6.1-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.6.1-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.17.0-alpha</Version>

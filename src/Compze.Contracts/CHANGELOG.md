@@ -4,6 +4,10 @@ All notable changes to Compze.Contracts will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.8.0
+
+- **`Assert(condition, $"…{value}")`: a message written as an interpolated string is formatted only when the assertion fails.** A passing assertion allocates nothing, whatever values the message holds, where the lambda `() => $"…{value}"` costs a closure and a delegate on every call, 88 bytes for one capturing three values. The lambda overload stays, for a message that takes real work.
+
 ## 0.7.3
 
 - **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
