@@ -55,6 +55,23 @@ public static partial class StringCE
       /// by an <see cref="StringComparison.Ordinal">ordinal</see> comparison: char by char, case-sensitive, by no culture's rules.</summary>
       public int LastIndexOfOrdinal(char character) => @this.LastIndexOf(character, StringComparison.Ordinal);
 
+      ///<summary>The index of the last occurrence of <paramref name="value"/> in the string, or -1 when it has none,<br/>
+      /// by an <see cref="StringComparison.Ordinal">ordinal</see> comparison: char by char, case-sensitive, by no culture's rules.</summary>
+      public int LastIndexOfOrdinal(string value) => @this.LastIndexOf(value, StringComparison.Ordinal);
+
+      ///<summary>The index of the last occurrence of <paramref name="character"/> in the string at or before <paramref name="startIndex"/>,<br/>
+      /// searching back from it, or -1 when it has none there,<br/>
+      /// by an <see cref="StringComparison.Ordinal">ordinal</see> comparison: char by char, case-sensitive, by no culture's rules.</summary>
+      public int LastIndexOfOrdinal(char character, int startIndex) => @this.LastIndexOf(character, startIndex, StringComparison.Ordinal);
+
+      ///<summary>The index of the last occurrence of <paramref name="value"/> in the string that ends at or before <paramref name="startIndex"/>,<br/>
+      /// searching back from it, or -1 when it has none there,<br/>
+      /// by an <see cref="StringComparison.Ordinal">ordinal</see> comparison: char by char, case-sensitive, by no culture's rules.</summary>
+      ///<remarks>As <see cref="string.LastIndexOf(string, int, StringComparison)"/> does, it searches the string up to <paramref name="startIndex"/>, inclusive,<br/>
+      /// so an occurrence that starts at or before <paramref name="startIndex"/> and ends after it isn't found:<br/>
+      /// <c>"two one two".LastIndexOfOrdinal("two", 9)</c> is 0, not 8.</remarks>
+      public int LastIndexOfOrdinal(string value, int startIndex) => @this.LastIndexOf(value, startIndex, StringComparison.Ordinal);
+
       ///<summary>Whether the string contains <paramref name="value"/>,<br/>
       /// by an <see cref="StringComparison.OrdinalIgnoreCase">ordinal comparison that ignores case</see>: char by char, by no culture's rules.</summary>
       public bool ContainsOrdinalIgnoreCase(string value) => @this.Contains(value, StringComparison.OrdinalIgnoreCase);
