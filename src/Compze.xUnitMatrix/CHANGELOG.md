@@ -4,6 +4,10 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.16.0-beta
+
+- Requires exactly Compze.xUnit 0.16.0-beta (was 0.15.0-beta).
+
 ## 0.15.0-beta
 
 - **Works with Compze.xUnitBDD's new `ISharesOneScenario`:** in a class that implements it, each combination has a scenario of its own, shared by the facts that run under it, since the class's constructors may build it from the combination. Nothing else changed.

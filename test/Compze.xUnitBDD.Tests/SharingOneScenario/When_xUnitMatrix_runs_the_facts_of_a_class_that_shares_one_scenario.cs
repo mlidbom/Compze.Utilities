@@ -14,6 +14,15 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
    {
       readonly PartOfAScenario _part = ISharesOneScenario.Once(() => new PartOfAScenario($"animations {AnimationsMatrixAttribute.Animations}"));
 
+      public AClassThatSharesOneScenarioUnderEachCombination()
+      {
+         ISharesOneScenario.Once(FirstStep); ISharesOneScenario.Once(SecondStep);
+         ISharesOneScenario.Once(FirstStep);
+      }
+
+      static void FirstStep() => XunitRunOfAClass.Record($"first step under {AnimationsMatrixAttribute.Animations}");
+      static void SecondStep() => XunitRunOfAClass.Record($"second step under {AnimationsMatrixAttribute.Animations}");
+
       [AnimationsMatrix] public void a_fact() => LookAtThePart();
       [AnimationsMatrix] public void another_fact() => LookAtThePart();
 
@@ -26,6 +35,11 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
    [XF] public async Task the_scenario_is_built_once_for_each_combination() =>
       (await _run).Recorded.Where(it => it.EndsWith(" built", StringComparison.Ordinal)).Order(StringComparer.Ordinal)
                   .Must().SequenceEqual(["animations Off built", "animations On built"]);
+
+   [XF] public async Task each_action_at_each_call_site_runs_once_for_all_facts_under_each_combination() =>
+      (await _run).Recorded.Where(it => it.Contains("step under", StringComparison.Ordinal)).Order(StringComparer.Ordinal)
+                  .Must().SequenceEqual(["first step under Off", "first step under Off", "first step under On", "first step under On",
+                                         "second step under Off", "second step under On"]);
 
    [XF] public async Task each_fact_looks_at_the_scenario_built_under_its_own_combination() =>
       LooksOfTheFacts(await _run).Must().Satisfy(it => it.All(look => look.StartsWith($"{AFactUnder} On looked at animations On #", StringComparison.Ordinal)

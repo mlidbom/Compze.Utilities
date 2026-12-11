@@ -6,7 +6,8 @@ namespace Compze.xUnitBDD;
 
 /// <summary>
 /// Marks a class of specifications whose facts all look at one scenario, built once for all of them: each part that its<br/>
-/// constructors build with <see cref="Once{TPart}"/> is built as its first fact is set up, and kept for the facts after it.<br/>
+/// constructors build with <see cref="Once{TPart}"/> is kept for the facts after the first, and a step passed to<br/>
+/// <see cref="Once(Action, string, int)"/> runs just once for them all.<br/>
 /// The scenario ends as xUnit finishes the class, however many of its facts ran.
 /// </summary>
 /// <remarks>
@@ -30,6 +31,24 @@ namespace Compze.xUnitBDD;
 public interface ISharesOneScenario : IClassFixture<ScenarioOfTheClass>
 {
    /// <summary>
+   /// Runs a synchronous setup step once for the scenario. Facts of the same class and matrix combination that reach<br/>
+   /// this step wait for <paramref name="action"/> to finish. If it throws, each receives the original exception.
+   /// </summary>
+   /// <remarks>
+   /// As with <see cref="Once{TPart}"/>, the caller's <paramref name="file"/> and <paramref name="line"/> and the method<br/>
+   /// of <paramref name="action"/> identify the step. A wrapper should forward its caller's file and line.
+   /// </remarks>
+   static void Once(Action action, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+   {
+      ArgumentNullException.ThrowIfNull(action);
+      RunOnce<object?>(action, file, line, () =>
+      {
+         action();
+         return null;
+      });
+   }
+
+   /// <summary>
    /// The part of the scenario that <paramref name="built"/> builds: built as the class's first fact is set up, and the same<br/>
    /// part for each fact after it. Called in the constructors of a class that implements <see cref="ISharesOneScenario"/>.
    /// </summary>
@@ -46,6 +65,9 @@ public interface ISharesOneScenario : IClassFixture<ScenarioOfTheClass>
    static TPart Once<TPart>(Func<TPart> built, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
    {
       ArgumentNullException.ThrowIfNull(built);
-      return ScenarioOfTheClass.OfTheClassThatRunsNow().Part(new PlaceInTheCode(file, line, built.Method), built);
+      return RunOnce(built, file, line, built);
    }
+
+   private static TPart RunOnce<TPart>(Delegate callback, string file, int line, Func<TPart> built) =>
+      ScenarioOfTheClass.OfTheClassThatRunsNow().Part(new PlaceInTheCode(file, line, callback.Method), built);
 }
