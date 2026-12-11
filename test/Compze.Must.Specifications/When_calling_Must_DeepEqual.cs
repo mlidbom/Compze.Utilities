@@ -96,6 +96,7 @@ public class When_calling_Must_DeepEqual : UniversalTestBase
             public the_failure_message_of_DeepEqualPublic() =>
                _message = Invoking(() => _actual.Must().DeepEqualPublic(_expected)).Must().Throw<AssertionFailedException>().Which.Message;
 
+            [XF] public void names_DeepEqualPublic_as_the_failing_assertion() => _message.Must().Contain("_actual.Must().DeepEqualPublic(_expected)");
             [XF] public void shows_the_public_member_it_compared() => _message.Must().Contain("\"PublicProperty\": \"public1\"");
             [XF] public void shows_no_internal_member() => _message.Must().NotContain("InternalProperty");
             [XF] public void shows_no_private_member() => _message.Must().NotContain("PrivateField");
@@ -114,6 +115,10 @@ public class When_calling_Must_DeepEqual : UniversalTestBase
             => Invoking(() => _actual.Must().DeepEqualInternal(_expected)).Must().Throw<AssertionFailedException>();
 
          [XF] public void DeepEqualPublic_does_not_throw() => _actual.Must().DeepEqualPublic(_expected);
+
+         [XF] public void the_failure_message_of_DeepEqualInternal_names_DeepEqualInternal_as_the_failing_assertion()
+            => Invoking(() => _actual.Must().DeepEqualInternal(_expected)).Must().Throw<AssertionFailedException>().Which.Message
+                                                                           .Must().Contain("_actual.Must().DeepEqualInternal(_expected)");
       }
 
       public class differ_only_in_private_members : given_two_objects_that
@@ -123,6 +128,10 @@ public class When_calling_Must_DeepEqual : UniversalTestBase
 
          [XF] public void DeepEqual_throws()
             => Invoking(() => _actual.Must().DeepEqual(_expected)).Must().Throw<AssertionFailedException>();
+
+         [XF] public void the_failure_message_of_DeepEqualPrivate_names_DeepEqualPrivate_as_the_failing_assertion()
+            => Invoking(() => _actual.Must().DeepEqualPrivate(_expected)).Must().Throw<AssertionFailedException>().Which.Message
+                                                                          .Must().Contain("_actual.Must().DeepEqualPrivate(_expected)");
 
          [XF] public void DeepEqualInternal_does_not_throw() => _actual.Must().DeepEqualInternal(_expected);
 

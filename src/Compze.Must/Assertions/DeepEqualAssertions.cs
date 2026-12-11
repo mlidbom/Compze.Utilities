@@ -27,30 +27,31 @@ public static class DeepEqualAssertions
    public static IAssertionContext<TValue> DeepEqual<TValue>(this IAssertionContext<TValue> context,
                                                              TValue expected,
                                                              [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!) =>
-      context.DeepEqualPrivate(expected, expectedExpression);
+      DeepEqualCore(context, expected, expectedExpression, MemberVisibility.AllMembers, nameof(DeepEqual));
 
    /// <summary>Asserts deep structural equality with <paramref name="expected"/>, comparing all members including private ones.</summary>
    public static IAssertionContext<TValue> DeepEqualPrivate<TValue>(this IAssertionContext<TValue> context,
                                                                     TValue expected,
                                                                     [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!) =>
-      DeepEqualCore(context, expected, expectedExpression, MemberVisibility.AllMembers);
+      DeepEqualCore(context, expected, expectedExpression, MemberVisibility.AllMembers, nameof(DeepEqualPrivate));
 
    /// <summary>Asserts deep structural equality with <paramref name="expected"/>, comparing internal and public members.</summary>
    public static IAssertionContext<TValue> DeepEqualInternal<TValue>(this IAssertionContext<TValue> context,
                                                                      TValue expected,
                                                                      [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
-      => DeepEqualCore(context, expected, expectedExpression, MemberVisibility.InternalAndPublicMembers);
+      => DeepEqualCore(context, expected, expectedExpression, MemberVisibility.InternalAndPublicMembers, nameof(DeepEqualInternal));
 
    /// <summary>Asserts deep structural equality with <paramref name="expected"/>, comparing only public members.</summary>
    public static IAssertionContext<TValue> DeepEqualPublic<TValue>(this IAssertionContext<TValue> context,
                                                                    TValue expected,
                                                                    [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
-      => DeepEqualCore(context, expected, expectedExpression, MemberVisibility.PublicMembers);
+      => DeepEqualCore(context, expected, expectedExpression, MemberVisibility.PublicMembers, nameof(DeepEqualPublic));
 
    static IAssertionContext<TValue> DeepEqualCore<TValue>(IAssertionContext<TValue> context,
                                                           TValue expected,
                                                           string expectedExpression,
-                                                          MemberVisibility visibility)
+                                                          MemberVisibility visibility,
+                                                          string assertion)
    {
       var actual = ValueReading.ForAComparison(context.Actual, visibility, context.SerializationRules);
       var expectedReading = ValueReading.ForAComparison(expected, visibility, context.SerializationRules);
@@ -58,8 +59,8 @@ public static class DeepEqualAssertions
       if(!actual.Serialized.Succeeded || !expectedReading.Serialized.Succeeded)
       {
          throw new AssertionFailedException($"""
-                                             {context.FailingAssertionHeading(nameof(DeepEqual), [new ExpressionValue(expectedExpression, expected)])}
-                                             DeepEqual could not compare the values, because Must could not serialize them both.
+                                             {context.FailingAssertionHeading(assertion, [new ExpressionValue(expectedExpression, expected)])}
+                                             {assertion} could not compare the values, because Must could not serialize them both.
                                              {AssertionContext.Separator}
                                              {context.WhyItCouldNotBeSerialized(context.Expression, actual.Serialized)}
                                              {context.WhyItCouldNotBeSerialized(expectedExpression, expectedReading.Serialized)}
@@ -69,7 +70,7 @@ public static class DeepEqualAssertions
       return context.RunAssertion(_ => actual.Serialized.Json == expectedReading.Serialized.Json,
                                   messageOverride: _ =>
                                      $"""
-                                      {context.FailingAssertionHeading(nameof(DeepEqual), [new ExpressionValue(expectedExpression, expected)])}
+                                      {context.FailingAssertionHeading(assertion, [new ExpressionValue(expectedExpression, expected)])}
                                       {context.Diff(expectedReading, actual)}
                                       {context.ExpressionValue(context.Expression, actual)}
                                       {context.ExpressionValue(expectedExpression, expectedReading)}
