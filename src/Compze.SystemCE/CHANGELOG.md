@@ -4,6 +4,21 @@ All notable changes to Compze.SystemCE will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.4.0-beta
+
+Additions only, completing three families of members.
+
+- **New: `ParseExactInvariant` and `TryParseExactInvariant` on `DateTime`, `DateTimeOffset`, `DateOnly` and `TimeOnly`,** with
+  `using Compze.SystemCE;`: `DateTime.ParseExactInvariant(text, "dd MMM yyyy HH:mm")`,
+  `DateOnly.TryParseExactInvariant(text, "yyyy-MM-dd", out var day)`. Each takes `DateTimeStyles` too, or not, and is what the BCL's
+  `ParseExact` or `TryParseExact` does with the invariant culture: an exact format still reads the names of months and days, the AM and
+  PM designators, and the `/` and `:` separators by a culture.
+- **New: `T.ParseInvariant(text, styles)` on every `INumberBase<T>`,** beside the `TryParseInvariant(text, styles, out result)` it has:
+  `int.ParseInvariant(text, NumberStyles.HexNumber)`. It throws the `FormatException` that `T.Parse` throws.
+- **New: `LastIndexOfOrdinal(string)`, `LastIndexOfOrdinal(char, startIndex)` and `LastIndexOfOrdinal(string, startIndex)`,** so
+  `LastIndexOfOrdinal` has the overloads `IndexOfOrdinal` has. As the BCL's `LastIndexOf` does, the one of a string with a start index
+  finds only an occurrence that ends at or before the start index.
+
 ## 0.3.0-beta
 
 - **New: `T.TryParseInvariant(text, out result)` on every `IParsable<T>`,** the try-form of `ParseInvariant`, with

@@ -12,6 +12,7 @@ and the analyzers ask for one at each call. These say it in their name:
 using Compze.SystemCE;
 
 path.StartsWithOrdinal("/api/");             // path.StartsWith("/api/", StringComparison.Ordinal)
+path.LastIndexOfOrdinal('/');                // also IndexOfOrdinal, ContainsOrdinal, EndsWithOrdinal, ReplaceOrdinal…
 header.EqualsOrdinalIgnoreCase("Content-Type");
 name.ToLowerInvariantIntentional();          // lower case as the form wanted, such as for a file name: not to compare
 ```
@@ -34,7 +35,9 @@ var argument = workerCount.ToStringInvariant();                         // any I
 var hex = vendorId.ToStringInvariant("X4");
 var count = long.ParseInvariant(text);                                  // any IParsable<T>
 if(long.TryParseInvariant(text, out var parsed)) { }                    // false, not an exception, for text that isn't a long
-if(int.TryParseInvariant(text, NumberStyles.HexNumber, out var id)) { } // with number styles: any INumberBase<T>
+var id = int.ParseInvariant(text, NumberStyles.HexNumber);              // with number styles: any INumberBase<T>
+var start = DateTime.ParseExactInvariant(text, "dd MMM yyyy HH:mm");    // also DateTimeOffset, DateOnly and TimeOnly
+if(DateOnly.TryParseExactInvariant(text, "yyyy-MM-dd", out var day)) { }
 report.AppendLineInvariant($"{name}: {elapsed.TotalMilliseconds:F2} ms");
 ```
 
