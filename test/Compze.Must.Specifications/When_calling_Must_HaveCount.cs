@@ -47,6 +47,27 @@ public class When_calling_Must_HaveCount : UniversalTestBase
                                  """.ReplaceLineEndings());
 
 
+   [XF] public void it_shows_a_string_subject_as_a_string_when_the_count_is_different()
+      => Invoking(() => "abc".Must().HaveCount(2))
+        .Must()
+        .Throw<AssertionFailedException>()
+        .Which.Message.Must().Be("""
+
+                                 --------------------------------------------------
+                                 Failing assertion:
+                                 --------------------------------------------------
+                                 "abc".Must().HaveCount(2)
+                                 --------------------------------------------------
+                                 Expected count to be 2 but it was 3
+                                 --------------------------------------------------
+                                 "abc" was a string with the value:
+                                 --------------------------------------------------
+                                 abc
+                                 --------------------------------------------------
+                                 2 was a System.Int32
+                                 --------------------------------------------------
+                                 """.ReplaceLineEndings());
+
    [XF] public void it_throws_when_expected_empty_but_not()
       => Invoking(() => new[] { 1 }.Must().HaveCount(0))
         .Must()

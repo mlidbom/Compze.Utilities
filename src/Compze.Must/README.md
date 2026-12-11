@@ -350,6 +350,12 @@ it. So the expected values need no element type of their own: `names.Must().Sequ
 chained after one see a sequence, not the subject's own collection type. A struct collection, such as an
 `ImmutableArray<T>`, reaches them through `.AsEnumerable()`. A set's own comparer decides what it contains.
 
+A lazy sequence, such as a LINQ query or an iterator method's, is enumerated once, into an array, whether it is the
+subject or the expected values: the check, the failure message and the assertions chained after it all use that array,
+so a message never shows other elements than those checked, and side effects of making the elements happen once. The
+message shows the array, not the sequence's own type. The whole sequence is enumerated, even by `NotBeEmpty`. A
+collection or a string holds its elements, and is used as it is.
+
 `ContainExactlyInAnyOrder` is `SequenceEqual` with the order left out: it passes when the subject holds each expected
 element as many times as the expected values do, and nothing else. It compares elements as `SequenceEqual` does, by
 their own `Equals`. Its failure shows what the expected values hold that the subject lacks, and what the subject holds

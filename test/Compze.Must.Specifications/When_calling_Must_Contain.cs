@@ -86,6 +86,7 @@ public class When_calling_Must_Contain : UniversalTestBase
    {
       readonly HashSet<string> _set = new(StringComparer.OrdinalIgnoreCase) { "a" };
       [XF] public void it_contains_an_item_that_differs_only_in_case() => _set.Must().Contain("A");
+      [XF] public void it_contains_an_item_that_differs_only_in_case_when_asked_after_another_collection_assertion() => _set.Must().NotBeEmpty().Contain("A");
    }
 
    public class with_a_read_only_set_that_is_not_an_ICollection_and_whose_comparer_ignores_case : When_calling_Must_Contain

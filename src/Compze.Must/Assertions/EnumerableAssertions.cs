@@ -15,11 +15,19 @@ namespace Compze.Must;
 /// need no type of their own: <c>[]</c>, values of a narrower type than the subject's elements, and values of several types<br/>
 /// all compile. The subject's own collection type, such as <see cref="List{T}"/>, is not kept for the assertions after it.
 /// </remarks>
+/// <remarks>
+/// Each enumerates a lazy sequence once, the subject and the expected elements alike. A sequence that doesn't hold its elements,<br/>
+/// such as a LINQ query or an iterator method's sequence, is enumerated once, into an array: the check, the failure message, the<br/>
+/// assertions chained after it and the returned context's <see cref="IAssertionContext{T}.Actual"/> all use that array, and the<br/>
+/// failure message shows the array, not the sequence's own type. The whole sequence is enumerated, even where the check needs only<br/>
+/// its first element, as <see cref="NotBeEmpty{TElement}"/>'s does. A collection or a string holds its elements, and is used as it is.
+/// </remarks>
 public static class EnumerableAssertions
 {
    /// <summary>Asserts that the sequence contains exactly <paramref name="count"/> elements. A <see langword="null"/> sequence fails, so the returned context is non-nullable.</summary>
    public static IAssertionContext<IEnumerable<TElement>> HaveCount<TElement>(this IAssertionContext<IEnumerable<TElement>?> context, int count, [CallerArgumentExpression(nameof(count))] string countExpression = null!)
-      => context.RunAssertionThatANullValueFails(it => it.Count() == count,
+      => context.WithItsSubjectMaterialized()
+                .RunAssertionThatANullValueFails(it => it.Count() == count,
                                                  failureMessage: it => $"Expected count to be {count} but it was {it.Count()}",
                                                  expressionValues: [new(countExpression, count)]);
 
@@ -31,11 +39,11 @@ public static class EnumerableAssertions
       //   Broken since 0.8.0-alpha took the element type from the subject; 0.7.0-alpha accepted it. Found by JAStudio
       //   (2026-11-14), which calls ToList() meanwhile. Type inference doesn't use constraints, so an overload constrained to
       //   IEnumerable<TElement> wouldn't infer TElement either.
-      => context.RunAssertionThatANullValueFails(it => !it.Any());
+      => context.WithItsSubjectMaterialized().RunAssertionThatANullValueFails(it => !it.Any());
 
    /// <summary>Asserts that the sequence contains at least one element. A <see langword="null"/> sequence fails, so the returned context is non-nullable.</summary>
    public static IAssertionContext<IEnumerable<TElement>> NotBeEmpty<TElement>(this IAssertionContext<IEnumerable<TElement>?> context)
-      => context.RunAssertionThatANullValueFails(it => it.Any());
+      => context.WithItsSubjectMaterialized().RunAssertionThatANullValueFails(it => it.Any());
 
    //Todo: rename
    /// <summary>
@@ -45,14 +53,16 @@ public static class EnumerableAssertions
    public static IAssertionContext<IEnumerable<TElement>> SequenceEqual<TElement>(this IAssertionContext<IEnumerable<TElement>?> context, IEnumerable<TElement> expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
    {
       Argument.NotNull(expected, expectedExpression);
-      return context.RunAssertionThatANullValueFails(
-         it => it.SequenceEqual(expected),
+      var subject = context.WithItsSubjectMaterialized();
+      var expectedElements = expected.Materialized();
+      return subject.RunAssertionThatANullValueFails(
+         it => it.SequenceEqual(expectedElements),
          messageOverride: _ =>
             $"""
-             {context.FailingAssertionHeading(nameof(SequenceEqual), [new(expectedExpression, expected)])}
-             {context.Diff(expected, context.Actual)}
-             {context.ExpressionValue()}
-             {context.ExpressionValue(expectedExpression, expected)}
+             {subject.FailingAssertionHeading(nameof(SequenceEqual), [new(expectedExpression, expectedElements)])}
+             {subject.Diff(expectedElements, subject.Actual)}
+             {subject.ExpressionValue()}
+             {subject.ExpressionValue(expectedExpression, expectedElements)}
              """);
    }
 
@@ -71,20 +81,22 @@ public static class EnumerableAssertions
       //review-naming: ContainExactlyInAnyOrder, after AssertJ's containsExactlyInAnyOrder, with Must's Contain. JAStudio suggested
       //   HoldExactlyInAnyOrder. (Claude, 2026-12-09)
       Argument.NotNull(expected, expectedExpression);
-      return context.RunAssertionThatANullValueFails(
-         it => DifferenceInElements<TElement>.Between(it, expected).IsNone,
-         messageOverride: _ => FailureMessage(DifferenceInElements<TElement>.Between(context.Actual._assert().NotNull(), expected)));
+      var subject = context.WithItsSubjectMaterialized();
+      var expectedElements = expected.Materialized();
+      return subject.RunAssertionThatANullValueFails(
+         it => DifferenceInElements<TElement>.Between(it, expectedElements).IsNone,
+         messageOverride: _ => FailureMessage(DifferenceInElements<TElement>.Between(subject.Actual._assert().NotNull(), expectedElements)));
 
       string FailureMessage(DifferenceInElements<TElement> difference) =>
          $"""
-          {context.FailingAssertionHeading(nameof(ContainExactlyInAnyOrder), [new(expectedExpression, expected)])}
-          {ElementsIfAny($"What {expectedExpression} holds and {context.Expression} lacks", difference.Missing)}
-          {ElementsIfAny($"What {context.Expression} holds and {expectedExpression} lacks", difference.Extra)}
-          {context.ExpressionValue()}
-          {context.ExpressionValue(expectedExpression, expected)}
+          {subject.FailingAssertionHeading(nameof(ContainExactlyInAnyOrder), [new(expectedExpression, expectedElements)])}
+          {ElementsIfAny($"What {expectedExpression} holds and {subject.Expression} lacks", difference.Missing)}
+          {ElementsIfAny($"What {subject.Expression} holds and {expectedExpression} lacks", difference.Extra)}
+          {subject.ExpressionValue()}
+          {subject.ExpressionValue(expectedExpression, expectedElements)}
           """.RemoveLinesWhere(it => it == AssertionContext.RemoveLine);
 
       string ElementsIfAny(string description, IReadOnlyList<TElement> elements) =>
-         elements.Count == 0 ? AssertionContext.RemoveLine : context.ExpressionValue(description, elements);
+         elements.Count == 0 ? AssertionContext.RemoveLine : subject.ExpressionValue(description, elements);
    }
 }
