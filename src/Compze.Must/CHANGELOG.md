@@ -4,13 +4,15 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## 0.15.1-alpha
+## 0.16.0-alpha
+
+Two changes below can break code of yours: each is marked **Breaking**.
 
 - **Fixed: a collection assertion could check a lazy sequence on one enumeration and show it from another.** `HaveCount`, `BeEmpty`, `NotBeEmpty`, `Contain`, `SequenceEqual` and `ContainExactlyInAnyOrder` enumerated a sequence that doesn't hold its elements, such as a LINQ query or an iterator method's sequence, once for the check and again for each part of a failure message, and the expected values likewise. A sequence whose elements differ from one enumeration to the next could then fail with a message that contradicts the check, such as "Expected count to be 2 but it was 2", and making the elements ran its side effects several times. Each now enumerates such a sequence once, into an array, and the check, the failure message, the assertions chained after it and the returned context's `Actual` all use that array.
   - **Failure messages show the array,** such as a `System.Int32[]`, where they showed the sequence's own type, such as a LINQ iterator's or your own class's.
-  - **The whole sequence is enumerated,** even where the check needs only its first elements: `NotBeEmpty`, `BeEmpty` and `Contain` stopped early before, and on an endless sequence they no longer return.
+  - **Breaking: the whole sequence is enumerated, so `BeEmpty`, `NotBeEmpty` and `Contain` no longer return on an endless sequence.** They stopped at the first element, or at the item, before, and now enumerate a lazy sequence whole even where the check needs only its first elements. Give them a finite sequence, such as the endless one's first elements by `Take`.
   - A collection or a string holds its elements, and is used as it is: nothing changes for them, and a set's own comparer still decides what it contains.
-- **Requires a newer minor version of Compze.Threading:** 0.27.0-alpha (was 0.24.1-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: since 0.24.1-alpha it added `task.TryWaitAsync(waitTimeout)`, `Task.RunOnThreadPoolAsync`, `Task.RunOnDedicatedThreadAsync` and `ThreadPool.DescribeState()`, and 0.27.0-alpha renamed `LazyCE`'s `IsInitialized` to `IsValueCreated` and its `ValueIfInitialized()` to `ValueIfCreated()`, which breaks code of yours that reads them.
+- **Breaking: requires a newer minor version of Compze.Threading, 0.27.0-alpha (was 0.24.1-alpha), which renamed two members of `LazyCE`.** Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: since 0.24.1-alpha it added `task.TryWaitAsync(waitTimeout)`, `Task.RunOnThreadPoolAsync`, `Task.RunOnDedicatedThreadAsync` and `ThreadPool.DescribeState()`, and 0.27.0-alpha renamed `LazyCE`'s `IsInitialized` to `IsValueCreated` and its `ValueIfInitialized()` to `ValueIfCreated()`, which breaks code of yours that reads them.
   - Code of yours that also references Compze.Threading.Interprocess needs it at 0.27.0-alpha: each version of it requires exactly its own family's Compze.Threading.
 
 ## 0.15.0-alpha
