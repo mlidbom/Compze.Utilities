@@ -88,6 +88,18 @@ public class When_calling_Must_DeepEqual : UniversalTestBase
 
          [XF] public void DeepEqualPublic_throws()
             => Invoking(() => _actual.Must().DeepEqualPublic(_expected)).Must().Throw<AssertionFailedException>();
+
+         public class the_failure_message_of_DeepEqualPublic : differ_in_public_members
+         {
+            readonly string _message;
+
+            public the_failure_message_of_DeepEqualPublic() =>
+               _message = Invoking(() => _actual.Must().DeepEqualPublic(_expected)).Must().Throw<AssertionFailedException>().Which.Message;
+
+            [XF] public void shows_the_public_member_it_compared() => _message.Must().Contain("\"PublicProperty\": \"public1\"");
+            [XF] public void shows_no_internal_member() => _message.Must().NotContain("InternalProperty");
+            [XF] public void shows_no_private_member() => _message.Must().NotContain("PrivateField");
+         }
       }
 
       public class differ_only_in_internal_members : given_two_objects_that

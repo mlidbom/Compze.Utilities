@@ -7,7 +7,7 @@ namespace Compze.Must._private.Serialization;
 
 /// <summary>
 /// A value serialized the way Must shows and compares values: its JSON, or, when Must could not serialize it, the
-/// <see cref="SerializationFailure"/> that says why.
+/// <see cref="SerializationFailure"/> that says why. A <see cref="ValueReading"/> holds the one an assertion shows.
 /// </summary>
 /// <remarks>
 /// Serializing a value runs code Must does not control, every getter in the object graph, so it can fail. A failure
@@ -31,15 +31,11 @@ class SerializedValue
    /// <summary>The value's JSON. Only a value that <see cref="Succeeded"/> has one.</summary>
    public string Json => field._assert().NotNull();
 
-   /// <summary>The value serialized as failure messages show values: every member, by <paramref name="rules"/>, within every limit of the <see cref="LimitingJsonWriter"/>.</summary>
-   public static SerializedValue ForAFailureMessage(object? value, SerializationRules rules) =>
-      Of(value, MemberVisibility.AllMembers, rules);
-
-   /// <summary>The value serialized as <see cref="DeepEqualAssertions"/>' assertions compare values: the members <paramref name="visibility"/> includes, by <paramref name="rules"/>, within every limit of the <see cref="LimitingJsonWriter"/>.</summary>
-   public static SerializedValue ForAComparison(object? value, MemberVisibility visibility, SerializationRules rules) =>
-      Of(value, visibility, rules);
-
-   static SerializedValue Of(object? value, MemberVisibility visibility, SerializationRules rules)
+   /// <summary>
+   /// <paramref name="value"/> serialized: the members <paramref name="visibility"/> includes, by <paramref name="rules"/>, within every limit of the<br/>
+   /// <see cref="LimitingJsonWriter"/>. An assertion takes it through a <see cref="ValueReading"/>, which serializes a value once for all that shows it.
+   /// </summary>
+   public static SerializedValue Of(object? value, MemberVisibility visibility, SerializationRules rules)
    {
       var serializer = JsonSerializer.Create(rules.SettingsFor(visibility));
       var firstError = new FirstSerializationError(serializer);

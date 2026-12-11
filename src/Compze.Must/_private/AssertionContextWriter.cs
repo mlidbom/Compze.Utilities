@@ -63,10 +63,14 @@ static class AssertionContextWriter
           {@this.ExpressionValues(expressionValues)}
           """.RemoveLinesWhere(it => it == AssertionContext.RemoveLine);
 
-      public string ExpressionValue(string expression, object? value)
+      /// <summary><paramref name="value"/>, read once for this, as <see cref="ExpressionValue(IAssertionContext, string, ValueReading)"/> shows it.</summary>
+      public string ExpressionValue(string expression, object? value) => @this.ExpressionValue(expression, @this.ReadForAFailureMessage(value));
+
+      /// <summary>What <paramref name="expression"/> was, as <paramref name="reading"/> read it: its type, with its JSON, and its <c>ToString()</c> where that tells more.</summary>
+      public string ExpressionValue(string expression, ValueReading reading)
       {
          expression = @this.NormalizeExpressionIndentation(expression);
-         if(value == null)
+         if(reading.Value is not {} value)
          {
             return $"""
                     {expression} was null:
@@ -74,11 +78,11 @@ static class AssertionContextWriter
                     """;
          } else
          {
-            var serialized = @this.SerializedForMessages(value);
+            var serialized = reading.Serialized;
             //review: A ToString() that throws still replaces the assertion's message, as a failing serialization did. Guarding it takes a
             //   catch of every exception, which the ban on defensive coding allows only on evidence that it happens; there is none yet.
             //   Say if it should be guarded anyway, as serialization is. (Claude, 2026-11-12)
-            var toString = value.ToString() ?? "";
+            var toString = reading.ToStringResult;
             if(serialized.Failure is {} failure)
             {
                return $"""
@@ -148,14 +152,11 @@ static class AssertionContextWriter
          }
       }
 
-      public string Diff(object? expected, object? actual, string? oldFileName = null, string? newFileName = null)
-      {
-         var expectedSerialized = @this.SerializedForMessages(expected);
-         var actualSerialized = @this.SerializedForMessages(actual);
-         return expectedSerialized.Succeeded && actualSerialized.Succeeded
-                   ? @this.Diff(expectedSerialized.Json, actualSerialized.Json, oldFileName, newFileName)
-                   : NoDiffBecauseMustCouldNotSerializeBothValues;
-      }
+      /// <summary>A diff of the JSON of <paramref name="expected"/> and <paramref name="actual"/>, or, when Must could not serialize both, a section that says so.</summary>
+      public string Diff(ValueReading expected, ValueReading actual, string? oldFileName = null, string? newFileName = null) =>
+         expected.Serialized.Succeeded && actual.Serialized.Succeeded
+            ? @this.Diff(expected.Serialized.Json, actual.Serialized.Json, oldFileName, newFileName)
+            : NoDiffBecauseMustCouldNotSerializeBothValues;
 
       public string Diff(string expected, string actual, string? oldFileName = null, string? newFileName = null) =>
          $"""
@@ -176,9 +177,12 @@ static class AssertionContextWriter
                """
             : AssertionContext.RemoveLine;
 
-      /// <summary>The value serialized as failure messages show values: every member, by this assertion chain's serialization rules.</summary>
-      public SerializedValue SerializedForMessages(object? value) =>
-         SerializedValue.ForAFailureMessage(value, @this.SerializationRules);
+      /// <summary>
+      /// <paramref name="value"/> read as failure messages show values: every member, by this assertion chain's serialization rules.<br/>
+      /// A message that shows a value in several parts, such as a diff and its JSON, shows each part from this one reading.
+      /// </summary>
+      public ValueReading ReadForAFailureMessage(object? value) =>
+         ValueReading.ForAFailureMessage(value, @this.SerializationRules);
 
       public string NormalizeExpressionIndentation(string expression)
       {

@@ -14,6 +14,10 @@ namespace Compze.Must;
 /// The method decides which members are compared: all of them, internal and public ones, or public ones. The Must call's
 /// <see cref="ISerializationConfig{TValue}"/>, and the global rules of <see cref="MustSerialization"/>, decide what is
 /// left out or written differently.<br/>
+/// Each value is serialized once, and a failure shows the JSON that was compared: the diff, and each value below it. So a value that<br/>
+/// reads differently each time, such as a lazy sequence whose elements differ from one enumeration to the next, shows what was compared,<br/>
+/// and a failure of <see cref="DeepEqualPublic{TValue}"/> shows the public members it compared, as one of <see cref="DeepEqualInternal{TValue}"/><br/>
+/// shows the internal and public ones.<br/>
 /// When either value cannot be serialized, the assertion fails, saying why, instead of comparing what could be serialized.<br/>
 /// So it does when a value's JSON grows longer than 10,000,000 characters, as a graph whose objects are shared by many others can,<br/>
 /// since Must writes an object by every path that leads to it.
@@ -49,27 +53,27 @@ public static class DeepEqualAssertions
                                                           string expectedExpression,
                                                           MemberVisibility visibility)
    {
-      var actualSerialized = SerializedValue.ForAComparison(context.Actual, visibility, context.SerializationRules);
-      var expectedSerialized = SerializedValue.ForAComparison(expected, visibility, context.SerializationRules);
+      var actual = ValueReading.ForAComparison(context.Actual, visibility, context.SerializationRules);
+      var expectedReading = ValueReading.ForAComparison(expected, visibility, context.SerializationRules);
 
-      if(!actualSerialized.Succeeded || !expectedSerialized.Succeeded)
+      if(!actual.Serialized.Succeeded || !expectedReading.Serialized.Succeeded)
       {
          throw new AssertionFailedException($"""
                                              {context.FailingAssertionHeading(nameof(DeepEqual), [new ExpressionValue(expectedExpression, expected)])}
                                              DeepEqual could not compare the values, because Must could not serialize them both.
                                              {AssertionContext.Separator}
-                                             {context.WhyItCouldNotBeSerialized(context.Expression, actualSerialized)}
-                                             {context.WhyItCouldNotBeSerialized(expectedExpression, expectedSerialized)}
+                                             {context.WhyItCouldNotBeSerialized(context.Expression, actual.Serialized)}
+                                             {context.WhyItCouldNotBeSerialized(expectedExpression, expectedReading.Serialized)}
                                              """.RemoveLinesWhere(it => it == AssertionContext.RemoveLine));
       }
 
-      return context.RunAssertion(_ => actualSerialized.Json == expectedSerialized.Json,
+      return context.RunAssertion(_ => actual.Serialized.Json == expectedReading.Serialized.Json,
                                   messageOverride: _ =>
                                      $"""
                                       {context.FailingAssertionHeading(nameof(DeepEqual), [new ExpressionValue(expectedExpression, expected)])}
-                                      {context.Diff(expectedSerialized.Json, actualSerialized.Json)}
-                                      {context.ExpressionValue()}
-                                      {context.ExpressionValue(expectedExpression, expected)}
+                                      {context.Diff(expectedReading, actual)}
+                                      {context.ExpressionValue(context.Expression, actual)}
+                                      {context.ExpressionValue(expectedExpression, expectedReading)}
                                       """);
    }
 }

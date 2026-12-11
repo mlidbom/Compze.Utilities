@@ -55,15 +55,19 @@ public static class EnumerableAssertions
       Argument.NotNull(expected, expectedExpression);
       var subject = context.WithItsSubjectMaterialized();
       var expectedElements = expected.Materialized();
-      return subject.RunAssertionThatANullValueFails(
-         it => it.SequenceEqual(expectedElements),
-         messageOverride: _ =>
-            $"""
-             {subject.FailingAssertionHeading(nameof(SequenceEqual), [new(expectedExpression, expectedElements)])}
-             {subject.Diff(expectedElements, subject.Actual)}
-             {subject.ExpressionValue()}
-             {subject.ExpressionValue(expectedExpression, expectedElements)}
-             """);
+      return subject.RunAssertionThatANullValueFails(it => it.SequenceEqual(expectedElements), messageOverride: _ => FailureMessage());
+
+      string FailureMessage()
+      {
+         var actual = subject.ReadForAFailureMessage(subject.Actual);
+         var expectedReading = subject.ReadForAFailureMessage(expectedElements);
+         return $"""
+                 {subject.FailingAssertionHeading(nameof(SequenceEqual), [new(expectedExpression, expectedElements)])}
+                 {subject.Diff(expectedReading, actual)}
+                 {subject.ExpressionValue(subject.Expression, actual)}
+                 {subject.ExpressionValue(expectedExpression, expectedReading)}
+                 """;
+      }
    }
 
    /// <summary>

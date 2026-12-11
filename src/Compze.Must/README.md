@@ -240,6 +240,9 @@ Diff:
 | `DeepEqualInternal` | internal + public members |
 | `DeepEqualPublic` | public members only |
 
+A failure shows the JSON that was compared, in the diff and below it: a `DeepEqualPublic` failure shows the public
+members it compared, and nothing else.
+
 And you can tune any comparison with serialization rules on the `Must` call (see below):
 
 ```csharp
@@ -274,6 +277,12 @@ To leave it out of every assertion, once when the test assembly starts:
 ```
 
 `DeepEqual` then fails, saying why, instead of comparing what it could serialize.
+
+**A failure message shows one reading of each value.** Must serializes a value once for a message, and each part that
+shows it, such as a diff and the JSON below it, shows that one reading; `DeepEqual`'s shows the reading it compared.
+So a value that reads differently each time, such as a lazy sequence whose elements differ from one enumeration to the
+next, or a getter that makes a new value each time, never shows one state in the diff and another below it, and
+serializing it runs its side effects once.
 
 **Rules for one assertion chain** go on the `Must` call. They apply to its failure messages and to `DeepEqual`:
 
@@ -314,6 +323,12 @@ custom message when you want one:
 order.Must().Satisfy(it => it.Status == "Shipped");
 order.Must().Satisfy(it => it.Total > 0, failureMessage: _ => "Orders must have a positive total");
 ```
+
+A lazy sequence declared as an `IEnumerable<T>` of its elements, or as `object`, is enumerated once, into an array, as
+the collection assertions do: the predicate, the failure message and the assertions chained after it all use that
+array, so a failure shows the elements the predicate checked. A lazy sequence declared as a type no array is, such as
+an `IOrderedEnumerable<T>` or its own class, reaches the predicate as it is, and the failure message enumerates it
+again.
 
 ## Asserting that something throws
 

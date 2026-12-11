@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Reflection;
 using JetBrains.Annotations;
 
 namespace Compze.Must._private;
@@ -40,4 +42,45 @@ static class EnumerableCE
             ? new AssertionContext<IEnumerable<TElement>?>(subject.Materialized(), @this.Expression, @this.SerializationRules)
             : @this;
    }
+
+   extension<TValue>(IAssertionContext<TValue> @this)
+   {
+      /// <summary>
+      /// The context over the subject <see cref="Materialized{TElement}(IEnumerable{TElement})"/>, for an assertion that takes a subject of any<br/>
+      /// type: where the subject is a sequence, and an array of its elements is a <typeparamref name="TValue"/> too, as it is when<br/>
+      /// <typeparamref name="TValue"/> is <see cref="IEnumerable{T}"/> of the elements, or <see cref="object"/>.
+      /// </summary>
+      /// <remarks>
+      /// Any other subject stays as it is. So does a lazy sequence declared as a type that no array is, such as its own class or an<br/>
+      /// <see cref="IOrderedEnumerable{TElement}"/>: no array can stand for it.
+      /// </remarks>
+      internal IAssertionContext<TValue> WithItsSubjectMaterializedWhereAnArrayCanStandForIt() =>
+         @this.Actual is IEnumerable sequence and not string && TheElementTypeAnArrayOfWhichIsA<TValue>(sequence) is {} elementType
+            ? new AssertionContext<TValue>((TValue)MaterializedAsASequenceOf(elementType, sequence), @this.Expression, @this.SerializationRules)
+            : @this;
+   }
+
+   /// <summary>
+   /// The element type of <paramref name="sequence"/> such that an array of it is a <typeparamref name="TValue"/>, or <see langword="null"/><br/>
+   /// when <paramref name="sequence"/> is an <see cref="IEnumerable{T}"/> of no such type, or of several.
+   /// </summary>
+   static Type? TheElementTypeAnArrayOfWhichIsA<TValue>([NoEnumeration] IEnumerable sequence) =>
+      sequence.GetType()
+              .GetInterfaces()
+              .Where(it => it.IsGenericType && it.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+              .Select(it => it.GetGenericArguments()[0])
+              .Where(it => it.MakeArrayType().IsAssignableTo(typeof(TValue)))
+              .ToArray() is [var elementType]
+         ? elementType
+         : null;
+
+   /// <summary><paramref name="sequence"/>, an <see cref="IEnumerable{T}"/> of <paramref name="elementType"/>, <see cref="Materialized{TElement}(IEnumerable{TElement})"/>.</summary>
+   static object MaterializedAsASequenceOf(Type elementType, IEnumerable sequence) =>
+      ItsElementsMaterializedMethod.MakeGenericMethod(elementType)
+                                   .Invoke(null, BindingFlags.DoNotWrapExceptions, binder: null, [sequence], culture: null)!;
+
+   static readonly MethodInfo ItsElementsMaterializedMethod = typeof(EnumerableCE).GetMethod(nameof(ItsElementsMaterialized), BindingFlags.NonPublic | BindingFlags.Static)!;
+
+   /// <summary><paramref name="sequence"/>, an <see cref="IEnumerable{T}"/> of <typeparamref name="TElement"/>, <see cref="Materialized{TElement}(IEnumerable{TElement})"/>.</summary>
+   static IEnumerable<TElement> ItsElementsMaterialized<TElement>(IEnumerable sequence) => ((IEnumerable<TElement>)sequence).Materialized();
 }

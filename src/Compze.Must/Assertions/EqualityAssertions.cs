@@ -112,12 +112,14 @@ public static class EqualityAssertions
 
       string BuildFailureMessage(AssertionCallInfo<TValue> info)
       {
+         var actual = context.ReadForAFailureMessage(context.Actual);
+         var expectedReading = context.ReadForAFailureMessage(expected);
          return $"""
                  {context.FailingAssertionHeading(nameof(Be), expectedExpression)}
                  {DiffMessage()}
                  {AssertionContext.Separator}
-                 {context.ExpressionValue()}
-                 {context.ExpressionValue(expectedExpression, expected)}
+                 {context.ExpressionValue(context.Expression, actual)}
+                 {context.ExpressionValue(expectedExpression, expectedReading)}
                  the first failing equivalency test was: 
                  {info.PredicateExpression.Indent()}{FailureMessage()}
                  {AssertionContext.Separator}
@@ -125,15 +127,12 @@ public static class EqualityAssertions
 
          string DiffMessage()
          {
-            var actualSerialized = context.SerializedForMessages(context.Actual);
-            var expectedSerialized = context.SerializedForMessages(expected);
+            var actualSerialized = actual.Serialized;
+            var expectedSerialized = expectedReading.Serialized;
             if(!actualSerialized.Succeeded || !expectedSerialized.Succeeded)
                return AssertionContextWriter.NoDiffBecauseMustCouldNotSerializeBothValues;
 
-            var actualToString = context.Actual?.ToString();
-            var expectedToString = expected?.ToString();
-
-            return actualToString == actualSerialized.Json && expectedToString == expectedSerialized.Json
+            return actual.ToStringResult == actualSerialized.Json && expectedReading.ToStringResult == expectedSerialized.Json
                       ? ExpectedButGot(expectedSerialized.Json, actualSerialized.Json)
                       : $"""
                          Diff:
@@ -230,14 +229,16 @@ public static class EqualityAssertions
 
       string BuildFailureMessage(AssertionCallInfo<TValue> info)
       {
+         var actual = context.ReadForAFailureMessage(context.Actual);
+         var unexpectedReading = context.ReadForAFailureMessage(unexpected);
          return $"""
                  {context.FailingAssertionHeading(nameof(NotBe), unexpectedExpression)}
                  first failing test: 
                  {info.PredicateExpression.Indent()}{FailureMessage()}
                  {AssertionContext.Separator}
-                 {context.Diff(unexpected, context.Actual, "unexpected", "actual")}
-                 {context.ExpressionValue()}
-                 {context.ExpressionValue(unexpectedExpression, unexpected)}
+                 {context.Diff(unexpectedReading, actual, "unexpected", "actual")}
+                 {context.ExpressionValue(context.Expression, actual)}
+                 {context.ExpressionValue(unexpectedExpression, unexpectedReading)}
                  """;
 
          string FailureMessage() =>

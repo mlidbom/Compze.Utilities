@@ -6,6 +6,13 @@ using Compze.Must._private;
 namespace Compze.Must;
 
 /// <summary>The universal predicate assertion: <see cref="Satisfy{T}(IAssertionContext{T}, System.Func{T, bool}, System.Func{T, string}, string)"/> checks any predicate and, on failure, renders the predicate expression together with the serialized state of the value.</summary>
+/// <remarks>
+/// It enumerates a lazy sequence once, into an array, as the collection assertions do, where the array can stand for the value: where the<br/>
+/// value is declared as an <see cref="IEnumerable{T}"/> of its elements, or as <see cref="object"/>. The predicate, the failure message,<br/>
+/// the assertions chained after it and the returned context's <see cref="IAssertionContext{T}.Actual"/> all use that array, so a failure<br/>
+/// shows the elements the predicate checked. A lazy sequence declared as a type no array is, such as its own class or an<br/>
+/// <see cref="IOrderedEnumerable{TElement}"/>, is given to the predicate as it is, and the failure message enumerates it again.
+/// </remarks>
 public static class SatisfyAssertions
 {
    /// <summary>Asserts that the value satisfies <paramref name="predicate"/>.</summary>
@@ -20,12 +27,13 @@ public static class SatisfyAssertions
                                                  Func<T, string>? failureMessage = null,
                                                  [CallerArgumentExpression(nameof(predicate))] string predicateExpression = null!)
    {
-      if(!predicate(context.Actual))
+      var subject = context.WithItsSubjectMaterializedWhereAnArrayCanStandForIt();
+      if(!predicate(subject.Actual))
       {
          var message = $"""
-                        {context.FailingAssertionHeading(nameof(Satisfy), predicateExpression)}
+                        {subject.FailingAssertionHeading(nameof(Satisfy), predicateExpression)}
                         {CustomFailureMessage()}
-                        {context.ExpressionValue()}
+                        {subject.ExpressionValue()}
                         """.RemoveLinesWhere(it => it == AssertionContext.RemoveLine);
 
          throw new AssertionFailedException(message);
@@ -33,12 +41,12 @@ public static class SatisfyAssertions
          string CustomFailureMessage() =>
             failureMessage != null
                ? $"""
-                  {failureMessage(context.Actual)}
+                  {failureMessage(subject.Actual)}
                   {AssertionContext.Separator}
                   """
                : AssertionContext.RemoveLine;
       }
 
-      return context;
+      return subject;
    }
 }
