@@ -4,6 +4,18 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.17.0-alpha
+
+One change below can break code of yours: it is marked **Breaking**.
+
+- **Fixed: `DeepEqual`, `Be`, `NotBe`, `SequenceEqual` and `Satisfy` could check one reading of a value and show another.** Given a value that reads differently each time, such as a lazy sequence whose elements differ from one enumeration to the next, or a getter that makes a new value each time, a failure message could contradict the check, or its diff the JSON below it:
+  - `DeepEqual` and its variants compared one serialization of each value and showed a second below the diff. They now show the JSON they compared, and serialize each value once, so a lazy sequence is enumerated once.
+  - `Be`, `NotBe` and `SequenceEqual` serialized each value once for the diff and again for the JSON below it. Each part of their failure messages now shows one reading of each value, and a value's `ToString()` is called once.
+  - `Satisfy` handed the predicate a lazy sequence, and its failure message, your custom one too, enumerated it again, so it could show elements that satisfy the predicate. It now enumerates a lazy sequence once, into an array, as the collection assertions do, where an array can stand in for the value: where the value is declared as an `IEnumerable<T>` of its elements, or as `object`. The predicate, the failure message, the assertions chained after it and the returned context's `Actual` all use that array. A lazy sequence declared as a type no array is, such as an `IOrderedEnumerable<T>` or its own class, reaches the predicate as it is, as before.
+  - **Breaking: `Satisfy` enumerates such a sequence whole, so it no longer returns on an endless one,** where a predicate that read only its first elements did before. Give it a finite sequence, such as the endless one's first elements by `Take`. The predicate also sees the array, not the sequence's own object.
+  - **`DeepEqualPublic` and `DeepEqualInternal` failures show the members they compared,** where they showed every member below the diff. For any other value that reads the same each time, the messages are as before.
+- **Fixed: a failure of `DeepEqualPublic`, `DeepEqualInternal` or `DeepEqualPrivate` named the failing call `DeepEqual`.** Each now names itself.
+
 ## 0.16.0-alpha
 
 Two changes below can break code of yours: each is marked **Breaking**.
