@@ -16,8 +16,13 @@ static class ACultureThatFormatsUnlikeTheInvariantOne
    /// and <c>10/12/2026 14:30:00</c> in <see cref="InACultureThatFormatsUnlikeTheInvariantOne{TResult}"/>, day first.</summary>
    internal static readonly DateTime TheTenthOfDecember = new(2026, 12, 10, 14, 30, 0, DateTimeKind.Unspecified);
 
+   ///<summary>The months' abbreviations in German, as a <see cref="DateTimeFormatInfo"/> takes them: thirteen, the last empty, for the calendars that have<br/>
+   /// a thirteenth month. Set as the genitive ones too, which a date's parse reads as well: the invariant culture's English ones otherwise.</summary>
+   static readonly string[] GermanAbbreviationsOfTheMonths = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez", ""];
+
    ///<summary>The result of <paramref name="operation"/>, run with a current culture that writes a decimal comma, as Swedish does,<br/>
-   /// <see cref="MinusSign"/> for the minus sign, a space between each three digits, and the day before the month, as British English does.</summary>
+   /// <see cref="MinusSign"/> for the minus sign, a space between each three digits, the day before the month, as British English does,<br/>
+   /// the months' abbreviations in German, such as Dez for December, and fm and em for AM and PM, as Swedish does.</summary>
    internal static TResult InACultureThatFormatsUnlikeTheInvariantOne<TResult>(Func<TResult> operation)
    {
       var originalCulture = CultureInfo.CurrentCulture;
@@ -38,6 +43,10 @@ static class ACultureThatFormatsUnlikeTheInvariantOne
          culture.NumberFormat.NumberGroupSeparator = " ";
          culture.NumberFormat.NegativeSign = MinusSign;
          culture.DateTimeFormat.ShortDatePattern = "dd/MM/yyyy";
+         culture.DateTimeFormat.AbbreviatedMonthNames = GermanAbbreviationsOfTheMonths;
+         culture.DateTimeFormat.AbbreviatedMonthGenitiveNames = GermanAbbreviationsOfTheMonths;
+         culture.DateTimeFormat.AMDesignator = "fm";
+         culture.DateTimeFormat.PMDesignator = "em";
          return culture;
       }
    }
