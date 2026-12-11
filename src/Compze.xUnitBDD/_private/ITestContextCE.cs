@@ -19,7 +19,7 @@ static class ITestContextCE
       {
          var lookup = @this.GetFixture(typeof(TFixture));
          if(!lookup.IsCompleted)
-            throw new InvalidOperationException($"xUnit didn't hand out the class fixture {typeof(TFixture).Name} at once, as it does up to version 4.0.3, which Compze.xUnitBDD is made for.");
+            throw new InvalidOperationException($"xUnit didn't hand out the class fixture {typeof(TFixture).Name} at once, as it did in version 4.0.3, which this release of Compze.xUnitBDD was tested with.");
 #pragma warning disable VSTHRD002 // No wait: the lookup has completed, as the check above makes sure.
          return lookup.Result as TFixture;
 #pragma warning restore VSTHRD002
