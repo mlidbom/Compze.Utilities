@@ -1,3 +1,5 @@
+using JetBrains.Annotations;
+
 namespace Compze.Must._private;
 
 /// <summary>
@@ -17,11 +19,15 @@ static class EnumerableCE
       /// The sequence with its elements fixed: the sequence itself when it holds its elements, as a collection or a string does,<br/>
       /// and otherwise its elements, enumerated once, in an array.
       /// </summary>
-      internal IEnumerable<TElement> Materialized() => @this.HoldsItsElements ? @this : @this.ToArray();
-
-      /// <summary>Whether the sequence holds its elements, so that enumerating it again gives the same ones: a collection or a string.</summary>
-      bool HoldsItsElements => @this is ICollection<TElement> or IReadOnlyCollection<TElement> or string;
+      internal IEnumerable<TElement> Materialized() => HoldsItsElements(@this) ? @this : ElementsInAnArray(@this);
    }
+
+   /// <summary>Whether <paramref name="sequence"/> holds its elements, so that enumerating it again gives the same ones: a collection or a string.</summary>
+   static bool HoldsItsElements<TElement>([NoEnumeration] IEnumerable<TElement> sequence) =>
+      sequence is ICollection<TElement> or IReadOnlyCollection<TElement> or string;
+
+   /// <summary><paramref name="sequence"/> enumerated once, into an array, which failure messages show as one, such as a <c>System.Int32[]</c>.</summary>
+   static TElement[] ElementsInAnArray<TElement>(IEnumerable<TElement> sequence) => [..sequence];
 
    extension<TElement>(IAssertionContext<IEnumerable<TElement>?> @this)
    {
