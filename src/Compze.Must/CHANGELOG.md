@@ -4,6 +4,11 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.19.0
+
+- The Compze.Must API is settled. This release drops the pre-release marker. Until 1.0, a minor version may still introduce a breaking API change.
+- Requires Compze.Threading 0.28.0, Compze.Underscore 0.7.0 and Compze.Unit 0.7.0 or later. All package dependencies now have versions without a pre-release marker.
+
 ## 0.18.0-alpha
 
 - **`Must(predicate)`: any check, at the start of a chain.** `items.Must(it => !it.Contains(item))` is the check `items.Must().Satisfy(it => !it.Contains(item))` makes, in one call. It takes `Satisfy`'s optional `failureMessage`, enumerates a lazy sequence once as `Satisfy` does, and returns the context, so assertions chain after it. Its failure shows the code as written, `items.Must(it => !it.Contains(item))`, then the value. `Satisfy` stays, for the middle of a chain, such as after `NotBeNull()`, `BeAssignableTo<T>()` or `Must(serialization: …)`.

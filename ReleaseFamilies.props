@@ -13,15 +13,19 @@
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Must'">Compze.Must</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.xUnit' Or '$(MSBuildProjectName)' == 'Compze.xUnitBDD' Or '$(MSBuildProjectName)' == 'Compze.xUnitMatrix'">Compze.xUnit</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.SystemCE'">Compze.SystemCE</ReleaseFamily>
-    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading' Or '$(MSBuildProjectName)' == 'Compze.Threading.Interprocess' Or '$(MSBuildProjectName)' == 'Compze.Threading.Testing'">Compze.Threading</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading'">Compze.Threading</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading.Interprocess'">Compze.Threading.Interprocess</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading.Testing'">Compze.Threading.Testing</ReleaseFamily>
   </PropertyGroup>
   <PropertyGroup>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Contracts'">0.8.0</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.6.1-beta</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.6.1-beta</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.18.0-alpha</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.7.0</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.7.0</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.19.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.15.0-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.SystemCE'">0.4.0-beta</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading'">0.27.0-alpha</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading'">0.28.0</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Interprocess'">0.28.0-alpha</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Testing'">0.28.0-alpha</Version>
   </PropertyGroup>
 </Project>

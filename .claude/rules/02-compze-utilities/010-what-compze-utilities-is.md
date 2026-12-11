@@ -22,8 +22,10 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
   project.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;
   Compze.xUnitMatrix, each test run against every combination of pluggable components. They depend on xunit alone.
-- **Compze.Threading:** Compze.Threading, Compze.Threading.Interprocess and Compze.Threading.Testing: synchronization
-  within a process, across processes, and tools for testing concurrent code.
+- **Compze.Threading:** synchronization within a process. Its package includes the Compze.Threading.Analyzers assembly.
+- **Compze.Threading.Interprocess:** synchronization across processes. It uses Compze.Threading internals and requires
+  the exact Compze.Threading version it was built against.
+- **Compze.Threading.Testing:** tools for testing concurrent code, built on Compze.Threading's public API.
 
 ## Layout
 
