@@ -4,6 +4,13 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.14.0-beta
+
+- **A matrix theory declared in an abstract class fails, instead of silently never running:** a matrix theory runs only in the class that declares it, and xUnit never runs an abstract class, so such a theory ran in no class at all, and nothing said so. Now each class derived from the abstract class lists it as a test that fails, saying so.
+  - **What a consumer could notice:** matrix theories that never ran now fail, once in each derived class, until each is declared in the derived classes instead, or moved to a class that isn't abstract.
+  - **Unchanged:** a matrix theory inherited from a class that isn't abstract is still no test of the derived class, as that class runs it.
+- **Requires exactly Compze.xUnit 0.14.0-beta** (was 0.13.0-beta), as it uses its internals.
+
 ## 0.13.0-beta
 
 - **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.

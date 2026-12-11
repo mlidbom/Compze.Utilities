@@ -4,6 +4,10 @@ All notable changes to Compze.xUnit will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.14.0-beta
+
+- **Internal only:** it holds what Compze.xUnitBDD and Compze.xUnitMatrix share for a test that runs only in the class that declares it, and fails if that class is abstract. Nothing changed for a consumer.
+
 ## 0.13.0-beta
 
 - **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.

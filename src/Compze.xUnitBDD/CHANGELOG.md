@@ -4,6 +4,11 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.14.0-beta
+
+- **An `[XF]` declared on an abstract class fails with a reworded message,** the same as a matrix theory's of Compze.xUnitMatrix there, naming the attribute as written. It still says to make it a `[Fact]`. Nothing else changed.
+- **Requires exactly Compze.xUnit 0.14.0-beta** (was 0.13.0-beta), as it uses its internals.
+
 ## 0.13.0-beta
 
 - **Released from its own repository now, [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities),** where it moved from Compze's with its history.
