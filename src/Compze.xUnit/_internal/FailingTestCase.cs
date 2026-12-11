@@ -1,0 +1,34 @@
+using Xunit.Sdk;
+using Xunit.v3;
+
+namespace Compze.xUnit._internal;
+
+/// <summary>
+/// A test case that fails with a message saying why, which a discoverer gives xUnit in place of a test that cannot run as
+/// its author declared it.
+/// </summary>
+/// <remarks>
+/// The test runner lists it under the test's name and source location, and it fails when run, so the author sees why.<br/>
+/// An exception thrown out of discovery instead would reach no one: xUnit reports it only as a diagnostic message.
+/// </remarks>
+static class FailingTestCase
+{
+   /// <summary>
+   /// A test case of <paramref name="testMethod"/>, declared with <paramref name="testAttribute"/>, that fails
+   /// <paramref name="saying"/> why.
+   /// </summary>
+   public static ExecutionErrorTestCase InPlaceOf(
+      IXunitTestMethod testMethod,
+      IFactAttribute testAttribute,
+      ITestFrameworkDiscoveryOptions discoveryOptions,
+      string saying)
+   {
+      var details = TestIntrospectionHelper.GetTestCaseDetails(discoveryOptions, testMethod, testAttribute);
+      return new ExecutionErrorTestCase(details.ResolvedTestMethod,
+                                        details.TestCaseDisplayName,
+                                        details.UniqueID,
+                                        details.SourceFilePath,
+                                        details.SourceLineNumber,
+                                        saying);
+   }
+}

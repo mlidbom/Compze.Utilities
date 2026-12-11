@@ -1,6 +1,7 @@
 using Xunit;
 using Xunit.Sdk;
 using Xunit.v3;
+using Compze.xUnit._internal;
 
 namespace Compze.xUnitMatrix._private;
 
@@ -16,7 +17,7 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
          return [];
 
       if(WhyTheConfigurationCannotBeUsed((MatrixTheoryAttribute)factAttribute, testMethod) is {} whyTheConfigurationCannotBeUsed)
-         return [ConfigurationError(discoveryOptions, testMethod, factAttribute, whyTheConfigurationCannotBeUsed)];
+         return [FailingTestCase.InPlaceOf(testMethod, factAttribute, discoveryOptions, saying: whyTheConfigurationCannotBeUsed)];
 
       var theoryTestCases = await base.Discover(new ReadOnlyDiscoveryOptionsWithTheoryPreEnumeration(discoveryOptions), testMethod, factAttribute).ConfigureAwait(false);
       return [..theoryTestCases.Select(ToMatrixTestCase)];
@@ -47,21 +48,6 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
       {
          return $"Reading the matrix's configuration threw an exception:{Environment.NewLine}{exception}";
       }
-   }
-
-   static ExecutionErrorTestCase ConfigurationError(
-      ITestFrameworkDiscoveryOptions discoveryOptions,
-      IXunitTestMethod testMethod,
-      IFactAttribute matrix,
-      string whyTheConfigurationCannotBeUsed)
-   {
-      var details = TestIntrospectionHelper.GetTestCaseDetails(discoveryOptions, testMethod, matrix);
-      return new ExecutionErrorTestCase(details.ResolvedTestMethod,
-                                        details.TestCaseDisplayName,
-                                        details.UniqueID,
-                                        details.SourceFilePath,
-                                        details.SourceLineNumber,
-                                        whyTheConfigurationCannotBeUsed);
    }
 
    static IXunitTestCase ToMatrixTestCase(IXunitTestCase theoryTestCase) => theoryTestCase switch
