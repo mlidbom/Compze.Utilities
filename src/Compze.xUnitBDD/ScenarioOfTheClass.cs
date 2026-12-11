@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Compze.xUnit._internal;
 using Compze.xUnitBDD._private;
 using Xunit;
 using Xunit.Sdk;
@@ -8,7 +9,8 @@ namespace Compze.xUnitBDD;
 /// <summary>
 /// The scenario that all the facts of a class that implements <see cref="ISharesOneScenario"/> look at: the parts that the<br/>
 /// class's constructors build with <see cref="ISharesOneScenario.Once{TPart}"/>, each built as the first fact is set up<br/>
-/// and kept for the others.
+/// and kept for the others. Under Compze.xUnitMatrix, the facts that run under one combination look at a scenario of<br/>
+/// their own.
 /// </summary>
 /// <remarks>
 /// xUnit makes one for each such class, as the class's fixture, as the class starts, and disposes it as the class finishes,<br/>
@@ -17,7 +19,7 @@ namespace Compze.xUnitBDD;
 /// </remarks>
 public sealed class ScenarioOfTheClass : IAsyncDisposable
 {
-   readonly ConcurrentDictionary<PlaceInTheCode, Lazy<object?>> _partsByWhereTheyAreBuilt = new();
+   readonly ConcurrentDictionary<(PlaceInTheCode WhereItIsBuilt, CombinationATestCaseRunsUnder? CombinationItIsBuiltUnder), Lazy<object?>> _parts = new();
    readonly DisposalTracker _partsDisposedAsItEnds = new();
 
    /// <summary>For xUnit, which makes one for each class that implements <see cref="ISharesOneScenario"/>, as the class starts.</summary>
@@ -33,10 +35,14 @@ public sealed class ScenarioOfTheClass : IAsyncDisposable
    ?? throw new InvalidOperationException($"{TestContext.Current.TestClass?.TestClassName ?? "Code that runs in no class of tests"} calls {nameof(ISharesOneScenario)}.{nameof(ISharesOneScenario.Once)}, " +
                                           $"so it must implement {nameof(ISharesOneScenario)}: only the facts of such a class share a scenario, which xUnit ends as the class finishes.");
 
-   /// <summary>The part that <paramref name="built"/> builds at <paramref name="whereItIsBuilt"/>: built by the first call, and the same for each call after it.</summary>
+   /// <summary>
+   /// The part that <paramref name="built"/> builds at <paramref name="whereItIsBuilt"/>, under the combination the fact that runs<br/>
+   /// now runs under, if any: built by the first call, and the same for each call after it under that combination.
+   /// </summary>
    internal TPart Part<TPart>(PlaceInTheCode whereItIsBuilt, Func<TPart> built) =>
-      (TPart)_partsByWhereTheyAreBuilt.GetOrAdd(whereItIsBuilt, _ => new Lazy<object?>(() => Built(built), LazyThreadSafetyMode.ExecutionAndPublication))
-                                      .Value!;
+      (TPart)_parts.GetOrAdd((whereItIsBuilt, CombinationATestCaseRunsUnder.OfTheTestCaseThatRunsNow),
+                             _ => new Lazy<object?>(() => Built(built), LazyThreadSafetyMode.ExecutionAndPublication))
+                   .Value!;
 
    object? Built<TPart>(Func<TPart> built)
    {

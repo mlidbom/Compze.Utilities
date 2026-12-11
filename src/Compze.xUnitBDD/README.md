@@ -146,6 +146,7 @@ public class When_a_user_registers_with_valid_data : ISharesOneScenario
 - **A part that throws as it is built fails every fact of the class with its exception,** and isn't built again.
 - **Each class has a scenario of its own.** A nested class that derives from one builds the parts its base class builds again, for its own facts, and then its own.
 - **Facts that run in parallel** (xUnit's `ParallelMode.All`) wait for the part one of them builds.
+- **Under [Compze.xUnitMatrix](https://www.nuget.org/packages/Compze.xUnitMatrix), each combination has a scenario of its own,** shared by the facts that run under it, since the constructors may build it from the combination. All of them end as the class finishes, so they live side by side: a scenario that takes what only one can have at a time, such as a fixed port, collides with itself under a second combination.
 - **What the facts look at must all be built with `Once`:** what a constructor builds otherwise is built again for each fact, and a part built from it keeps what the first fact's constructor built.
 
 `ISharesOneScenario` is an xUnit class fixture: xUnit makes a `ScenarioOfTheClass` for each class that implements it as the class starts, and disposes it as the class finishes.

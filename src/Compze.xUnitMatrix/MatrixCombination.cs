@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Xunit.Sdk;
+using Compze.xUnit._internal;
 using Compze.xUnitMatrix._private;
 
 namespace Compze.xUnitMatrix;
@@ -87,13 +88,16 @@ public sealed class MatrixCombination : IXunitSerializable
 
    static readonly AsyncLocal<MatrixCombination?> CurrentInternal = new();
 
-   /// <summary>Runs <paramref name="testCase"/>, whose <see cref="Current"/> is this combination.</summary>
+   /// <summary>
+   /// Runs <paramref name="testCase"/>, whose <see cref="Current"/> is this combination, and which the rest of the xUnit family<br/>
+   /// sees run under it: <see cref="CombinationATestCaseRunsUnder.OfTheTestCaseThatRunsNow"/>.
+   /// </summary>
    internal async Task<TReturn> RunUnderItAsync<TReturn>(Func<Task<TReturn>> testCase)
    {
       CurrentInternal.Value = this;
       try
       {
-         return await testCase().ConfigureAwait(false);
+         return await new CombinationATestCaseRunsUnder(DimensionValues).RunUnderItAsync(testCase).ConfigureAwait(false);
       }
       finally
       {

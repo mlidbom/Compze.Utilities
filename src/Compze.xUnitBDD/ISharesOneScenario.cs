@@ -20,8 +20,10 @@ namespace Compze.xUnitBDD;
 /// class builds again, for its own facts, and then its own parts on top of them.<br/>
 /// What the facts look at must all be built with <see cref="Once{TPart}"/>: what a constructor builds otherwise is built<br/>
 /// again for each fact, and a part built from it keeps what the first fact's constructor built.<br/>
-/// Not for a class whose facts run under different settings that its constructors read, such as the combinations of<br/>
-/// Compze.xUnitMatrix: the scenario built under the first would be the one the others look at.<br/>
+/// Under Compze.xUnitMatrix, the facts that run under one combination share a scenario of their own, since the class's<br/>
+/// constructors may build it from the combination: each part is built once for each combination. All of them end as the<br/>
+/// class finishes, so they live side by side: a scenario that takes what only one can have at a time, such as a fixed port,<br/>
+/// collides with itself under a second combination.<br/>
 /// It is an xUnit class fixture (<see cref="IClassFixture{TFixture}"/>): xUnit makes a <see cref="ScenarioOfTheClass"/> for<br/>
 /// each class that implements it as the class starts, and disposes it as the class finishes.
 /// </remarks>
