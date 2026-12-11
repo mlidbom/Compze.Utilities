@@ -91,6 +91,9 @@ public static class EnumerableAssertions
          it => DifferenceInElements<TElement>.Between(it, expectedElements).IsNone,
          messageOverride: _ => FailureMessage(DifferenceInElements<TElement>.Between(subject.Actual._assert().NotNull(), expectedElements)));
 
+      //bug: An element that reads differently each time, such as one whose getter makes a new value each time, can show one reading in
+      //   what one collection lacks and another in the whole collection below it: each value shown is read once, by a ValueReading, but
+      //   the same element is in two of them. A fix would serialize each element once and build each shown value's JSON from those.
       string FailureMessage(DifferenceInElements<TElement> difference) =>
          $"""
           {subject.FailingAssertionHeading(nameof(ContainExactlyInAnyOrder), [new(expectedExpression, expectedElements)])}
