@@ -7,7 +7,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## 0.15.0-beta
 
 - **`ISharesOneScenario`: a class's scenario built once for all of its facts.** xUnit makes a new instance of a class for each of its facts, so what the constructors set up is set up again for each. A class that implements `ISharesOneScenario` builds each part of its scenario with `ISharesOneScenario.Once(() => ...)` as its first fact is set up, and the facts after it get the same parts. The scenario ends as xUnit finishes the class, however many of its facts ran: each part that is disposable is disposed, the last built first, and for a part that is a task, built asynchronously, what it completed with, once it has. A part that throws as it is built fails every fact of the class with its exception, and isn't built again. Each class has a scenario of its own, a nested class that derives from one included, and facts that run in parallel wait for the part one of them builds. It is an xUnit class fixture, `ScenarioOfTheClass`. The README has a section on it.
-- **Depends on Compze.Contracts.**
 
 ## 0.14.0-beta
 
