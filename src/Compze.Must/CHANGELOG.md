@@ -4,6 +4,15 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.15.1-alpha
+
+- **Fixed: a collection assertion could check a lazy sequence on one enumeration and show it from another.** `HaveCount`, `BeEmpty`, `NotBeEmpty`, `Contain`, `SequenceEqual` and `ContainExactlyInAnyOrder` enumerated a sequence that doesn't hold its elements, such as a LINQ query or an iterator method's sequence, once for the check and again for each part of a failure message, and the expected values likewise. A sequence whose elements differ from one enumeration to the next could then fail with a message that contradicts the check, such as "Expected count to be 2 but it was 2", and making the elements ran its side effects several times. Each now enumerates such a sequence once, into an array, and the check, the failure message, the assertions chained after it and the returned context's `Actual` all use that array.
+  - **Failure messages show the array,** such as a `System.Int32[]`, where they showed the sequence's own type, such as a LINQ iterator's or your own class's.
+  - **The whole sequence is enumerated,** even where the check needs only its first elements: `NotBeEmpty`, `BeEmpty` and `Contain` stopped early before, and on an endless sequence they no longer return.
+  - A collection or a string holds its elements, and is used as it is: nothing changes for them, and a set's own comparer still decides what it contains.
+- **Requires a newer minor version of Compze.Threading:** 0.27.0-alpha (was 0.24.1-alpha). Upgrading to this version upgrades Compze.Threading too, so its changelog applies to this upgrade as well: since 0.24.1-alpha it added `task.TryWaitAsync(waitTimeout)`, `Task.RunOnThreadPoolAsync`, `Task.RunOnDedicatedThreadAsync` and `ThreadPool.DescribeState()`, and 0.27.0-alpha renamed `LazyCE`'s `IsInitialized` to `IsValueCreated` and its `ValueIfInitialized()` to `ValueIfCreated()`, which breaks code of yours that reads them.
+  - Code of yours that also references Compze.Threading.Interprocess needs it at 0.27.0-alpha: each version of it requires exactly its own family's Compze.Threading.
+
 ## 0.15.0-alpha
 
 - **`ContainExactlyInAnyOrder`: a collection's contents, in any order.** `actual.Must().ContainExactlyInAnyOrder(expected)` passes when the collection holds each element of `expected` as many times as `expected` does, and nothing else, whatever the order of either. It compares elements as `SequenceEqual` does, by their own `Equals`, so a set's own comparer doesn't decide. Its failure shows what `expected` holds that the collection lacks, in `expected`'s order, and what the collection holds that `expected` lacks, in the collection's order, then both: no more sorting both sides before `SequenceEqual`, nor reading two sorted lists to see what differs. Like the other collection assertions, it takes its element type from the collection, fails a `null` collection, and throws an `ArgumentNullException` for a `null` `expected`. It takes time in proportion to the product of the two collections' lengths.
