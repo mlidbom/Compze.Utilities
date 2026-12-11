@@ -26,6 +26,7 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void BeNegative_throws_AssertionFailedException() => Invoking(() => _subject.Must().BeNegative()).Must().Throw<AssertionFailedException>();
       [XF] public void BeNull_does_not_throw() => _subject.Must().BeNull();
       [XF] public void BeNullOrEmpty_does_not_throw() => _subject.Must().BeNullOrEmpty();
+      [XF] public void Must_with_a_predicate_hands_the_predicate_the_null_value() => _subject.Must(it => it is null);
 
       [XF] public void the_message_of_a_failing_Be_says_the_string_was_null() =>
          Invoking(() => _subject.Must().Be("text")).Must().Throw<AssertionFailedException>().Which.Message.Must().Contain("_subject was null");
@@ -112,6 +113,7 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void StartWith_returns_a_context_holding_the_string() => _subject.Must().StartWith("he").Actual.Must().ReferenceEqual(_subject);
       [XF] public void EndWith_returns_a_context_holding_the_string() => _subject.Must().EndWith("lo").Actual.Must().ReferenceEqual(_subject);
       [XF] public void BeGreaterThan_returns_a_context_holding_the_string() => _subject.Must().BeGreaterThan("a").Actual.Must().ReferenceEqual(_subject);
+      [XF] public void Must_with_a_predicate_returns_a_context_holding_the_string() => _subject.Must(it => it is "hello").Actual.Must().ReferenceEqual(_subject);
    }
 
    public class that_holds_a_list : When_asserting_on_a_subject_declared_nullable

@@ -46,6 +46,12 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
       [XF] public void Satisfy_with_a_predicate_that_dereferences_the_value_warns_that_the_value_may_be_null() =>
          Compiling("subject.Must().Satisfy(it => it.Length == 1);").WarningAndErrorIds.Must().SequenceEqual(["CS8602"]);
 
+      [XF] public void Must_with_a_predicate_that_dereferences_the_value_warns_that_the_value_may_be_null() =>
+         Compiling("subject.Must(it => it.Length == 1);").WarningAndErrorIds.Must().SequenceEqual(["CS8602"]);
+
+      [XF] public void Must_with_a_predicate_that_checks_for_null_first_compiles_without_warnings() =>
+         Compiling("subject.Must(it => it is { Length: 1 });").WarningsAndErrors.Must().BeEmpty();
+
       [XF] public void dereferencing_the_Actual_value_warns_that_it_may_be_null() =>
          Compiling("var length = subject.Must().Actual.Length;").WarningAndErrorIds.Must().SequenceEqual(["CS8602"]);
    }
@@ -55,6 +61,8 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
       [XF] public void Be_keeps_the_context_non_nullable() => Compiling("""string kept = subject.Must().Be("text").Actual;""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void Contain_keeps_the_context_non_nullable() => Compiling("""string kept = subject.Must().Contain("x").Actual;""").WarningsAndErrors.Must().BeEmpty();
       [XF] public void Satisfy_with_a_predicate_that_dereferences_the_value_compiles_without_warnings() => Compiling("subject.Must().Satisfy(it => it.Length == 1);").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void Must_with_a_predicate_that_dereferences_the_value_compiles_without_warnings() => Compiling("subject.Must(it => it.Length == 1);").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void Must_with_a_predicate_keeps_the_context_non_nullable() => Compiling("string kept = subject.Must(it => it.Length == 1).Actual;").WarningsAndErrors.Must().BeEmpty();
    }
 
    public class on_a_non_nullable_string_with_an_expected_string_declared_nullable() : When_a_consumer_compiles_an_assertion("string subject, string? expected")

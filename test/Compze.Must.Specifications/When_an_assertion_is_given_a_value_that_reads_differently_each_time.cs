@@ -32,12 +32,25 @@ public class When_an_assertion_is_given_a_value_that_reads_differently_each_time
 
          [XF] public void Satisfy_with_a_failure_message() =>
             TimesEnumeratedByFailing(_sequence, () => Subject.Must().Satisfy(it => it.Count() == 2, failureMessage: it => $"It held {it.Count()} elements")).Must().Be(1);
+
+         [XF] public void Must_with_a_predicate() => TimesEnumeratedByFailing(_sequence, () => Subject.Must(it => it.Count() == 2)).Must().Be(1);
+
+         [XF] public void Must_with_a_predicate_and_a_failure_message() =>
+            TimesEnumeratedByFailing(_sequence, () => Subject.Must(it => it.Count() == 2, failureMessage: it => $"It held {it.Count()} elements")).Must().Be(1);
       }
 
       public class and_Satisfy_assertions_chained_on_it_pass : as_a_lazy_sequence_subject
       {
          public and_Satisfy_assertions_chained_on_it_pass() =>
             Subject.Must().Satisfy(it => it.Count() == 3).Satisfy(it => it.Contains(2)).HaveCount(3);
+
+         [XF] public void it_is_enumerated_once_between_them() => _sequence.TimesEnumerated.Must().Be(1);
+      }
+
+      public class and_Must_with_a_predicate_and_the_assertions_chained_on_it_pass : as_a_lazy_sequence_subject
+      {
+         public and_Must_with_a_predicate_and_the_assertions_chained_on_it_pass() =>
+            Subject.Must(it => it.Count() == 3).Satisfy(it => it.Contains(2)).HaveCount(3);
 
          [XF] public void it_is_enumerated_once_between_them() => _sequence.TimesEnumerated.Must().Be(1);
       }
@@ -107,6 +120,31 @@ public class When_an_assertion_is_given_a_value_that_reads_differently_each_time
               "$values": [
                 1,
                 2
+              ]
+            }
+            --------------------------------------------------
+            """.ReplaceLineEndings());
+
+         [XF] public void Must_with_a_predicate() => MessageOf(() => _actual.Must(it => it.Count() == 2, failureMessage: it => $"It held {it.Count()} elements")).Must().Be(
+            """
+
+            --------------------------------------------------
+            Failing assertion:
+            --------------------------------------------------
+            _actual.Must(it => it.Count() == 2)
+            --------------------------------------------------
+            It held 3 elements
+            --------------------------------------------------
+            _actual was a System.Int32[] with:
+            --------------------------------------------------
+            JSON:
+            --------------------------------------------------
+            {
+              "$type": "System.Int32[], System.Private.CoreLib",
+              "$values": [
+                1,
+                2,
+                3
               ]
             }
             --------------------------------------------------

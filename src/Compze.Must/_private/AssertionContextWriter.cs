@@ -17,18 +17,25 @@ static class AssertionContextWriter
       public string ExpressionValue() => @this.ExpressionValue(@this.Expression, @this.Actual);
    }
 
+   /// <summary>The heading of a failure message: the failing assertion's code as the consumer wrote it, such as <c>order.Must().Be(expected)</c>.</summary>
+   public static string FailingAssertionHeadingShowing(string assertionAsWritten) =>
+      $"""
+       {AssertionContext.Separator}
+       Failing assertion:
+       {AssertionContext.Separator}
+       {assertionAsWritten}
+       {AssertionContext.Separator}
+       """;
+
    extension(IAssertionContext @this)
    {
-      string AssertionCode(string method, string? predicate = null) => $"{@this.Expression}.Must().{method}({predicate})";
+      /// <summary>The code of the assertion <paramref name="method"/> chained on <see cref="MustExtensions.Must{T}(T, string)"/>, such as <c>order.Must().Be(expected)</c>.</summary>
+      public string AssertionCode(string method, string? arguments = null) => $"{@this.Expression}.Must().{method}({arguments})";
 
-      public string FailingAssertionHeading(string method, string? predicate = null) =>
-         $"""
-          {AssertionContext.Separator}
-          Failing assertion:
-          {AssertionContext.Separator}
-          {@this.AssertionCode(method, predicate)}
-          {AssertionContext.Separator}
-          """;
+      /// <summary>The code of the check <see cref="MustExtensions.Must{T}(T, Func{T, bool}, Func{T, string}, string, string)"/> makes, such as <c>items.Must(it => it.Any())</c>.</summary>
+      public string AssertionCodeOfMustChecking(string predicate) => $"{@this.Expression}.Must({predicate})";
+
+      public string FailingAssertionHeading(string method, string? predicate = null) => FailingAssertionHeadingShowing(@this.AssertionCode(method, predicate));
 
       public string FailingAssertionHeading(string callerName, ExpressionValue[]? usedArguments)
       {
@@ -39,13 +46,7 @@ static class AssertionContextWriter
                                        ? usedArguments.Select(it => it.Expression).Join(", ")
                                        : "";
 
-         return $"""
-                 {AssertionContext.Separator}
-                 Failing assertion:
-                 {AssertionContext.Separator}
-                 {@this.Expression}.Must().{callerName}({argumentsExpressions})
-                 {AssertionContext.Separator}
-                 """;
+         return FailingAssertionHeadingShowing(@this.AssertionCode(callerName, argumentsExpressions));
       }
 
       /// <summary>Each of <paramref name="expressionValues"/> as <see cref="ExpressionValue(IAssertionContext, string, object?)"/> shows it, or <see cref="AssertionContext.RemoveLine"/> when there are none.</summary>

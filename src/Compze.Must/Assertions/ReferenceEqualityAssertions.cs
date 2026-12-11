@@ -4,8 +4,9 @@ namespace Compze.Must;
 // ReSharper disable InconsistentNaming
 /// <summary>
 /// Reference-identity assertions. Either value may be <see langword="null"/>: two nulls are the same instance, and a null is not the same instance as any object.<br/>
-/// For a check that no Compze.Must assertion makes, use <see cref="SatisfyAssertions.Satisfy{T}(IAssertionContext{T}, Func{T, bool}, Func{T, string}, string)"/>:<br/>
-/// it takes any predicate, and its failure shows the predicate and the value.
+/// For a check that no Compze.Must assertion makes, pass the predicate to <see cref="MustExtensions.Must{T}(T, Func{T, bool}, Func{T, string}, string, string)"/>,<br/>
+/// such as <c>items.Must(it => !it.Contains(item))</c>, or, in the middle of a chain, to <see cref="SatisfyAssertions.Satisfy{T}(IAssertionContext{T}, Func{T, bool}, Func{T, string}, string)"/>:<br/>
+/// either takes any predicate, and its failure shows the predicate and the value.
 /// </summary>
 public static class ReferenceEqualityAssertions
 {

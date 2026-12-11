@@ -7,12 +7,12 @@
 ## A one-line predicate → a complete diagnosis
 
 ```csharp
-order.Must().Satisfy(it => it.Status == "Shipped");
+order.Must(it => it.Status == "Shipped");
 ```
 
 ```
 Failing assertion:
-order.Must().Satisfy(it => it.Status == "Shipped")
+order.Must(it => it.Status == "Shipped")
 
 order was an Order with:
 JSON:
@@ -25,7 +25,7 @@ JSON:
 
 No re-running under the debugger to ask "well, what *was* the state of order?"
 
-`Satisfy` reports the expression and the state for *any* predicate
+`Must` reports the expression and the state for *any* predicate you give it
 
 ## Asserting on equality 
 
@@ -143,8 +143,8 @@ the rich message; a passing one returns the context so you can keep going:
 caughtException.Must().NotBeNull().BeExactType<InvalidOperationException>();
 ```
 
-For a check that no assertion here makes, use `Satisfy`: `items.Must().Satisfy(it => !it.Contains(item))` takes any
-predicate, and its failure shows the predicate and the value. See [`Satisfy` — the universal assertion](#satisfy--the-universal-assertion).
+For a check that no assertion here makes, give `Must` the predicate: `items.Must(it => !it.Contains(item))` takes any
+predicate, and its failure shows the predicate and the value. See [`Must(predicate)` — the universal assertion](#mustpredicate--the-universal-assertion).
 
 ## Subjects declared nullable
 
@@ -313,15 +313,22 @@ than 10,000,000 characters: Must writes an object by every path that leads to it
 by many others can be immense without being deep. `DeepEqual` then fails, saying it could not compare the values and
 why, as it does for any value it can't serialize.
 
-## `Satisfy` — the universal assertion
+## `Must(predicate)` — the universal assertion
 
-When no built-in assertion fits, `Satisfy` takes any predicate and still gives you the full diagnostic
-treatment — the predicate expression and the serialized state of the value (see the very first example). Add a
-custom message when you want one:
+When no built-in assertion fits, give `Must` a predicate: it takes any predicate and still gives you the full diagnostic
+treatment — the code as written and the serialized state of the value (see the very first example). Add a custom
+message when you want one, and chain further assertions after it as after any other:
 
 ```csharp
-order.Must().Satisfy(it => it.Status == "Shipped");
-order.Must().Satisfy(it => it.Total > 0, failureMessage: _ => "Orders must have a positive total");
+order.Must(it => it.Status == "Shipped");
+order.Must(it => it.Total > 0, failureMessage: _ => "Orders must have a positive total");
+```
+
+In the middle of a chain, such as after `NotBeNull()`, `BeAssignableTo<T>()` or `Must(serialization: …)`, `Satisfy` makes
+the same check. `order.Must(predicate)` is `order.Must().Satisfy(predicate)`, in the form that starts a chain:
+
+```csharp
+caughtException.Must().NotBeNull().Satisfy(it => it.Message.Contains("timeout"));
 ```
 
 A lazy sequence declared as an `IEnumerable<T>` of its elements, or as `object`, is enumerated once, into an array, as
@@ -357,7 +364,7 @@ await InvokingAsync(() => repository.SaveAsync(order))
 | Type | `BeExactType<T>`, `BeAssignableTo<T>` (both narrow the context to `T`) |
 | Value sets | `BeOneOf`, `BeValidEnumValue` |
 | Throwing | `Invoking(...).Must().Throw<T>()`, `InvokingAsync(...).Must().ThrowAsync<T>()` |
-| General | `Satisfy`, for any check the others don't make |
+| General | `Must(predicate)`, and `Satisfy` in the middle of a chain, for any check the others don't make |
 
 The collection assertions take their element type from the subject, and return the context as an `IEnumerable<T>` of
 it. So the expected values need no element type of their own: `names.Must().SequenceEqual([])` and
@@ -407,8 +414,8 @@ maximumAge was a System.Int32 with the value: 65
 ```
 
 `RunAssertion` and `RunAssertionThatANullValueFails` are the primitives every built-in assertion is built on, and
-they're why a custom assertion reports its *own* name rather than `Satisfy`: `Satisfy` always labels failures
-`Satisfy`, whereas they surface the calling method's name and the `expressionValues` you pass — automatically.
+they're why a custom assertion reports its *own* name, where a predicate's failure shows the predicate: they surface
+the calling method's name and the `expressionValues` you pass — automatically.
 
 ---
 
@@ -420,16 +427,15 @@ Every assertion is a choice of *subject*, and the subject decides how much you s
 
 - **Assert on a property** — `order.Status.Must().Be("Shipped")` — less output to parse, pointed right at the
   value that's wrong; but the state of the owning object is missing in action.
-- **Assert on the owning object** — `order.Must().Satisfy(it => it.Status == "Shipped")` — the full context of
+- **Assert on the owning object** — `order.Must(it => it.Status == "Shipped")` — the full context of
   the object's state, right there in the failure; but you have to dig out what the state was from a potentially
   long bit of JSON.
 
 Two things worth knowing when you make that call:
 
-- It's about the *subject*, not about `Satisfy`. A **custom assertion built on `RunAssertion` keeps the same
+- It's about the *subject*, not about the predicate. A **custom assertion built on `RunAssertion` keeps the same
   full-object context** — so reaching for a reusable, named assertion never costs you the state.
-- For comparing whole objects, prefer `Be` / `DeepEqual`: their unified diff beats a `Satisfy` equality
-  predicate. (And the object is only serialized on failure — passing tests pay nothing.)
+- For comparing whole objects, prefer `Be` / `DeepEqual`: their unified diff beats an equality predicate. (And the object is only serialized on failure — passing tests pay nothing.)
 
 ---
 

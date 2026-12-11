@@ -8,8 +8,8 @@ namespace Compze.Must;
 /// <summary>
 /// The primitives every built-in assertion is built on, and the extension points for authoring your own: <see cref="RunAssertion{T}"/>,<br/>
 /// and <see cref="RunAssertionThatANullValueFails{T}"/> for an assertion that needs a value to check.<br/>
-/// A one-off check needs no assertion of its own: <see cref="SatisfyAssertions.Satisfy{T}(IAssertionContext{T}, Func{T, bool}, Func{T, string}, string)"/><br/>
-/// takes any predicate, and its failure shows the predicate and the value.
+/// A one-off check needs no assertion of its own: <see cref="MustExtensions.Must{T}(T, Func{T, bool}, Func{T, string}, string, string)"/>,<br/>
+/// such as <c>items.Must(it => !it.Contains(item))</c>, takes any predicate, and its failure shows the predicate and the value.
 /// </summary>
 public static class AssertionPrimitive
 {
@@ -25,8 +25,8 @@ public static class AssertionPrimitive
    /// The extension point for authoring custom assertions: write an extension method on <see cref="IAssertionContext{T}"/> and
    /// call this. It checks <paramref name="predicate"/> and, on failure, throws an <see cref="AssertionFailedException"/> whose
    /// heading is automatically labelled with the calling assertion method's name (captured from the call site) and renders the
-   /// supplied <paramref name="expressionValues"/>. Unlike <see cref="SatisfyAssertions"/>'s <c>Satisfy</c>, which always labels
-   /// failures "Satisfy", this surfaces your own assertion's name.
+   /// supplied <paramref name="expressionValues"/>. Unlike a predicate passed to <see cref="MustExtensions.Must{T}(T, Func{T, bool}, Func{T, string}, string, string)"/>
+   /// or to <see cref="SatisfyAssertions"/>' <c>Satisfy</c>, whose failures show the predicate, this surfaces your own assertion's name.
    /// </summary>
    public static IAssertionContext<T> RunAssertion<T>(this IAssertionContext<T> context,
                                                       Func<T, bool> predicate,
