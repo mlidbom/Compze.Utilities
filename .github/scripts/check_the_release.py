@@ -94,8 +94,10 @@ def problems_with_the_packages(families: ReleaseFamilies, family: str, version: 
             dependency_family = families.family_of(dependency_id)
             if dependency_family is None:
                 continue
-            if package_id in grantees_of(dependency_id) and dependency_version != f"[{version}]":
-                problems.append(f"{package_id} uses the internals of {dependency_id}, and depends on it at {dependency_version}, not exactly [{version}].")
+            if package_id in grantees_of(dependency_id):
+                required_version = f"[{families.versions[dependency_family]}]"
+                if dependency_version != required_version:
+                    problems.append(f"{package_id} uses the internals of {dependency_id}, and depends on it at {dependency_version}, not exactly {required_version}.")
             if dependency_family != family and not is_served(dependency_id, dependency_version.strip("[]")):
                 problems.append(f"{package_id} depends on {dependency_id} {dependency_version}, which neither nuget.org nor the shared feed serves: release the {dependency_family} family first.")
     if sorted(packed) != sorted(families.packages[family]):
