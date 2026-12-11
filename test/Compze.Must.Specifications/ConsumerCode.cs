@@ -2,7 +2,7 @@ using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace Compze.Must.Specifications.Nullability;
+namespace Compze.Must.Specifications;
 
 /// <summary>
 /// Code a consumer of Compze.Must writes, compiled the way a consuming project compiles it: with nullable reference types<br/>
