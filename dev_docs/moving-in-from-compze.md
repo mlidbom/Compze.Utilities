@@ -1,7 +1,7 @@
 # Moving the utilities in from Compze
 
 The utilities moved from Compze's repository to this one in December 2026, family by family, as Magnus decided on topic
-`5fcc183f7e254f758985e508e6e7a36a`. Compze's `dev_docs/utilities-coupling-inventory.md` is the mapping the move followed:
+`5fcc183f7e254f758985e508e6e7a36a`. Compze's coupling inventory is the mapping the move followed:
 what coupled each utility to Compze, and why the families are what they are. This is the record of how each step was
 made, and what is left.
 
@@ -17,8 +17,8 @@ made, and what is left.
    Its specifications use none of Compze's code either.
 3. **Its release,** on `compze-owner-rep`'s go: the tag `<family>/v<version>`.
 4. **Compze takes the packages:** `C-Replace-ProjectsWithPackages` deletes the projects there and has every project that
-   referenced them take the packages, at the versions in Compze's `CompzePackagesFromOtherRepositories.props`. Compze's own
-   packages, the projects under its `src/`, keep the versions they were released with, so the switch releases nothing.
+   referenced them take the packages, at the published versions. Compze's own
+   packages keep the versions they were released with, so the switch releases nothing.
    A Compze merge, package-free, on `compze-owner-rep`'s go, after a full CI.
 
 ## As built
@@ -63,7 +63,7 @@ a release of its own (`compze-owner-rep`, 2026-12-05).
 
 Not a family that moved whole: Magnus decided on 2026-12-10, on topic `088d0298ff9c4bf8853aa10467c27cac`, that what
 consumers rely on of Compze.Internals.SystemCE becomes a stable family here, while Compze.Internals.SystemCE stays in Compze
-as its internal kitchen sink, depending on this one. Compze's `dev_docs/WIP/systemce-split.md` is the inventory he approved:
+as its internal kitchen sink, depending on this one. Magnus approved Compze's inventory on that topic:
 each public type, whether it moved, and why.
 
 - **Copied, not exported with history:** the types moved out of a package that stays, so `C-Export-ProjectsWithHistory`,
