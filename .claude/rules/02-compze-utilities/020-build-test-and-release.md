@@ -27,8 +27,8 @@ A merge to main that changes a family's package is released, as in Compze.
 3. **The go:** send `compze-owner-rep` the SHA, the family and version, and the evidence. On its go, fast-forward main to
    the SHA, push main, then push the tag `<family>/v<version>` on it. The tag starts `.github/workflows/publish.yml`,
    which checks that a CI run of the commit passed, packs the family and checks it (`.github/scripts/check_the_release.py`).
-   It publishes to the shared feed, and makes the GitHub release once the shared feed serves the version.
-4. **Follow it:** tell `compze-owner-rep` when the shared feed serves the version.
+   It publishes to the shared feed and nuget.org, and makes the GitHub release once the shared feed serves the version.
+4. **Follow it:** tell `compze-owner-rep` when the shared feed serves the version and when nuget.org has it.
 
 A family that depends on another family's package needs that version published first: the release check refuses a
 dependency that no feed serves.

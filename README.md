@@ -21,8 +21,7 @@ Each package's own README.md, in `src/<package>`, says how to use it, and its CH
 
 A release family's packages are released together, at one version, under one tag, `<family>/v<version>`, such as
 `Compze.xUnit/v0.13.0-beta`. `ReleaseFamilies.props` says which packages each family holds, and each family's version.
-The packages are on the shared feed, https://nuget.deskmancer.com/index.json: nothing goes to nuget.org since
-2026-12-12.
+The packages are on nuget.org.
 
 ## Building
 
