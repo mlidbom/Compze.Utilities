@@ -12,8 +12,8 @@ and its version.
 - A package that uses the internals of another package of this repository, one whose project grants it InternalsVisibleTo,
   depends on it at exactly the version it was built with, [version]. Directory.Build.targets brackets those versions through
   NuGet behavior that isn't documented, so this stops a release whose packages would accept another version.
-- Every dependency on a package of another family of this repository names a version that nuget.org or the shared feed
-  serves: a family releases against the other families' releases, never against their unreleased source.
+- Every dependency on a package of another family of this repository names a version that the shared feed serves: a
+  family releases against the other families' releases, never against their unreleased source.
 - Each package's CHANGELOG.md has a section for the version, "## <version>". Together they become the release notes.
 """
 import json
@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ElementTree
 import zipfile
 
 REPOSITORY = pathlib.Path(__file__).resolve().parents[2]
-FEEDS = ["https://api.nuget.org/v3-flatcontainer/", "https://nuget.deskmancer.com/flatcontainer/"]
+SHARED_FEED = "https://nuget.deskmancer.com/flatcontainer/"
 
 
 class ReleaseFamilies:
@@ -69,14 +69,12 @@ def text_of(metadata: ElementTree.Element, name: str) -> str:
 
 
 def is_served(package_id: str, version: str) -> bool:
-    for feed in FEEDS:
-        try:
-            with urllib.request.urlopen(f"{feed}{package_id.lower()}/index.json", timeout=60) as response:
-                if version.lower() in json.load(response)["versions"]:
-                    return True
-        except urllib.error.HTTPError as error:
-            if error.code != 404:
-                raise
+    try:
+        with urllib.request.urlopen(f"{SHARED_FEED}{package_id.lower()}/index.json", timeout=60) as response:
+            return version.lower() in json.load(response)["versions"]
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
     return False
 
 
@@ -99,7 +97,7 @@ def problems_with_the_packages(families: ReleaseFamilies, family: str, version: 
                 if dependency_version != required_version:
                     problems.append(f"{package_id} uses the internals of {dependency_id}, and depends on it at {dependency_version}, not exactly {required_version}.")
             if dependency_family != family and not is_served(dependency_id, dependency_version.strip("[]")):
-                problems.append(f"{package_id} depends on {dependency_id} {dependency_version}, which neither nuget.org nor the shared feed serves: release the {dependency_family} family first.")
+                problems.append(f"{package_id} depends on {dependency_id} {dependency_version}, which the shared feed doesn't serve: release the {dependency_family} family first.")
     if sorted(packed) != sorted(families.packages[family]):
         problems.append(f"Packed {sorted(packed)}; the family {family} is {sorted(families.packages[family])}.")
     return problems

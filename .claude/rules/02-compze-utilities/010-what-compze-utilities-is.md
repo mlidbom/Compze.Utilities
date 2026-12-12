@@ -1,8 +1,9 @@
 # What Compze.Utilities is, and how this repository is laid out
 
-Small general-purpose .NET libraries of the Compze family, public on nuget.org. They lived in Compze's repository until
-December 2026, and moved here with their history so that each releases on its own cadence, verified by its own
-specifications, instead of by Compze's whole suite. Compze, DbPool and Magnus's other fprojs consume them as packages.
+Small general-purpose .NET libraries of the Compze family, public on the shared feed, nuget.deskmancer.com. They lived in
+Compze's repository until December 2026, and moved here with their history so that each releases on its own cadence,
+verified by its own specifications, instead of by Compze's whole suite. Compze, DbPool and Magnus's other fprojs consume
+them as packages.
 
 > **Greenfield, and pre-1.0:** no compatibility constraints beyond what a release's changelog says. Optimize for the best
 > long-term design. Code must still build with zero warnings, and every specification must still pass.
@@ -29,7 +30,7 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 ## Layout
 
-- `src/<package>`: each package, with its README.md (the package's readme on nuget.org) and its CHANGELOG.md.
+- `src/<package>`: each package, with its README.md (the package's readme, which NuGet clients show) and its CHANGELOG.md.
 - `test/<package>.Specifications` or `.Tests`: its specifications.
 - No FlexRef: projects reference each other as projects, and Compze's other packages as packages at a version.
 
