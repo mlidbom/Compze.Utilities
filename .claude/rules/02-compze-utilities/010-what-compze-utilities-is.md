@@ -35,7 +35,6 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 ## Who depends on these packages
 
-Compze's frameworks, DbPool, and the other families here, none of which release with a family. A family's release must
-not break what the newest published packages of theirs use: `publish.yml` runs Compze's post-release binding check against
-them. A breaking change to an API they use ships in two releases: the new API beside the old, then, once they have
+Compze's frameworks, DbPool and the other families here consume a family's releases independently.
+A breaking change to an API they use ships in two releases: the new API beside the old, then, once they have
 released against the new one, the old removed. Owner of the fproj, and of every release's go: `compze-owner-rep`.

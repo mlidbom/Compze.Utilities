@@ -14,8 +14,7 @@ public static partial class IntCE
    {
       //todo: remove once Compze.Sql.PostgreSql has released against 0.2.0-beta (its published 0.12.5-alpha binds
       //   IntCE.ToStringInvariant(int)), as a breaking change to an API Compze's packages use ships in two releases (the repository's
-      //   rule on who depends on these packages; compze-owner-rep, 2026-12-10). Until then, the release's binding check refuses a
-      //   Compze.SystemCE without it.
+      //   rule on who depends on these packages, compze-owner-rep, 2026-12-10).
       return value.ToStringInvariant();
    }
 }
