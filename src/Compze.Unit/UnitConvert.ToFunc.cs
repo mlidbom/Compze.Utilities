@@ -1,4 +1,4 @@
-namespace Compze.SystemBX;
+namespace Compze;
 
 public static partial class UnitConvert
 {

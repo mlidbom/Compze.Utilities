@@ -1,3 +1,3 @@
 #pragma warning disable CS8981 // The type name only contains lower-cased ascii characters. Such names may become reserved for the language.
-global using static Compze.SystemBX.UnitStatics;
+global using static Compze.UnitStatics;
 global using Compze.Underscore;
