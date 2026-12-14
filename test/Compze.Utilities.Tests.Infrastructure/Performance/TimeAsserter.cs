@@ -13,7 +13,7 @@ public static partial class TimeAsserter
    const int MaxTriesDefault = 10;
 
 #pragma warning disable CA1068 // Magnus, topic 70 (2026-12-02): callers pass setup, teardown and retry overrides more rarely than the cancellation token.
-   public static StopwatchCE.TimedExecutionSummary Execute([InstantHandle] Action action,
+   public static StopwatchBX.TimedExecutionSummary Execute([InstantHandle] Action action,
                                                            int iterations = 1,
                                                            TimeSpan? maxAverage = null,
                                                            TimeSpan? maxTotal = null,
@@ -22,9 +22,9 @@ public static partial class TimeAsserter
                                                            uint maxTries = MaxTriesDefault,
                                                            [InstantHandle] Action? setup = null,
                                                            [InstantHandle] Action? tearDown = null) =>
-      RunTheTriesInItsTurn(() => StopwatchCE.TimeExecution(action, iterations), iterations, maxAverage, maxTotal, description, setup, tearDown, maxTries, cancellationToken);
+      RunTheTriesInItsTurn(() => StopwatchBX.TimeExecution(action, iterations), iterations, maxAverage, maxTotal, description, setup, tearDown, maxTries, cancellationToken);
 
-   public static StopwatchCE.TimedThreadedExecutionSummary ExecuteThreaded([InstantHandle] Action action,
+   public static StopwatchBX.TimedThreadedExecutionSummary ExecuteThreaded([InstantHandle] Action action,
                                                                            int iterations = 1,
                                                                            TimeSpan? maxAverage = null,
                                                                            TimeSpan? maxTotal = null,
@@ -34,7 +34,7 @@ public static partial class TimeAsserter
                                                                            [InstantHandle] Action? tearDown = null,
                                                                            uint maxTries = MaxTriesDefault,
                                                                            int maxDegreeOfParallelism = -1) =>
-      RunTheTriesInItsTurn(() => StopwatchCE.TimeExecutionThreaded(action, iterations, maxDegreeOfParallelism), iterations, maxAverage, maxTotal, description, setup, tearDown, maxTries, cancellationToken);
+      RunTheTriesInItsTurn(() => StopwatchBX.TimeExecutionThreaded(action, iterations, maxDegreeOfParallelism), iterations, maxAverage, maxTotal, description, setup, tearDown, maxTries, cancellationToken);
 #pragma warning restore CA1068
 
    ///<summary>Performance tests take turns, across every process on the machine: timings measured beside another performance test would measure<br/>
@@ -51,7 +51,7 @@ public static partial class TimeAsserter
                                                      string description,
                                                      [InstantHandle] Action? setup,
                                                      [InstantHandle] Action? tearDown,
-                                                     uint maxTries, CancellationToken cancellationToken) where TReturnValue : StopwatchCE.TimedExecutionSummary
+                                                     uint maxTries, CancellationToken cancellationToken) where TReturnValue : StopwatchBX.TimedExecutionSummary
    {
       using(PerformanceTestTurn.Take(TurnPurpose(description), HowLongToWaitForTheTurn, cancellationToken))
       {

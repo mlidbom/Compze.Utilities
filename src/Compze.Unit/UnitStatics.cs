@@ -1,4 +1,4 @@
-namespace Compze.SystemCE;
+namespace Compze.SystemBX;
 
 ///<summary>
 /// Use <code>>global using static Compze.Unit.UnitStatics;</code> to make Unit available as a value globally.

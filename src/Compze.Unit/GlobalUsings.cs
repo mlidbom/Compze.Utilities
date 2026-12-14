@@ -1,1 +1,1 @@
-global using static Compze.SystemCE.UnitStatics;
+global using static Compze.SystemBX.UnitStatics;

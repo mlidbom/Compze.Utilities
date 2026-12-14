@@ -1,5 +1,5 @@
 using System.Globalization;
-using Compze.Utilities.Tests.Infrastructure.SystemCE;
+using Compze.Utilities.Tests.Infrastructure.SystemBX;
 
 namespace Compze.Utilities.Tests.Infrastructure.Performance;
 

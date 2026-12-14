@@ -1,4 +1,4 @@
-namespace Compze.SystemCE;
+namespace Compze.SystemBX;
 
 /// <summary>Extensions for invoking Action and returning unit.</summary>
 public static class UnitInvokeExtensions

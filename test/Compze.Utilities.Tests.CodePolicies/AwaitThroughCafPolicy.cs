@@ -79,10 +79,10 @@ public static partial class AwaitThroughCafPolicy
    /// approval of 2026-11-28 where it is written. The xUnit family stays off Compze.Threading as well. Compze.Threading.Analyzers, the<br/>
    /// suppressor that Compze.Threading's package gives its consumers' compilers, is loaded by those compilers, which have no<br/>
    /// Compze.Threading to give it: it depends on nothing but the compiler's own Microsoft.CodeAnalysis, and awaits nothing.<br/>
-   /// Compze.SystemCE, conveniences over the BCL, stays below Compze.Threading, so that every library here may use it.</summary>
+   /// Compze.SystemBX, conveniences over the BCL, stays below Compze.Threading, so that every library here may use it.</summary>
    static readonly IReadOnlySet<string> LibrariesThatMustNotDependOnCompzeThreading = new HashSet<string>(StringComparer.Ordinal)
    {
-      "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemCE", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix", "Compze.Threading.Analyzers"
+      "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix", "Compze.Threading.Analyzers"
    };
 
    ///<summary>caf's own awaitables, which are built on the BCL's configured awaiters: each calls ConfigureAwait once, as it is<br/>

@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
-using Compze.Utilities.Tests.Infrastructure.SystemCE.DiagnosticsCE;
+using Compze.Utilities.Tests.Infrastructure.SystemBX.DiagnosticsBX;
 
 namespace Compze.Utilities.Tests.Infrastructure.FileSystem;
 

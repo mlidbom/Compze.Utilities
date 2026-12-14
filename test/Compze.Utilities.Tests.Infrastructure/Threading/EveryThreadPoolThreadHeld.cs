@@ -4,7 +4,7 @@ using Compze.Contracts;
 using Compze.Threading;
 using Compze.Utilities.Tests.Infrastructure.Diagnostics;
 using static Compze.Contracts.Contract;
-using static Compze.SystemCE.UnitStatics;
+using static Compze.SystemBX.UnitStatics;
 
 namespace Compze.Utilities.Tests.Infrastructure.Threading;
 

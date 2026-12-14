@@ -2,7 +2,7 @@ using System.Diagnostics.Contracts;
 
 // ReSharper disable UnusedParameter.Global
 
-namespace Compze.SystemCE;
+namespace Compze.SystemBX;
 
 ///<summary>The functional programming Unit concept.
 /// Unifies <see cref="Func{TResult}"/> and <see cref="Action"/>.

@@ -12,7 +12,7 @@
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Underscore'">Compze.Underscore</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Must'">Compze.Must</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.xUnit' Or '$(MSBuildProjectName)' == 'Compze.xUnitBDD' Or '$(MSBuildProjectName)' == 'Compze.xUnitMatrix'">Compze.xUnit</ReleaseFamily>
-    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.SystemCE'">Compze.SystemCE</ReleaseFamily>
+    <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.SystemBX'">Compze.SystemBX</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading'">Compze.Threading</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading.Interprocess'">Compze.Threading.Interprocess</ReleaseFamily>
     <ReleaseFamily Condition="'$(MSBuildProjectName)' == 'Compze.Threading.Testing'">Compze.Threading.Testing</ReleaseFamily>
@@ -23,7 +23,7 @@
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.7.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.19.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.16.0-beta</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.SystemCE'">0.4.0-beta</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.SystemBX'">0.4.0-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading'">0.28.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Interprocess'">0.28.0-alpha</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Testing'">0.28.0-alpha</Version>
