@@ -33,8 +33,8 @@ made, and what is left.
   copy of SystemCE's `CartesianProduct`.
 - **Contracts' `NotDefault`** no longer boxes the default value; its timing specification became one that a passing check
   allocates nothing.
-- **Must** has copies of the SystemCE conveniences it used: `StringCE`, `TypeCE`, `EnumCE`, `LambdaExpressionCE`, and
-  `DeclaredTypeCE` with `DeclaredTypeOf<T>` and `ComparisonOperatorsOf<T>`, which keep its failure messages as they were.
+- **Must** has copies of the SystemCE conveniences it used, marked BX since 2026-12-14: `StringBX`, `TypeBX`, `EnumBX`,
+  `LambdaExpressionBX`, and `DeclaredTypeBX` with `DeclaredTypeOf<T>` and `ComparisonOperatorsOf<T>`, which keep its failure messages as they were.
 - **The code policies** are copies of Compze's generic ones, in `test/Compze.Utilities.Tests.CodePolicies`.
 - **The Threading family** depends on nothing of Compze's: Threading.Interprocess dropped its unused Compze.Internals.SystemCE
   reference; Threading.Testing had copies of SystemCE's `TaskCE.RunAsync`, `RunOnDedicatedThreadAsync` and
@@ -46,9 +46,9 @@ made, and what is left.
   specifications used of Compze.Tests.Infrastructure, Compze.Internals.Testing and SystemCE, nothing more; what Compze's
   harness logged goes to the running test's output. Four specifications of SystemCE's own async locks stayed in Compze, in
   Compze.Internals.SystemCE.Tests.
-- **The benchmarks** of `caf()`, `LazyCE` and the monitor are in `test/Compze.Threading.Benchmarks`.
+- **The benchmarks** of `caf()`, `LazyBX` and the monitor are in `test/Compze.Threading.Benchmarks`.
 - **Moved along:** the changelogs of the retired Compze.InterprocessObject and Compze.Threading.Interprocess.MemoryPack, with
-  their tags, and the exception document of `LazyCE`'s raw `Monitor`.
+  their tags, and the exception document of `LazyBX`'s raw `Monitor`.
 
 ## Compze and DbPool on the Threading family
 
@@ -60,6 +60,8 @@ families' releases from here (DbPool main cb48807). Compze and DbPool move to th
 a release of its own (`compze-owner-rep`, 2026-12-05).
 
 ## Compze.SystemCE: what consumers rely on, split from Compze.Internals.SystemCE
+
+Compze.SystemBX since 2026-12-14, when Magnus decided that a bux is marked BX.
 
 Not a family that moved whole: Magnus decided on 2026-12-10, on topic `088d0298ff9c4bf8853aa10467c27cac`, that what
 consumers rely on of Compze.Internals.SystemCE becomes a stable family here, while Compze.Internals.SystemCE stays in Compze

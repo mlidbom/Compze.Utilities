@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Compze.SystemCE will be documented in this file.
+All notable changes to Compze.SystemBX, named Compze.SystemCE up to 0.4.0-beta, will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 

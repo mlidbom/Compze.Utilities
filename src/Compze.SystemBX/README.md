@@ -1,7 +1,10 @@
-# Compze.SystemCE
+# Compze.SystemBX
 
 **Small conveniences over .NET's base class library.** Each reads better than the BCL's way of doing the same, or does what the
 BCL doesn't. They have no dependencies between them to learn, and their API is kept stable.
+
+Up to 0.4.0-beta it was the package Compze.SystemCE. It is a bux, our word for a library of beautifying, simplifying extensions
+for another library, used beside it, and BX marks one: `StringBX` holds the conveniences for `string`.
 
 ## String comparisons that say how they compare
 
@@ -9,7 +12,7 @@ BCL doesn't. They have no dependencies between them to learn, and their API is k
 and the analyzers ask for one at each call. These say it in their name:
 
 ```csharp
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 path.StartsWithOrdinal("/api/");             // path.StartsWith("/api/", StringComparison.Ordinal)
 path.LastIndexOfOrdinal('/');                // also IndexOfOrdinal, ContainsOrdinal, EndsWithOrdinal, ReplaceOrdinal…
@@ -25,9 +28,9 @@ call. These say it in their name:
 
 ```csharp
 using System.Globalization;
-using Compze.SystemCE;
-using Compze.SystemCE.TextCE;
-using static Compze.SystemCE.StringCE;
+using Compze.SystemBX;
+using Compze.SystemBX.TextBX;
+using static Compze.SystemBX.StringBX;
 
 var key = Invariant($"focus:{size.Width}x{size.Height}:r{radius:0}");   // string.Create(CultureInfo.InvariantCulture, $"…")
 var shown = InCurrentCulture($"{count} windows moved");                 // for text people read
@@ -59,7 +62,7 @@ A record or class holding an `ImmutableValueEqualityList<T>` equals another hold
 written by hand, which an array, a `List<T>` or an `ImmutableArray<T>` member doesn't give it:
 
 ```csharp
-using Compze.SystemCE.CollectionsCE.GenericCE;
+using Compze.SystemBX.CollectionsBX.GenericBX;
 
 record Tags(ImmutableValueEqualityList<string> Names);
 
