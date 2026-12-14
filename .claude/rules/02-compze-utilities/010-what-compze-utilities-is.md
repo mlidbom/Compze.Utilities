@@ -17,7 +17,7 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 - **Compze.Underscore:** the pipe forward operator and friends. netstandard2.0.
 - **Compze.SystemBX:** a bux, small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`, `5.Seconds()` and
   `FailureGatherer`. It depends on Compze.Contracts alone, and stays below Compze.Threading, so that every library here may use
-  it. Compze.Internals.SystemCE, in Compze, is Compze's own kitchen sink beside it.
+  it. Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
   project.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;
