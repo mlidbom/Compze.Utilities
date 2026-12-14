@@ -4,6 +4,14 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.20.0
+
+- **Built against Compze.Threading 0.29.0, Compze.Underscore 0.8.0 and Compze.Unit 0.8.0,** whose `Unit` is in the root
+  namespace `Compze` (was `Compze.SystemCE`). Nothing changed in Compze.Must's API, but code compiled against 0.19.0 must be
+  rebuilt.
+- **Requires Compze.Threading 0.29.0, Compze.Underscore 0.8.0 and Compze.Unit 0.8.0 or later** (were 0.28.0, 0.7.0 and 0.7.0).
+  Their changelogs apply to this upgrade as well.
+
 ## 0.19.0
 
 - The Compze.Must API is settled. This release drops the pre-release marker. Until 1.0, a minor version may still introduce a breaking API change.

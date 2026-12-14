@@ -4,6 +4,11 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.17.0-beta
+
+- **Internal only:** its own conveniences for the BCL's types are marked BX, our mark for a bux. Nothing changed for a consumer.
+- Requires exactly Compze.xUnit 0.17.0-beta (was 0.16.0-beta).
+
 ## 0.16.0-beta
 
 - Requires exactly Compze.xUnit 0.16.0-beta (was 0.15.0-beta).

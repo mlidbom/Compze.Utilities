@@ -4,6 +4,20 @@ All notable changes to Compze.SystemBX, named Compze.SystemCE up to 0.4.0-beta, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.5.0-beta
+
+- **Breaking: the package is Compze.SystemBX now, and was Compze.SystemCE.** BX marks a bux, our word for a library of
+  beautifying, simplifying extensions for another library: CE said whose it is, BX says what it is. Replace your reference to
+  Compze.SystemCE with one to Compze.SystemBX, and in your code:
+  - **The namespaces:** `Compze.SystemCE` is `Compze.SystemBX`, and `.CollectionsCE.GenericCE`, `.LinqCE`, `.ReactiveCE` and
+    `.TextCE` under it are `.CollectionsBX.GenericBX`, `.LinqBX`, `.ReactiveBX` and `.TextBX`.
+  - **The classes, where you name them,** such as `using static Compze.SystemBX.StringBX;` for `Invariant($"…")`: `StringCE` is
+    `StringBX`, and so for `DateOnlyCE`, `DateTimeCE`, `DateTimeOffsetCE`, `DictionaryCE`, `EnvironmentCE`, `FormattableCE`,
+    `IntCE`, `ObservableCE`, `ParsableCE`, `StringBuilderCE`, `TimeOnlyCE` and `TimeSpanCE`.
+  - **Unchanged:** every member, and the types without the mark, such as `FailureGatherer` and `ImmutableValueEqualityList<T>`.
+- **Removed: the obsolete `IntCE.ToStringInvariant(int)`,** which kept packages compiled against Compze.SystemCE 0.1.0-beta
+  running. They go on finding it in Compze.SystemCE. Code compiled now calls `ToStringInvariant()` on the int, as before.
+
 ## 0.4.0-beta
 
 Additions only, completing three families of members.

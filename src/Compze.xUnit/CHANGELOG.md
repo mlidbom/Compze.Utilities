@@ -4,6 +4,10 @@ All notable changes to Compze.xUnit will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.17.0-beta
+
+- Released with Compze.xUnitBDD and Compze.xUnitMatrix 0.17.0-beta. The Compze.xUnit API is unchanged.
+
 ## 0.16.0-beta
 
 - Released with Compze.xUnitBDD 0.16.0-beta. The Compze.xUnit API is unchanged.

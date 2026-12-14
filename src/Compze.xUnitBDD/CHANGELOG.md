@@ -4,6 +4,12 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.17.0-beta
+
+- **Internal only:** its own conveniences for xUnit's and the BCL's types are marked BX, our mark for a bux. Nothing changed for a
+  consumer.
+- Requires exactly Compze.xUnit 0.17.0-beta (was 0.16.0-beta).
+
 ## 0.16.0-beta
 
 - `ISharesOneScenario.Once(Action)` runs a synchronous setup step that returns nothing once per class and matrix combination. The caller's file and line and the action's method identify the step. If it throws, later calls rethrow the original exception.
