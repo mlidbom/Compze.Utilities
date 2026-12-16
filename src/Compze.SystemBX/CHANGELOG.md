@@ -4,6 +4,15 @@ All notable changes to Compze.SystemBX, named Compze.SystemCE up to 0.4.0-beta, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.6.0-beta
+
+- **System.Text.Json now reads `ImmutableValueEqualityList<T>` from the JSON arrays it already wrote.** No converter
+  registration is needed. The items use your serializer options. JSON `null` reads as null and `[]` as an empty list.
+- **If you use a source-generated `JsonSerializerContext`, include the item type.** The generator no longer discovers it
+  through the list. For example, add `[JsonSerializable(typeof(string))]` if strings occur only in lists of strings.
+  The new public `ImmutableValueEqualityListJsonConverter` factory lets generated contexts create the converter and
+  requires dynamic code.
+
 ## 0.5.0-beta
 
 - **Breaking: the package is Compze.SystemBX now, and was Compze.SystemCE.** BX marks a bux, our word for a library of
