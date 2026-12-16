@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Compze.SystemBX.CollectionsBX.GenericBX;
 
@@ -18,10 +20,12 @@ public static class ImmutableValueEqualityList
    }
 }
 
-///<summary>An immutable list that equals any other such list holding equal items in the same order, with a hash code to match. A class or a<br/>
-/// record with a member declared as this type has value equality with no <c>Equals</c> written by hand, which a member declared as an<br/>
-/// array, a <see cref="List{T}"/>, an <see cref="IReadOnlyList{T}"/> or an <c>ImmutableArray&lt;T&gt;</c> doesn't give it: each of those<br/>
-/// equals only itself.</summary>
+///<summary>An immutable list that equals any other such list holding equal items in the same order, with a hash code to match.<br/>
+/// A record compares members declared as this type by their items without a hand-written <c>Equals</c>.<br/>
+/// System.Text.Json's <see cref="JsonSerializer"/> reads and writes the list as a JSON array, using the caller's options for its items.</summary>
+///<remarks>When using a source-generated <see cref="JsonSerializerContext"/>, include <typeparamref name="T"/> in the context.<br/>
+/// If it occurs only in the list, add <c>[JsonSerializable(typeof(string))]</c> for a list of strings, for example.<br/>
+/// <see cref="ImmutableValueEqualityListJsonConverter"/> creates the converter for each item type at run time and requires dynamic code.</remarks>
 ///<remarks>Made with a collection expression, such as <c>["red", "green"]</c>, or from any sequence, with<br/>
 /// <see cref="ImmutableValueEqualityList.extension{T}(IEnumerable{T}).ToImmutableValueEqualityList"/>.<br/>
 /// Declare a member as this type itself, never as an <see cref="IReadOnlyList{T}"/> or another interface it implements, and never rely<br/>
@@ -31,6 +35,7 @@ public static class ImmutableValueEqualityList
 /// <see cref="EqualityComparer{T}.Default"/>. The hash code is computed once, as the list is made, from each item's: as with a<br/>
 /// dictionary's keys, an item's hash code must not change while the list holds it.</remarks>
 [CollectionBuilder(typeof(ImmutableValueEqualityList), nameof(ImmutableValueEqualityList.Create))]
+[JsonConverter(typeof(ImmutableValueEqualityListJsonConverter))]
 public sealed class ImmutableValueEqualityList<T> : IReadOnlyList<T>, IEquatable<ImmutableValueEqualityList<T>>
 {
    readonly T[] _items;

@@ -58,16 +58,22 @@ foreach(var even in 0.By(2).Through(10)) { } // 0, 2, 4, 6, 8, 10
 
 ## Value equality for a list
 
-A record or class holding an `ImmutableValueEqualityList<T>` equals another holding equal items in the same order, with no `Equals`
-written by hand, which an array, a `List<T>` or an `ImmutableArray<T>` member doesn't give it:
+A record compares `ImmutableValueEqualityList<T>` members by their items in order, with no `Equals` written by hand.
+System.Text.Json reads and writes the list as a JSON array. The items use your serializer options. No converter registration is needed.
 
 ```csharp
+using System.Text.Json;
 using Compze.SystemBX.CollectionsBX.GenericBX;
 
-record Tags(ImmutableValueEqualityList<string> Names);
+var tags = new Tags(["red", "green"]);
+var json = JsonSerializer.Serialize(tags); // {"Names":["red","green"]}
+Console.WriteLine(JsonSerializer.Deserialize<Tags>(json) == tags); // True
 
-new Tags(["red", "green"]) == new Tags(["red", "green"]); // true
+record Tags(ImmutableValueEqualityList<string> Names);
 ```
+
+If you use a source-generated `JsonSerializerContext`, include the item type too. For this example add
+`[JsonSerializable(typeof(string))]` alongside `[JsonSerializable(typeof(Tags))]`. The converter factory requires dynamic code.
 
 ## Every step of a teardown, and every failure
 
