@@ -24,8 +24,8 @@
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.20.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.17.0-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.SystemBX'">0.6.0-beta</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading'">0.30.0</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Interprocess'">0.30.0-alpha</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading'">0.31.0</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Interprocess'">0.31.0-alpha</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Threading.Testing'">0.29.0-alpha</Version>
   </PropertyGroup>
 </Project>
