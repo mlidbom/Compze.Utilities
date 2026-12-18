@@ -4,18 +4,18 @@ using Compze.Utilities.Tests.Infrastructure.SystemBX;
 namespace Compze.Utilities.Tests.Infrastructure.Performance;
 
 ///<summary>How this run's environment variables have <see cref="TimeAsserter"/> treat the time limits it asserts: kept as given, scaled for a slow<br/>
-/// machine (<c>COMPOSABLE_MACHINE_SLOWNESS</c>), or not asserted at all, the scenarios running as stress tests only<br/>
-/// (<c>COMPOSABLE_PERFORMANCE_TESTS_STRESS_TEST_ONLY</c>). The same variables as Compze's, so that one setting covers both repositories' runs.</summary>
+/// machine (<c>COMPZE_MACHINE_SLOWNESS</c>), or not asserted at all, the scenarios running as stress tests only<br/>
+/// (<c>COMPZE_PERFORMANCE_TESTS_STRESS_TEST_ONLY</c>). The same variables as Compze's, so that one setting covers both repositories' runs.</summary>
 static class PerformanceTestEnvironment
 {
    static readonly double MachineSlowness = DetectEnvironmentPerformanceAdjustment();
-   const string MachineSlownessEnvironmentVariable = "COMPOSABLE_MACHINE_SLOWNESS";
+   const string MachineSlownessEnvironmentVariable = "COMPZE_MACHINE_SLOWNESS";
    static double DetectEnvironmentPerformanceAdjustment()
    {
       var environmentOverride = Environment.GetEnvironmentVariable(MachineSlownessEnvironmentVariable);
       if(environmentOverride != null)
       {
-         if(!double.TryParse(environmentOverride, NumberStyles.Any, CultureInfo.InvariantCulture, out var adjustment)) throw new Exception($"Environment variable har invalid value: {MachineSlownessEnvironmentVariable}. It should be parsable as a double.");
+         if(!double.TryParse(environmentOverride, NumberStyles.Any, CultureInfo.InvariantCulture, out var adjustment)) throw new Exception($"Environment variable {MachineSlownessEnvironmentVariable} has an invalid value. It should be parsable as a double.");
 
          return adjustment;
       }
@@ -24,7 +24,7 @@ static class PerformanceTestEnvironment
    }
 
    public static readonly bool StressTestOnly = IsStressTestOnlyMode();
-   const string StressTestOnlyEnvironmentVariable = "COMPOSABLE_PERFORMANCE_TESTS_STRESS_TEST_ONLY";
+   const string StressTestOnlyEnvironmentVariable = "COMPZE_PERFORMANCE_TESTS_STRESS_TEST_ONLY";
    static bool IsStressTestOnlyMode()
    {
       var environmentOverride = Environment.GetEnvironmentVariable(StressTestOnlyEnvironmentVariable);
