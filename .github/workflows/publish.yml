@@ -1,7 +1,7 @@
 # Publishes a release of one release family when its tag, <family>/v<version>, is pushed on a commit whose CI run passed:
 # the family's packages to the shared feed and to nuget.org, and a GitHub release with that version's sections of its
 # packages' changelogs once the shared feed serves them. ReleaseFamilies.props says which packages each family holds and
-# its version. Nothing waits for nuget.org.
+# its version. Nothing waits for nuget.org, whose job is paused: see it.
 name: Publish
 
 on:
@@ -133,6 +133,9 @@ jobs:
 
   nuget-org:
     needs: pack
+    # Paused (Magnus, 2026-12-19): nuget.org has locked the account since 2026-12-10, so the job doesn't run. To resume
+    # once it is unlocked, delete this if:, and publish there the releases made meanwhile, which the GitHub releases list.
+    if: false
     runs-on: ubuntu-latest
     permissions:
       id-token: write  # lets the nuget.org Trusted Publishing step request the GitHub OIDC token that nuget.org exchanges for a short-lived API key
