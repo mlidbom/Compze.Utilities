@@ -7,13 +7,15 @@ metadata:
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
 owner whose fproj uses a released package (Magnus, 2026-12-18). The command that read them:
-`grep -ohE 'Include="Compze\.(Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*|Threading[A-Za-z.]*)"'` over each
-`Directory.Packages.props` in its main checkout.
+`grep -rohE 'Include="Compze\.(Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*|Threading[A-Za-z.]*)"'
+--include=*.props --include=*.csproj` over its main checkout. Not `Directory.Packages.props` alone: DbPool has none.
 
 - **Compze**, compze-owner-rep (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd): every family, at the versions in its
   `CompzePackagesFromOtherRepositories.props`. Its packages under `src/` stay on the Contracts, Unit and Underscore they
   were released with; the rest take the newest. It releases all its packages at one version.
-- **Compze.DbPool**, dbpool-head (aigent:d983379dcf458832ac8821c63aa2b20c): Must, Threading, xUnitBDD and xUnitMatrix.
+- **Compze.DbPool**, dbpool-head (aigent:d983379dcf458832ac8821c63aa2b20c): Must, Threading, xUnitBDD and xUnitMatrix,
+  versioned in its csproj files, which it has no `Directory.Packages.props` for. It asked to hear before any tag of
+  those families, breaking or not, to prepare its move (dbpool-head, 2026-12-19).
 - **Cloyt**, cloyt-owner-rep (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD, Threading and Interprocess. Not xUnitMatrix nor Threading.Testing. It also takes Threading through
   Loynks.

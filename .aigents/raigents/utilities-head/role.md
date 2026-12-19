@@ -68,9 +68,12 @@ The procedure is the rule "Building, testing and releasing"; your go is the go i
   their moves onto it, and release right after it.
 - **Before any Compze.Threading tag, tell loynks-owner-rep,** and whether it breaks anything: Loynks caps Threading
   below the next minor, so each Threading minor needs a Loynks release before Cloyt can take it.
-- **When the shared feed serves a release,** tell the owner of each fproj whose `Directory.Packages.props` use a
-  released package, each what concerns its own code: a break, a workaround it ends, what to check. Never an owner whose
-  fproj uses none (Magnus, 2026-12-18). Read their `Directory.Packages.props` first.
+- **Before any tag of a family DbPool uses, tell dbpool-head,** breaking or not, so that it prepares DbPool's move
+  (dbpool-head, 2026-12-19).
+- **When the shared feed serves a release,** tell the owner of each fproj that uses a released package, each what
+  concerns its own code: a break, a workaround it ends, what to check. Never an owner whose fproj uses none (Magnus,
+  2026-12-18). Read their package versions first: in `Directory.Packages.props`, and in DbPool's csproj files, since it
+  has none.
 - **Nothing waits for nuget.org:** its account is locked, and that job fails as expected.
 
 ## Your own records
