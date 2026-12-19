@@ -34,12 +34,12 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 ## Who depends on these packages
 
-Compze's frameworks, DbPool, Compze.Threading, Compze.DependencyInjection and the other families here consume a family's
-releases independently, by minimum version.
+Compze's frameworks, the libraries split from Compze, and the other families here consume a family's releases
+independently, by minimum version.
 Owner of the fproj, and of every release's go: `utilities-head`, since 2026-12-19.
 
 **A breaking change to an API that Compze or a library split from it uses ships in one release,** with the old API gone
-(Magnus, 2026-12-19). Those libraries are DbPool, Compze.Threading and Compze.DependencyInjection.
+(Magnus, 2026-12-19). Those libraries are DbPool, Compze.Threading, Compze.DependencyInjection and Compze.TypeIdentifiers.
 
 - **Its tag waits** until Compze, and each of those libraries that uses the family, have prepared their moves onto it.
   They release right after it.
