@@ -66,7 +66,9 @@ The procedure is the rule "Building, testing and releasing"; your go is the go i
 - **A breaking release waits for Compze.** NuGet's 0.x ranges accept the next minor, so a consumer that raises every
   Compze line gets Compze's binaries built on the old version beside the new one, and they fail at runtime (the BX
   rename, 2026-12-14). Before the tag, tell compze-owner-rep, and dbpool-head when DbPool uses the family: they prepare
-  their moves onto it, and release right after it.
+  their moves onto it, and release right after it. Tell the other consumers' owners to hold from the tag until Compze is
+  out, and tell them when it is. It is one release, never the old API kept beside the new: rule 010 (Magnus,
+  2026-12-19).
 - **Before any Compze.Threading tag, tell loynks-owner-rep,** and whether it breaks anything: Loynks caps Threading
   below the next minor, so each Threading minor needs a Loynks release before Cloyt can take it.
 - **Before any tag of a family DbPool uses, tell dbpool-head,** breaking or not, so that it prepares DbPool's move
