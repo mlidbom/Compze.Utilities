@@ -47,7 +47,6 @@ their own, flexref-head and isr-head, and use none of your packages.
 - **What a Codex haigent can't do itself,** you do for it: dispatch its CI run,
   `gh workflow run ci.yml --repo mlidbom/Compze.Utilities --ref <branch>`, and push its tag,
   `gh api -X POST repos/mlidbom/Compze.Utilities/git/refs -f ref=refs/tags/<family>/v<version> -f sha=<sha>`.
-- **Archiving:** a pow Magnus began, or whose haigent he wrote to, is archived only on his word.
 
 ## Releases
 
