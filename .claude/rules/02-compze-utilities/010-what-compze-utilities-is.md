@@ -15,9 +15,9 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 - **Compze.Contracts:** fluent runtime assertions for preconditions, invariants and state checks. netstandard2.0.
 - **Compze.Unit:** the `Unit` type. netstandard2.0.
 - **Compze.Underscore:** the pipe forward operator and friends. netstandard2.0.
-- **Compze.SystemBX:** a bux, small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`, `5.Seconds()` and
-  `FailureGatherer`. It depends on Compze.Contracts alone, and stays below Compze.Threading, so that every library here may use
-  it. Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
+- **Compze.SystemBX:** a bux, small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`,
+  `5.Seconds()` and `FailureGatherer`. It depends on Compze.Contracts alone, so that every library may use it.
+  Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
   package.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;
@@ -38,10 +38,11 @@ Compze's frameworks, DbPool, Compze.Threading and the other families here consum
 minimum version.
 Owner of the fproj, and of every release's go: `utilities-head`, since 2026-12-19.
 
-**A breaking change to an API Compze or DbPool uses ships in one release,** with the old API gone (Magnus, 2026-12-19):
+**A breaking change to an API Compze, DbPool or Compze.Threading uses ships in one release,** with the old API gone
+(Magnus, 2026-12-19):
 
-- **Its tag waits** until Compze, and DbPool when it uses the family, have prepared their moves onto it. They release
-  right after it.
+- **Its tag waits** until Compze, and DbPool and Compze.Threading when they use the family, have prepared their moves
+  onto it. They release right after it.
 - **The consumers' owners hold:** told before the tag not to upgrade, and told again once Compze is out.
 
 NuGet's 0.x ranges accept the next minor, so a consumer that raises every Compze line in the window between the two
