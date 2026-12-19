@@ -34,15 +34,15 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 ## Who depends on these packages
 
-Compze's frameworks, DbPool, Compze.Threading and the other families here consume a family's releases independently, by
-minimum version.
+Compze's frameworks, DbPool, Compze.Threading, Compze.DependencyInjection and the other families here consume a family's
+releases independently, by minimum version.
 Owner of the fproj, and of every release's go: `utilities-head`, since 2026-12-19.
 
-**A breaking change to an API Compze, DbPool or Compze.Threading uses ships in one release,** with the old API gone
-(Magnus, 2026-12-19):
+**A breaking change to an API that Compze or a library split from it uses ships in one release,** with the old API gone
+(Magnus, 2026-12-19). Those libraries are DbPool, Compze.Threading and Compze.DependencyInjection.
 
-- **Its tag waits** until Compze, and DbPool and Compze.Threading when they use the family, have prepared their moves
-  onto it. They release right after it.
+- **Its tag waits** until Compze, and each of those libraries that uses the family, have prepared their moves onto it.
+  They release right after it.
 - **The consumers' owners hold:** told before the tag not to upgrade, and told again once Compze is out.
 
 NuGet's 0.x ranges accept the next minor, so a consumer that raises every Compze line in the window between the two
