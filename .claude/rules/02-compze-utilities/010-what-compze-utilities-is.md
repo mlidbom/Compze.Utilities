@@ -37,4 +37,5 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 Compze's frameworks, DbPool and the other families here consume a family's releases independently.
 A breaking change to an API they use ships in two releases: the new API beside the old, then, once they have
-released against the new one, the old removed. Owner of the fproj, and of every release's go: `compze-owner-rep`.
+released against the new one, the old removed. Owner of the fproj, and of every release's go: `utilities-head`,
+since 2026-12-19.

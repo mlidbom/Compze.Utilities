@@ -24,11 +24,11 @@ A merge to main that changes a family's package is released, as in Compze.
    minor by default, and give each of its packages' CHANGELOG.md a section `## <version>`, saying what changed for a
    consumer of that package. Every package of the family is released at that version, whatever changed.
 2. **Verify:** zero warnings; every specification; a CI run of the commit.
-3. **The go:** send `compze-owner-rep` the SHA, the family and version, and the evidence. On its go, fast-forward main to
+3. **The go:** send `utilities-head` the SHA, the family and version, and the evidence. On its go, fast-forward main to
    the SHA, push main, then push the tag `<family>/v<version>` on it. The tag starts `.github/workflows/publish.yml`,
    which checks that a CI run of the commit passed, packs the family and checks it (`.github/scripts/check_the_release.py`).
    It publishes to the shared feed and nuget.org, and makes the GitHub release once the shared feed serves the version.
-4. **Follow it:** tell `compze-owner-rep` when the shared feed serves the version. Nothing waits for the `nuget-org` job:
+4. **Follow it:** tell `utilities-head` when the shared feed serves the version. Nothing waits for the `nuget-org` job:
    since 2026-12-10 nuget.org has locked the account, so it fails, and a failed one can be rerun later with
    `gh run rerun <id> --failed`.
 
