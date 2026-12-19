@@ -1,5 +1,4 @@
 - [The consumers of each family](the-consumers-of-each-family.md) — which fprojs use which Utilities packages, and their owners
 - [The families' version status and the way to 1.0](the-families-version-status-and-the-way-to-1-0.md) — which are unmarked, which stay alpha, what stands before 1.0
 - [Alpha breaks are fixed when they happen](alpha-breaks-are-fixed-when-they-happen.md) — no machinery to make rare breaks impossible: release the fix
-- [Threading declined a count of changes](threading-declined-a-count-of-changes.md) — the worked example of Threading's pit-of-success standard
 - [A move is only a move](a-move-is-only-a-move.md) — moving a family to another fproj changes no version, API or anything else
