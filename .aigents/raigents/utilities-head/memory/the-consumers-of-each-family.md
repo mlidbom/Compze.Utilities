@@ -16,6 +16,8 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
 - **Compze.DbPool**, dbpool-head (aigent:d983379dcf458832ac8821c63aa2b20c): Must, Threading, xUnitBDD and xUnitMatrix,
   versioned in its csproj files, which it has no `Directory.Packages.props` for. It asked to hear before any tag of
   those families, breaking or not, to prepare its move (dbpool-head, 2026-12-19).
+- **Compze.Threading**, threading-head (aigent:ffd86bb903f984bbbbd1b6639334b1d2), its own fproj since 2026-12-19: its
+  packages use Contracts and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Must uses Threading back.
 - **Cloyt**, cloyt-owner-rep (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD, Threading and Interprocess. Not xUnitMatrix nor Threading.Testing. It also takes Threading through
   Loynks.
