@@ -35,7 +35,15 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 ## Who depends on these packages
 
-Compze's frameworks, DbPool and the other families here consume a family's releases independently.
-A breaking change to an API they use ships in two releases: the new API beside the old, then, once they have
-released against the new one, the old removed. Owner of the fproj, and of every release's go: `utilities-head`,
-since 2026-12-19.
+Compze's frameworks, DbPool and the other families here consume a family's releases independently, by minimum version.
+Owner of the fproj, and of every release's go: `utilities-head`, since 2026-12-19.
+
+**A breaking change to an API Compze or DbPool uses ships in one release,** with the old API gone (Magnus, 2026-12-19):
+
+- **Its tag waits** until Compze, and DbPool when it uses the family, have prepared their moves onto it. They release
+  right after it.
+- **The consumers' owners hold:** told before the tag not to upgrade, and told again once Compze is out.
+
+NuGet's 0.x ranges accept the next minor, so a consumer that raises every Compze line in the window between the two
+releases gets Compze's packages built on the old API beside the new one, and they fail at run time. `utilities-head`
+coordinates it: a haigent that prepares a breaking release says so when it asks for the go.
