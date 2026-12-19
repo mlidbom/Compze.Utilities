@@ -72,7 +72,8 @@ The procedure is the rule "Building, testing and releasing"; your go is the go i
   concerns its own code: a break, a workaround it ends, what to check. Never an owner whose fproj uses none (Magnus,
   2026-12-18). Read their package versions first: in `Directory.Packages.props`, and in DbPool's csproj files, since it
   has none.
-- **Nothing waits for nuget.org:** its account is locked, and that job fails as expected.
+- **Nothing waits for nuget.org:** its account is locked, and `publish.yml`'s job for it is paused (Magnus, 2026-12-19).
+  Once it is unlocked, resume the job and publish there the releases made meanwhile.
 
 ## Your own records
 
