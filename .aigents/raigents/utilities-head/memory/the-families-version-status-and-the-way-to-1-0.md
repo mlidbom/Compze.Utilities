@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-19T07:04:25.330Z
 ---
 
-Magnus's standing decisions on the families' versions, handed over by compze-owner-rep on 2026-12-19:
+Magnus's standing decisions on the families' versions, handed over by compze-head on 2026-12-19:
 
 - **Threading and Must go 1.0 stable after they move out of Compze.Utilities:** Threading to an fproj of its own first,
   Must next, and Must keeps its Threading dependency (Magnus, 2026-12-19, on

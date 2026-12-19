@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 87767e65-9cfa-43b6-ba81-f4a52de6e087
-  modified: 2026-12-19T15:04:29.039Z
+  modified: 2026-12-19T16:07:32.052Z
 ---
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
@@ -13,7 +13,7 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
 `grep -rohE 'Include="Compze\.(Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*)"'
 --include=*.props --include=*.csproj` over its main checkout. Not `Directory.Packages.props` alone: DbPool has none.
 
-- **Compze**, compze-owner-rep (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd): every family, at the versions in its
+- **Compze**, compze-head (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd): every family, at the versions in its
   `CompzePackagesFromOtherRepositories.props`. Its packages under `src/` stay on the Contracts, Unit and Underscore they
   were released with; the rest take the newest. It releases all its packages at one version.
 - **Compze.DbPool**, dbpool-head (aigent:d983379dcf458832ac8821c63aa2b20c): Must, xUnitBDD and xUnitMatrix,
@@ -27,17 +27,17 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
   any of them (di-head, 2026-12-19).
 - **Compze.TypeIdentifiers**, ti-head (aigent:f6f460ebc9eb805783bf528d25e84299), out of Compze since 2026-12-19: its
   packages use Contracts, SystemBX and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Its Sql.* sprojs
-  carry copies of a few SystemBX helpers. It asked to hear before a breaking release of any of them, and releases
+  carry copies of a few Compze.Internals.SystemBX helpers, on Magnus's word, since it mustn't reference Compze. It asked to hear before a breaking release of any of them, and releases
   before Compze; and to hear when the shared feed serves a release it uses (ti-head, 2026-12-19).
-- **Cloyt**, cloyt-owner-rep (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
+- **Cloyt**, cloyt-head (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD. Not xUnitMatrix.
-- **Deskmancer**, deskmancer-owner-rep (aigent:38af12778b2144849021ab92c652e719): every family.
+- **Deskmancer**, deskmancer-head (aigent:38af12778b2144849021ab92c652e719): every family.
   GuestLeases pins Contracts, Underscore and Unit; MachineLoad and TraceAnalysis use Contracts
   and SystemBX.
-- **JAStudio**, jastudio-owner-rep (aigent:a43b85ab188c4fda80d9225247c8f4d7): the same as Cloyt.
-- **Loynks**, loynks-owner-rep (aigent:fcc64a3b2648484d9a3d76689910d80c): Must and xUnitBDD.
+- **JAStudio**, jastudio-head (aigent:a43b85ab188c4fda80d9225247c8f4d7): the same as Cloyt.
+- **Loynks**, loynks-head (aigent:fcc64a3b2648484d9a3d76689910d80c): Must and xUnitBDD.
 
-**Why:** compze-owner-rep handed these over on 2026-12-19, when I took Compze.Utilities over. It once told every owner
+**Why:** compze-head handed these over on 2026-12-19, when I took Compze.Utilities over. It once told every owner
 of every release, and Magnus asked it to stop bothering those whose fprojs use none of the released packages.
 
 **How to apply:** at each release, read the package files again, and tell each owner what concerns its own code. Add a
