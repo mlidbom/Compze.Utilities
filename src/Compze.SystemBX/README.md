@@ -56,6 +56,17 @@ foreach(var index in 0.Until(count)) { }     // 0 up to count - 1
 foreach(var even in 0.By(2).Through(10)) { } // 0, 2, 4, 6, 8, 10
 ```
 
+## A conversion to UTC that refuses a time of unspecified kind
+
+`DateTime.ToUniversalTime()` takes a time whose `Kind` is `Unspecified` to be local, so a time read without its kind, from a file
+or a database, is silently shifted by the machine's offset from UTC. This throws for it instead:
+
+```csharp
+using Compze.SystemBX;
+
+var stored = written.ToUniversalTimeRequiringKind();   // written.ToUniversalTime(), or an ArgumentException when written.Kind is Unspecified
+```
+
 ## Value equality for a list
 
 A record compares `ImmutableValueEqualityList<T>` members by their items in order, with no `Equals` written by hand.

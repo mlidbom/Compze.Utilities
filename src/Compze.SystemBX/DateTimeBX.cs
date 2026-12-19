@@ -1,10 +1,12 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Compze.Contracts;
 
 namespace Compze.SystemBX;
 
 ///<summary>Conveniences for <see cref="DateTime"/>: reading a date and time written in an exact format by the rules of the<br/>
-/// <see cref="CultureInfo.InvariantCulture">invariant culture</see>, such as <c>DateTime.ParseExactInvariant(text, "dd MMM yyyy HH:mm")</c>.</summary>
+/// <see cref="CultureInfo.InvariantCulture">invariant culture</see>, such as <c>DateTime.ParseExactInvariant(text, "dd MMM yyyy HH:mm")</c>,<br/>
+/// and converting a date and time to UTC only when it says whether it is local or UTC: <c>written.ToUniversalTimeRequiringKind()</c>.</summary>
 public static class DateTimeBX
 {
    //review-naming: DateTimeBX, chosen without asking (2026-12-11), as the conveniences on a BCL type are <the type>BX: DateTime here.
@@ -62,5 +64,27 @@ public static class DateTimeBX
                                                 DateTimeStyles styles,
                                                 out DateTime result)
          => DateTime.TryParseExact(text, format, CultureInfo.InvariantCulture, styles, out result);
+   }
+
+   extension(DateTime @this)
+   {
+      ///<summary>This date and time in UTC, as <see cref="DateTime.ToUniversalTime"/> converts it, except that it throws an<br/>
+      /// <see cref="ArgumentException"/> when its <see cref="DateTime.Kind"/> is <see cref="DateTimeKind.Unspecified"/>.<br/>
+      /// A UTC time comes back as it is, and a local time as the same instant in UTC.</summary>
+      ///<remarks><see cref="DateTime.ToUniversalTime"/> takes a time of <see cref="DateTimeKind.Unspecified"/> kind to be local. A time read<br/>
+      /// without its kind, such as one from a file or a database, is then silently shifted by the machine's offset from UTC,<br/>
+      /// differently on machines in different time zones. Use this before storing or sending a time, so that such a time fails loudly instead.</remarks>
+      public DateTime ToUniversalTimeRequiringKind() => @this.AssertHasKind().ToUniversalTime();
+
+      DateTime AssertHasKind()
+      {
+         Argument.Assert(@this.Kind != DateTimeKind.Unspecified,
+                         () => """
+                               This DateTime instance does not have a Kind specified.
+                               This means that it is impossible to accurately persist and restore, or serialize between systems, because it is impossible to know if it refers to the current TimeZone or to UTC timezone.
+                               Please make sure that all DateTime instances passed to methods which will result in them being persisted or serialized contains a Kind
+                               """);
+         return @this;
+      }
    }
 }

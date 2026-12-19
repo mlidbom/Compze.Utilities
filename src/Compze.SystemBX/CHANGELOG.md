@@ -4,6 +4,13 @@ All notable changes to Compze.SystemBX, named Compze.SystemCE up to 0.4.0-beta, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.7.0-beta
+
+- **New: `ToUniversalTimeRequiringKind()` on `DateTime`,** with `using Compze.SystemBX;`: what `ToUniversalTime()` returns, except
+  that it throws an `ArgumentException` for a `DateTime` whose `Kind` is `Unspecified`. `ToUniversalTime()` takes such a time to be
+  local, so a time read without its kind, such as one from a file or a database, is silently shifted by the machine's offset from
+  UTC. Call it before storing or sending a time. Compze.Internals.SystemBX's `ToUniversalTimeSafely` was the same method.
+
 ## 0.6.0-beta
 
 - **System.Text.Json now reads `ImmutableValueEqualityList<T>` from the JSON arrays it already wrote.** No converter
