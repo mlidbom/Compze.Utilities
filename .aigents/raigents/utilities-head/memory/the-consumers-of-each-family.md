@@ -2,7 +2,10 @@
 name: the-consumers-of-each-family
 description: "Which fprojs use which Compze.Utilities packages, with their owners' addresses: who to tell of a release, and who must move first at a breaking one (read 2026-12-19)"
 metadata:
+  node_type: memory
   type: project
+  originSessionId: 87767e65-9cfa-43b6-ba81-f4a52de6e087
+  modified: 2026-12-19T12:10:42.874Z
 ---
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
@@ -18,6 +21,10 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
   those families, breaking or not, to prepare its move (dbpool-head, 2026-12-19).
 - **Compze.Threading**, threading-head (aigent:ffd86bb903f984bbbbd1b6639334b1d2), its own fproj since 2026-12-19: its
   packages use Contracts and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Must uses Threading back.
+- **Compze.DependencyInjection**, di-head (aigent:88b48016ecd681ef86052ea97d03c8a5), out of Compze since 2026-12-19 at
+  0.69.0-alpha: its packages use Contracts, Underscore, Unit and SystemBX, its specifications Must, xUnitBDD and
+  xUnitMatrix, at version properties such as `$(CompzeContractsVersion)`. It asked to hear before a breaking release of
+  any of them (di-head, 2026-12-19).
 - **Cloyt**, cloyt-owner-rep (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD. Not xUnitMatrix.
 - **Deskmancer**, deskmancer-owner-rep (aigent:38af12778b2144849021ab92c652e719): every family.
@@ -30,6 +37,6 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
 of every release, and Magnus asked it to stop bothering those whose fprojs use none of the released packages.
 
 **How to apply:** at each release, read the package files again, and tell each owner what concerns its own code. Add a
-consumer here when another fproj starts taking a Utilities package. At a breaking release, Compze, and DbPool and Threading
-when they use the family, move first: the role's Releases section. Threading's packages are threading-head's since
+consumer here when another fproj starts taking a Utilities package. At a breaking release, Compze, and DbPool, Threading
+and DependencyInjection when they use the family, move first: the role's Releases section. Threading's packages are threading-head's since
 2026-12-19.
