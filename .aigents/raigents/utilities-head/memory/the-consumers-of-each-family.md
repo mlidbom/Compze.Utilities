@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 87767e65-9cfa-43b6-ba81-f4a52de6e087
-  modified: 2026-12-19T12:10:42.874Z
+  modified: 2026-12-19T15:04:29.039Z
 ---
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
@@ -25,6 +25,10 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
   0.69.0-alpha: its packages use Contracts, Underscore, Unit and SystemBX, its specifications Must, xUnitBDD and
   xUnitMatrix, at version properties such as `$(CompzeContractsVersion)`. It asked to hear before a breaking release of
   any of them (di-head, 2026-12-19).
+- **Compze.TypeIdentifiers**, ti-head (aigent:f6f460ebc9eb805783bf528d25e84299), out of Compze since 2026-12-19: its
+  packages use Contracts, SystemBX and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Its Sql.* sprojs
+  carry copies of a few SystemBX helpers. It asked to hear before a breaking release of any of them, and releases
+  before Compze; and to hear when the shared feed serves a release it uses (ti-head, 2026-12-19).
 - **Cloyt**, cloyt-owner-rep (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD. Not xUnitMatrix.
 - **Deskmancer**, deskmancer-owner-rep (aigent:38af12778b2144849021ab92c652e719): every family.
@@ -37,6 +41,6 @@ owner whose fproj uses a released package (Magnus, 2026-12-18). The command that
 of every release, and Magnus asked it to stop bothering those whose fprojs use none of the released packages.
 
 **How to apply:** at each release, read the package files again, and tell each owner what concerns its own code. Add a
-consumer here when another fproj starts taking a Utilities package. At a breaking release, Compze, and DbPool, Threading
-and DependencyInjection when they use the family, move first: the role's Releases section. Threading's packages are threading-head's since
+consumer here when another fproj starts taking a Utilities package. At a breaking release, Compze, and each library split from
+it that uses the family, move first: the role's Releases section. Threading's packages are threading-head's since
 2026-12-19.
