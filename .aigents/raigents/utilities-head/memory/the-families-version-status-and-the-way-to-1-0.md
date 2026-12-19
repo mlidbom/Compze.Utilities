@@ -13,7 +13,8 @@ Magnus's standing decisions on the families' versions, handed over by compze-own
 - **Threading and Must go 1.0 stable after they move out of Compze.Utilities:** Threading to an fproj of its own first,
   Must next, and Must keeps its Threading dependency (Magnus, 2026-12-19, on
   [Threading moves out of utilities](cloyt:topic?id=be020f14dd0845a8ba1dab6e058cd8cc): "both Threading and Must will go
-  1.0 stable after the extraction"). That settles the older points below on what stood before their 1.0.
+  1.0 stable after the extraction"). Each 1.0 is separate work after the move ([[a-move-is-only-a-move]]); the older
+  points below are what it weighs.
 - **Each family has its own version and cadence,** with no lockstep with Compze, whose packages require Utilities by
   minimum version (2026-12-05, [Split out more fprojs](cloyt:topic?id=5fcc183f7e254f758985e508e6e7a36a); reaffirmed
   2026-12-12 and 2026-12-18 on
