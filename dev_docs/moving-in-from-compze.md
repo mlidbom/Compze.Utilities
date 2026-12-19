@@ -80,3 +80,17 @@ each public type, whether it moved, and why.
 
 An unreleased Threading.Interprocess design, Compze branch `interprocess-object-maps-its-file` (036f2e8fc), is ported here
 as a later release of the family, 0.20.0-alpha.
+
+## Moved out since
+
+**The Threading families, 2026-12-19,** to an fproj of their own, `mlidbom/Compze.Threading`, owned by `threading-head`,
+on Magnus's word on topic [Threading moves out of utilities](cloyt:topic?id=be020f14dd0845a8ba1dab6e058cd8cc). A move is
+only a move: their versions stayed, Threading 0.31.0, Interprocess 0.32.0-alpha and Testing 0.29.0-alpha, and Must and
+SystemBX's specifications take them as packages at those versions. What only Threading's specifications used of the
+harness and the code policies left with them.
+
+- **How the history went:** a clone of Utilities' main and its tags, rewritten by `git filter-repo --paths-from-file` to
+  every file ever under the moving folders, and every earlier path a rename brought each of them from, found by
+  `git -c diff.renameLimit=0 log --name-status -M --diff-filter=R`. Its 1178 commits reach back to 2017, and its tip held
+  exactly the files Utilities' main held on those paths. The tags kept were the families' and their former package ids'.
+- **Next:** Must, by Magnus's word on the same topic.

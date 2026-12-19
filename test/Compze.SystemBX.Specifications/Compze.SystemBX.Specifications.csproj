@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
     <ProjectReference Include="..\..\src\Compze.SystemBX\Compze.SystemBX.csproj" />
-    <ProjectReference Include="..\..\src\Compze.Threading.Testing\Compze.Threading.Testing.csproj" />
+    <PackageReference Include="Compze.Threading.Testing" Version="0.29.0-alpha" />
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
     <ProjectReference Include="..\Compze.Utilities.Tests.Infrastructure\Compze.Utilities.Tests.Infrastructure.csproj" />
   </ItemGroup>

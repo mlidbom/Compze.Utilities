@@ -19,23 +19,23 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
   `FailureGatherer`. It depends on Compze.Contracts alone, and stays below Compze.Threading, so that every library here may use
   it. Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
-  project.
+  package.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;
   Compze.xUnitMatrix, each test run against every combination of pluggable components. They depend on xunit alone.
-- **Compze.Threading:** synchronization within a process. Its package includes the Compze.Threading.Analyzers assembly.
-- **Compze.Threading.Interprocess:** synchronization across processes. It uses Compze.Threading internals and requires
-  the exact Compze.Threading version it was built against.
-- **Compze.Threading.Testing:** tools for testing concurrent code, built on Compze.Threading's public API.
 
 ## Layout
 
 - `src/<package>`: each package, with its README.md (the package's readme on nuget.org) and its CHANGELOG.md.
 - `test/<package>.Specifications` or `.Tests`: its specifications.
 - No FlexRef: projects reference each other as projects, and Compze's other packages as packages at a version.
+- Compze.Threading, Compze.Threading.Interprocess and Compze.Threading.Testing moved out on 2026-12-19, with their
+  history, to an fproj of their own, `mlidbom/Compze.Threading`, owned by `threading-head`. Must and one SystemBX
+  specification take them as packages.
 
 ## Who depends on these packages
 
-Compze's frameworks, DbPool and the other families here consume a family's releases independently, by minimum version.
+Compze's frameworks, DbPool, Compze.Threading and the other families here consume a family's releases independently, by
+minimum version.
 Owner of the fproj, and of every release's go: `utilities-head`, since 2026-12-19.
 
 **A breaking change to an API Compze or DbPool uses ships in one release,** with the old API gone (Magnus, 2026-12-19):

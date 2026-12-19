@@ -15,6 +15,7 @@
     <ProjectReference Include="..\Compze.Unit\Compze.Unit.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Compze.Threading\Compze.Threading.csproj" />
+    <!-- From Compze.Threading's own fproj, mlidbom/Compze.Threading, since 2026-12-19. -->
+    <PackageReference Include="Compze.Threading" Version="0.31.0" />
   </ItemGroup>
 </Project>

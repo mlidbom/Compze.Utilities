@@ -13,7 +13,7 @@ namespace Compze.Utilities.Tests.CodePolicies;
 /// <see cref="ValueTask{TResult}"/>, every overload, the one for the <see cref="IAsyncDisposable"/> of an <c>await using</c>, and those<br/>
 /// for what an <c>await foreach</c> enumerates: of an <see cref="IAsyncEnumerable{T}"/>, and of the<br/>
 /// <see cref="System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable{T}"/> that its <c>WithCancellation</c> gives.</summary>
-///<remarks>Which libraries: Compze.Must and the Compze.Threading family, <see cref="LibrariesThatAwaitThroughCaf"/>. The other libraries<br/>
+///<remarks>Which libraries: Compze.Must, the one library here built on Compze.Threading, <see cref="LibrariesThatAwaitThroughCaf"/>. The other libraries<br/>
 /// must not depend on Compze.Threading, where caf lives, and await through <c>ConfigureAwait(false)</c> or not at all:<br/>
 /// <see cref="LibrariesThatMustNotDependOnCompzeThreading"/>. Every library is in one of the two lists, or the policy fails.</remarks>
 ///<remarks>Why: <c>ConfigureAwait(false)</c> only declines to resume on a captured <see cref="SynchronizationContext"/>, so the code<br/>
@@ -67,22 +67,20 @@ public static partial class AwaitThroughCafPolicy
          ]);
    }
 
-   ///<summary>The libraries that await through caf: Compze.Threading, where it lives, and those built on it.</summary>
+   ///<summary>The libraries that await through caf: those built on Compze.Threading, where it lives, in its own repository.</summary>
    static readonly IReadOnlySet<string> LibrariesThatAwaitThroughCaf = new HashSet<string>(StringComparer.Ordinal)
    {
-      "Compze.Must", "Compze.Threading", "Compze.Threading.Interprocess", "Compze.Threading.Testing"
+      "Compze.Must"
    };
 
    ///<summary>The libraries that must not depend on Compze.Threading, so caf can't reach them: they await through the BCL's<br/>
    /// <c>ConfigureAwait(false)</c>, or not at all. The netstandard2.0 libraries, Compze.Contracts, Compze.Unit and Compze.Underscore,<br/>
    /// can't reference Compze.Threading, which targets .NET 11; their awaits use <c>ConfigureAwait(false)</c>, each with Magnus's<br/>
-   /// approval of 2026-11-28 where it is written. The xUnit family stays off Compze.Threading as well. Compze.Threading.Analyzers, the<br/>
-   /// suppressor that Compze.Threading's package gives its consumers' compilers, is loaded by those compilers, which have no<br/>
-   /// Compze.Threading to give it: it depends on nothing but the compiler's own Microsoft.CodeAnalysis, and awaits nothing.<br/>
+   /// approval of 2026-11-28 where it is written. The xUnit family stays off Compze.Threading as well.<br/>
    /// Compze.SystemBX, conveniences over the BCL, stays below Compze.Threading, so that every library here may use it.</summary>
    static readonly IReadOnlySet<string> LibrariesThatMustNotDependOnCompzeThreading = new HashSet<string>(StringComparer.Ordinal)
    {
-      "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix", "Compze.Threading.Analyzers"
+      "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix"
    };
 
    ///<summary>caf's own awaitables, which are built on the BCL's configured awaiters: each calls ConfigureAwait once, as it is<br/>
