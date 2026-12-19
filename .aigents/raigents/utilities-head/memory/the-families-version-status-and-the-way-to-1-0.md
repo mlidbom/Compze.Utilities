@@ -1,6 +1,6 @@
 ---
 name: the-families-version-status-and-the-way-to-1-0
-description: "Which families are unmarked, which stay alpha and why, and what stands before 1.0 for Threading and Must: Magnus's decisions of 2026-12-05 to 2026-12-11"
+description: "Which families are unmarked, which stay alpha and why, and what stands before 1.0 for Threading and Must: Magnus's decisions of 2026-12-05 to 2026-12-19"
 metadata:
   node_type: memory
   type: project
@@ -10,6 +10,10 @@ metadata:
 
 Magnus's standing decisions on the families' versions, handed over by compze-owner-rep on 2026-12-19:
 
+- **Threading and Must go 1.0 stable after they move out of Compze.Utilities:** Threading to an fproj of its own first,
+  Must next, and Must keeps its Threading dependency (Magnus, 2026-12-19, on
+  [Threading moves out of utilities](cloyt:topic?id=be020f14dd0845a8ba1dab6e058cd8cc): "both Threading and Must will go
+  1.0 stable after the extraction"). That settles the older points below on what stood before their 1.0.
 - **Each family has its own version and cadence,** with no lockstep with Compze, whose packages require Utilities by
   minimum version (2026-12-05, [Split out more fprojs](cloyt:topic?id=5fcc183f7e254f758985e508e6e7a36a); reaffirmed
   2026-12-12 and 2026-12-18 on
