@@ -97,7 +97,7 @@ expectedCart was: [Full details including full json here]
 public static class MyCustomAssertions
 {
    public static IAssertionContext<string> BeAValidEmailAddress(this IAssertionContext<string?> @this) => 
-      @this.RunAssertionThatANullValueFails(it => it.Contains('@') && it.Contains('.'));
+      @this.RunAssertionRequiringValue(it => it.Contains('@') && it.Contains('.'));
 }
 ```
 
@@ -110,14 +110,12 @@ userInput was a string with the value:
 ada.example.com
 ```
 
-Note the heading: the failure is automatically labelled **`BeAValidEmailAddress`** — your own method's name —
-because `RunAssertionThatANullValueFails` captures it for you. **Every built-in assertion in `Must` is written exactly
-this way**, on `RunAssertionThatANullValueFails` or on `RunAssertion`, so the assertions you add read just like the ones
-that ship with the library.
+The heading shows **`userInput.Must().BeAValidEmailAddress()`** as you called it.
+`AssertionPrimitive.RunAssertionRequiringValue` captures the calling method for you.
 
-`RunAssertionThatANullValueFails` is for an assertion that needs a value to check, as this one does. It accepts a
-subject declared nullable, fails a `null` value itself, so your predicate never sees one, and returns a non-nullable
-context. For anything else, such as an assertion over a value type, use `RunAssertion`.
+Use `AssertionPrimitive.RunAssertionRequiringValue` when your assertion needs a value to check. It accepts a subject
+declared nullable and fails a `null` value before it reaches your predicate. On success, the returned context
+has a non-nullable subject. If `null` can satisfy the assertion, use `AssertionPrimitive.RunAssertion` instead.
 
 Assertions can also take arguments and render them in the failure message; see
 [Custom assertions with arguments](#custom-assertions-with-arguments) for that.
@@ -177,8 +175,8 @@ A `null` *expected* value is different: it is a bug in the test. Where null can'
 `StartWith`, `Contain`, `SequenceEqual`, `ContainExactlyInAnyOrder` and the comparisons, the assertion throws an `ArgumentNullException` naming the
 expected value's expression. The compiler warns about such a value first.
 
-Your own assertions accept nullable subjects the same way: build them on `RunAssertionThatANullValueFails`, as
-`BeAValidEmailAddress` above is.
+Your own assertions can accept nullable subjects the same way. Build them on
+`AssertionPrimitive.RunAssertionRequiringValue`, as in `MyCustomAssertions.BeAValidEmailAddress` above.
 
 ## `Be` / `NotBe` — equality, checked every which way
 
@@ -413,9 +411,8 @@ minimumAge was a System.Int32 with the value: 18
 maximumAge was a System.Int32 with the value: 65
 ```
 
-`RunAssertion` and `RunAssertionThatANullValueFails` are the primitives every built-in assertion is built on, and
-they're why a custom assertion reports its *own* name, where a predicate's failure shows the predicate: they surface
-the calling method's name and the `expressionValues` you pass — automatically.
+Both `AssertionPrimitive.RunAssertion` and `AssertionPrimitive.RunAssertionRequiringValue` report the calling
+method and the `expressionValues` you pass. That gives your custom assertion the same failure format as a built-in one.
 
 ---
 

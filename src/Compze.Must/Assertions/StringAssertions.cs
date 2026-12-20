@@ -19,7 +19,7 @@ public static class StringAssertions
    public static IAssertionContext<string> Contain(this IAssertionContext<string?> context, string expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
    {
       Argument.NotNull(expected, expectedExpression);
-      return context.RunAssertionThatANullValueFails(it => it.ContainsOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
+      return context.RunAssertionRequiringValue(it => it.ContainsOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
    }
 
    /// <summary>
@@ -29,7 +29,7 @@ public static class StringAssertions
    public static IAssertionContext<string> NotContain(this IAssertionContext<string?> context, string unexpected, [CallerArgumentExpression(nameof(unexpected))] string unexpectedExpression = null!)
    {
       Argument.NotNull(unexpected, unexpectedExpression);
-      return context.RunAssertionThatANullValueFails(it => !it.ContainsOrdinal(unexpected), expressionValues: [new(unexpectedExpression, unexpected)]);
+      return context.RunAssertionRequiringValue(it => !it.ContainsOrdinal(unexpected), expressionValues: [new(unexpectedExpression, unexpected)]);
    }
 
    /// <summary>
@@ -39,7 +39,7 @@ public static class StringAssertions
    public static IAssertionContext<string> StartWith(this IAssertionContext<string?> context, string expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
    {
       Argument.NotNull(expected, expectedExpression);
-      return context.RunAssertionThatANullValueFails(it => it.StartsWithOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
+      return context.RunAssertionRequiringValue(it => it.StartsWithOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
    }
 
    /// <summary>
@@ -49,7 +49,7 @@ public static class StringAssertions
    public static IAssertionContext<string> EndWith(this IAssertionContext<string?> context, string expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
    {
       Argument.NotNull(expected, expectedExpression);
-      return context.RunAssertionThatANullValueFails(it => it.EndsWithOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
+      return context.RunAssertionRequiringValue(it => it.EndsWithOrdinal(expected), expressionValues: [new(expectedExpression, expected)]);
    }
 
    /// <summary>Asserts that the string is <see langword="null"/> or empty.</summary>

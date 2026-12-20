@@ -4,6 +4,11 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.21.0
+
+- **Breaking** — In custom assertions, replace `AssertionPrimitive.RunAssertionThatANullValueFails` with
+  `AssertionPrimitive.RunAssertionRequiringValue`. A null subject still fails before the predicate runs.
+
 ## 0.20.0
 
 - **Built against Compze.Threading 0.29.0, Compze.Underscore 0.8.0 and Compze.Unit 0.8.0,** whose `Unit` is in the root

@@ -28,9 +28,9 @@ public static class EnumerableAssertions
    /// <summary>Asserts that the sequence contains exactly <paramref name="count"/> elements. A <see langword="null"/> sequence fails, so the returned context is non-nullable.</summary>
    public static IAssertionContext<IEnumerable<TElement>> HaveCount<TElement>(this IAssertionContext<IEnumerable<TElement>?> context, int count, [CallerArgumentExpression(nameof(count))] string countExpression = null!)
       => context.WithItsSubjectMaterialized()
-                .RunAssertionThatANullValueFails(it => it.Count() == count,
-                                                 failureMessage: it => $"Expected count to be {count} but it was {it.Count()}",
-                                                 expressionValues: [new(countExpression, count)]);
+                .RunAssertionRequiringValue(it => it.Count() == count,
+                                            failureMessage: it => $"Expected count to be {count} but it was {it.Count()}",
+                                            expressionValues: [new(countExpression, count)]);
 
    /// <summary>Asserts that the sequence is empty. A <see langword="null"/> sequence is not empty: it fails, so the returned context is non-nullable.</summary>
    public static IAssertionContext<IEnumerable<TElement>> BeEmpty<TElement>(this IAssertionContext<IEnumerable<TElement>?> context)
@@ -40,11 +40,11 @@ public static class EnumerableAssertions
       //   Broken since 0.8.0-alpha took the element type from the subject; 0.7.0-alpha accepted it. Found by JAStudio
       //   (2026-11-14), which calls ToList() meanwhile. Type inference doesn't use constraints, so an overload constrained to
       //   IEnumerable<TElement> wouldn't infer TElement either.
-      => context.WithItsSubjectMaterialized().RunAssertionThatANullValueFails(it => !it.Any());
+      => context.WithItsSubjectMaterialized().RunAssertionRequiringValue(it => !it.Any());
 
    /// <summary>Asserts that the sequence contains at least one element. A <see langword="null"/> sequence fails, so the returned context is non-nullable.</summary>
    public static IAssertionContext<IEnumerable<TElement>> NotBeEmpty<TElement>(this IAssertionContext<IEnumerable<TElement>?> context)
-      => context.WithItsSubjectMaterialized().RunAssertionThatANullValueFails(it => it.Any());
+      => context.WithItsSubjectMaterialized().RunAssertionRequiringValue(it => it.Any());
 
    //Todo: rename
    /// <summary>
@@ -56,7 +56,7 @@ public static class EnumerableAssertions
       Argument.NotNull(expected, expectedExpression);
       var subject = context.WithItsSubjectMaterialized();
       var expectedElements = expected.Materialized();
-      return subject.RunAssertionThatANullValueFails(it => it.SequenceEqual(expectedElements), messageOverride: _ => FailureMessage());
+      return subject.RunAssertionRequiringValue(it => it.SequenceEqual(expectedElements), messageOverride: _ => FailureMessage());
 
       string FailureMessage()
       {
@@ -88,7 +88,7 @@ public static class EnumerableAssertions
       Argument.NotNull(expected, expectedExpression);
       var subject = context.WithItsSubjectMaterialized();
       var expectedElements = expected.Materialized();
-      return subject.RunAssertionThatANullValueFails(
+      return subject.RunAssertionRequiringValue(
          it => DifferenceInElements<TElement>.Between(it, expectedElements).IsNone,
          messageOverride: _ => FailureMessage(DifferenceInElements<TElement>.Between(subject.Actual._assert().NotNull(), expectedElements)));
 

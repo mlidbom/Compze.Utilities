@@ -32,7 +32,7 @@ one call site moves the warning to another.
   is that code's failure, not the test's. It fails with an `AssertionFailedException`, never with a
   `NullReferenceException` from inside the predicate, unless the assertion asks for null, as `BeNull` and
   `BeNullOrEmpty` do.
-- **An assertion that needs a value is built on `RunAssertionThatANullValueFails`.** It fails a null value itself, with
+- **An assertion that needs a value is built on `AssertionPrimitive.RunAssertionRequiringValue`.** It fails a null value itself, with
   a message saying the assertion had no value to check, hands the predicate only a value, and returns the context
   narrowed to the non-nullable type. Never write the null check and the narrowing `!` by hand: nothing ties the two
   together, so a dropped check still compiles. Where null can pass (`Be`, `ReferenceEqual`, `BeNull`), the assertion is

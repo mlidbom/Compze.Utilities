@@ -53,7 +53,7 @@ warnings" a failing specification. Checked by putting the old `Contain` receiver
 
 A Deskmancer review of 0.6.0-alpha found that the 19 narrowing assertions each wrote `it is not null &&` in the predicate
 and `!` after `RunAssertion`, with nothing tying the two, and that 7 of them had no null specification. Rather than only
-add the 7 cases, the null check and the narrowing became one public primitive, `RunAssertionThatANullValueFails`, which
+add the 7 cases, the null check and the narrowing became one public primitive, `AssertionPrimitive.RunAssertionRequiringValue`, which
 consumers' own assertions use too (the README had taught them the same unchecked pattern).
 
 Magnus asked whether a null subject should instead be asserted against, as a bug in the test. Kept a failing assertion:

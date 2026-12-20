@@ -22,7 +22,7 @@ public static class ContainmentAssertions
    /// <summary>Asserts that the collection contains <paramref name="item"/>, as the collection itself decides: a set by its own comparer.</summary>
    public static IAssertionContext<IEnumerable<TItem>> Contain<TItem>(this IAssertionContext<IEnumerable<TItem>?> context, TItem item, [CallerArgumentExpression(nameof(item))] string itemExpression = null!)
       => context.WithItsSubjectMaterialized()
-                .RunAssertionThatANullValueFails(it => ContainsAsTheCollectionItselfDecides(it, item), expressionValues: [new(itemExpression, item)]);
+                .RunAssertionRequiringValue(it => ContainsAsTheCollectionItselfDecides(it, item), expressionValues: [new(itemExpression, item)]);
 
    /// <summary>
    /// Whether <paramref name="collection"/> contains <paramref name="item"/>, asking the collection itself where it can answer.<br/>

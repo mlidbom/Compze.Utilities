@@ -7,7 +7,7 @@ namespace Compze.Must;
 
 /// <summary>
 /// The primitives every built-in assertion is built on, and the extension points for authoring your own: <see cref="RunAssertion{T}"/>,<br/>
-/// and <see cref="RunAssertionThatANullValueFails{T}"/> for an assertion that needs a value to check.<br/>
+/// and <see cref="RunAssertionRequiringValue{T}"/> for an assertion that needs a value to check.<br/>
 /// A one-off check needs no assertion of its own: <see cref="MustExtensions.Must{T}(T, Func{T, bool}, Func{T, string}, string, string)"/>,<br/>
 /// such as <c>items.Must(it => !it.Contains(item))</c>, takes any predicate, and its failure shows the predicate and the value.
 /// </summary>
@@ -75,13 +75,13 @@ public static class AssertionPrimitive
    /// a value, such as <see cref="StringAssertions.StartWith"/>, is built on it.<br/>
    /// <paramref name="predicate"/>, <paramref name="messageOverride"/> and <paramref name="failureMessage"/> only ever see a value.
    /// </remarks>
-   public static IAssertionContext<T> RunAssertionThatANullValueFails<T>(this IAssertionContext<T?> context,
-                                                                         Func<T, bool> predicate,
-                                                                         [CallerArgumentExpression(nameof(predicate))] string predicateExpression = null!,
-                                                                         Func<AssertionCallInfo<T>, string>? messageOverride = null,
-                                                                         Func<T, string>? failureMessage = null,
-                                                                         ExpressionValue[]? expressionValues = null,
-                                                                         [CallerMemberName] string caller = null!)
+   public static IAssertionContext<T> RunAssertionRequiringValue<T>(this IAssertionContext<T?> context,
+                                                                    Func<T, bool> predicate,
+                                                                    [CallerArgumentExpression(nameof(predicate))] string predicateExpression = null!,
+                                                                    Func<AssertionCallInfo<T>, string>? messageOverride = null,
+                                                                    Func<T, string>? failureMessage = null,
+                                                                    ExpressionValue[]? expressionValues = null,
+                                                                    [CallerMemberName] string caller = null!)
    {
       if(context.Actual is null)
          throw new AssertionFailedException(context.NullValueFailure(caller, expressionValues));

@@ -1,17 +1,17 @@
 namespace Compze.Must.Specifications;
 
 ///<summary>The extension point for a custom assertion that needs a value to check: an extension method on an<br/>
-/// <see cref="IAssertionContext{T}"/> of a nullable type, calling <see cref="AssertionPrimitive.RunAssertionThatANullValueFails{T}"/>.</summary>
-public class When_authoring_a_custom_assertion_on_RunAssertionThatANullValueFails : UniversalTestBase
+/// <see cref="IAssertionContext{T}"/> of a nullable type, calling <see cref="AssertionPrimitive.RunAssertionRequiringValue{T}"/>.</summary>
+public class When_authoring_a_custom_assertion_on_RunAssertionRequiringValue : UniversalTestBase
 {
-   public class on_a_subject_that_passes : When_authoring_a_custom_assertion_on_RunAssertionThatANullValueFails
+   public class on_a_subject_that_passes : When_authoring_a_custom_assertion_on_RunAssertionRequiringValue
    {
       readonly string? _subject = "ada@example.com";
 
       [XF] public void the_returned_context_holds_the_subject_s_value() => _subject.Must().BeAnEmailAddress().Actual.Must().ReferenceEqual(_subject);
    }
 
-   public class on_a_subject_that_fails_the_predicate : When_authoring_a_custom_assertion_on_RunAssertionThatANullValueFails
+   public class on_a_subject_that_fails_the_predicate : When_authoring_a_custom_assertion_on_RunAssertionRequiringValue
    {
       readonly string? _subject = "ada.example.com";
 
@@ -19,7 +19,7 @@ public class When_authoring_a_custom_assertion_on_RunAssertionThatANullValueFail
          Invoking(() => _subject.Must().BeAnEmailAddress()).Must().Throw<AssertionFailedException>().Which.Message.Must().Contain("_subject.Must().BeAnEmailAddress()");
    }
 
-   public class on_a_null_subject : When_authoring_a_custom_assertion_on_RunAssertionThatANullValueFails
+   public class on_a_null_subject : When_authoring_a_custom_assertion_on_RunAssertionRequiringValue
    {
       readonly string? _subject = null;
 
@@ -35,8 +35,8 @@ static class TheCustomAssertionsThatNeedAValue
 {
    ///<summary>Dereferences the value in its predicate, which a <see langword="null"/> one would make throw a <see cref="NullReferenceException"/>.</summary>
    internal static IAssertionContext<string> BeAnEmailAddress(this IAssertionContext<string?> context) =>
-      context.RunAssertionThatANullValueFails(it => it.Contains('@', StringComparison.Ordinal));
+      context.RunAssertionRequiringValue(it => it.Contains('@', StringComparison.Ordinal));
 
    internal static IAssertionContext<string> BeAnEmailAddressWithItsOwnFailureMessage(this IAssertionContext<string?> context) =>
-      context.RunAssertionThatANullValueFails(it => it.Contains('@', StringComparison.Ordinal), failureMessage: it => $"{it.Length} characters, and it is not an email address");
+      context.RunAssertionRequiringValue(it => it.Contains('@', StringComparison.Ordinal), failureMessage: it => $"{it.Length} characters, and it is not an email address");
 }
