@@ -20,6 +20,7 @@ namespace Compze.Utilities.Tests.CodePolicies;
 /// meant to run it. caf resumes on the thread pool. CA2007 flags an await configured by nothing, but accepts<br/>
 /// <c>ConfigureAwait(false)</c>, and without this policy the gap reopened once in Compze.</remarks>
 ///<remarks>The compiled IL identifies each call, including calls inside lambdas, local functions and async methods.<br/>
+/// A call also counts when its awaitable is returned instead of awaited where the call is made.<br/>
 /// Each approval covers one call in one member. An extra call in that same member also fails the policy.</remarks>
 public static partial class AwaitThroughCafPolicy
 {

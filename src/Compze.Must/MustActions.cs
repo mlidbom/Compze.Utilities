@@ -93,8 +93,9 @@ public static class MustActions
    {
       try
       {
-         //rationale:violation-approved:Magnus-2026-12-21: Compze.Threading 0.32.0 renames the awaitable returned by
-         //   ConfigureAwaitBX.caf. Using Task.ConfigureAwait here lets MustActions.ThrowAsync run on both 0.31.0 and 0.32.0.
+         //rationale:violation-approved:Magnus-2026-12-21: Compze.Threading's specifications call MustActions.ThrowAsync against
+         //   Compze.Threading's source. A binary reference to a ConfigureAwaitBX.caf awaitable would break them on a rename, as in 0.32.0.
+         //   Only building the result or failure message remains, which can run off the thread pool.
          await context.Actual().ConfigureAwait(false);
       }
       catch(TException caught)
