@@ -71,8 +71,7 @@ The procedure is the rule "Building, testing and releasing"; your go is the go i
   (dbpool-head, 2026-12-19).
 - **When the shared feed serves a release,** tell the owner of each fproj that uses a released package, each what
   concerns its own code: a break, a workaround it ends, what to check. Never an owner whose fproj uses none (Magnus,
-  2026-12-18). Read their package versions first: in `Directory.Packages.props`, and in DbPool's csproj files, since it
-  has none.
+  2026-12-18). Read their package versions first, with the grep in your memory of the consumers of each family.
 - **Nothing waits for nuget.org:** its account is locked, and `publish.yml`'s job for it is paused (Magnus, 2026-12-19).
   Once it is unlocked, resume the job and publish there the releases made meanwhile.
 

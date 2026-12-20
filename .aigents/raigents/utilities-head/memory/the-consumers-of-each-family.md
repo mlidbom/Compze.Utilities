@@ -5,19 +5,20 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 87767e65-9cfa-43b6-ba81-f4a52de6e087
-  modified: 2026-12-19T16:07:32.052Z
+  modified: 2026-12-20T06:55:29.234Z
 ---
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
 owner whose fproj uses a released package (Magnus, 2026-12-18). The command that read them:
 `grep -rohE 'Include="Compze\.(Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*)"'
---include=*.props --include=*.csproj` over its main checkout. Not `Directory.Packages.props` alone: DbPool has none.
+--include=*.props --include=*.csproj` over its main checkout. Not `Directory.Packages.props` alone: some fprojs, such
+as Compze.DependencyInjection, set versions elsewhere.
 
 - **Compze**, compze-head (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd): every family, at the versions in its
   `CompzePackagesFromOtherRepositories.props`. Its packages under `src/` stay on the Contracts, Unit and Underscore they
   were released with; the rest take the newest. It releases all its packages at one version.
 - **Compze.DbPool**, dbpool-head (aigent:d983379dcf458832ac8821c63aa2b20c): Must, xUnitBDD and xUnitMatrix,
-  versioned in its csproj files, which it has no `Directory.Packages.props` for. It asked to hear before any tag of
+  versioned in its `Directory.Packages.props` since 2026-12-20 (DbPool main 1aba7bb). It asked to hear before any tag of
   those families, breaking or not, to prepare its move (dbpool-head, 2026-12-19).
 - **Compze.Threading**, threading-head (aigent:ffd86bb903f984bbbbd1b6639334b1d2), its own fproj since 2026-12-19: its
   packages use Contracts and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Must uses Threading back.
