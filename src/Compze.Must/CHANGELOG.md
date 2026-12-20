@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `AssertionPrimitive.RunAssertionRequiringValue`. A null subject still fails before the predicate runs.
 - `MustActions.ThrowAsync` now works with both Compze.Threading 0.31.0 and 0.32.0. Upgrade to Compze.Must 0.21.0
   before moving to Compze.Threading 0.32.0. Earlier versions reference an awaitable that 0.32.0 renames.
+- **Requires Compze.Threading 0.31.0 or later** (was 0.29.0). Its changelog applies to this upgrade as well.
 
 ## 0.20.0
 
