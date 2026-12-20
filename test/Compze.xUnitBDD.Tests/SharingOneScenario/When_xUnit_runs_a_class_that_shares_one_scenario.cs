@@ -7,15 +7,15 @@ public class When_xUnit_runs_a_class_that_shares_one_scenario : ISharesOneScenar
 {
    const string AFactLookedAt = "a fact looked at";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.Once(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenario)));
+   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenario)));
 
 #pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
    internal sealed class AClassThatSharesOneScenario : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
-      readonly PartOfAScenario _first = ISharesOneScenario.Once(() => new PartOfAScenario("first"));
-      readonly PartOfAScenarioDisposedAsynchronously _second = ISharesOneScenario.Once(() => new PartOfAScenarioDisposedAsynchronously("second"));
-      readonly PartOfAScenario _third = ISharesOneScenario.Once(() => new PartOfAScenario("third")), _fourth = ISharesOneScenario.Once(() => new PartOfAScenario("fourth"));
+      readonly PartOfAScenario _first = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("first"));
+      readonly PartOfAScenarioDisposedAsynchronously _second = ISharesOneScenario.BuildOnce(() => new PartOfAScenarioDisposedAsynchronously("second"));
+      readonly PartOfAScenario _third = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("third")), _fourth = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("fourth"));
 
       [XF] public void a_fact() => LookAtTheParts();
       [XF] public void another_fact() => LookAtTheParts();

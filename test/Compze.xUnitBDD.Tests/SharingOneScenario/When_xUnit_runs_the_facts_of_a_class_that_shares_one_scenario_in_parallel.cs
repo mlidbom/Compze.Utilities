@@ -8,7 +8,7 @@ public class When_xUnit_runs_the_facts_of_a_class_that_shares_one_scenario_in_pa
    const string AFactIsBeingSetUp = "a fact is being set up";
    const string AFactLookedAt = "a fact looked at";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.Once(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactsRunInParallel), ParallelMode.All));
+   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactsRunInParallel), ParallelMode.All));
 
 #pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
    internal sealed class AClassWhoseFactsRunInParallel : ISharesOneScenario
@@ -19,7 +19,7 @@ public class When_xUnit_runs_the_facts_of_a_class_that_shares_one_scenario_in_pa
       public AClassWhoseFactsRunInParallel()
       {
          XunitRunOfAClass.Record(AFactIsBeingSetUp);
-         _part = ISharesOneScenario.Once(() =>
+         _part = ISharesOneScenario.BuildOnce(() =>
          {
             SpinWait.SpinUntil(() => XunitRunOfAClass.RecordedSoFar.Count(it => it == AFactIsBeingSetUp) == 3, TimeSpan.FromSeconds(30));
             return new PartOfAScenario("the part");

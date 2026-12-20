@@ -8,7 +8,7 @@ namespace Compze.Must.Specifications;
 /// <summary>
 /// Failing assertions on values whose serialization once killed the test process, or hung it. Each is explicit, so no
 /// ordinary test run runs it: <see cref="When_a_failing_assertion_shows_a_value_that_once_killed_the_test_process"/> runs
-/// each through <see cref="ExplicitTestInAChildProcess"/>, so that a regression fails a specification instead of killing the run.
+/// each through <see cref="ExplicitTestProcess"/>, so that a regression fails a specification instead of killing the run.
 /// </summary>
 public class ScenariosThatOnceKilledTheTestProcess
 {

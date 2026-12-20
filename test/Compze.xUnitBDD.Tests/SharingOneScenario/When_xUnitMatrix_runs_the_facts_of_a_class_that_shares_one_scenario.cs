@@ -6,18 +6,18 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
 {
    const string AFactUnder = "a fact under";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.Once(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenarioUnderEachCombination)));
+   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenarioUnderEachCombination)));
 
 #pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
    internal sealed class AClassThatSharesOneScenarioUnderEachCombination : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
-      readonly PartOfAScenario _part = ISharesOneScenario.Once(() => new PartOfAScenario($"animations {AnimationsMatrixAttribute.Animations}"));
+      readonly PartOfAScenario _part = ISharesOneScenario.BuildOnce(() => new PartOfAScenario($"animations {AnimationsMatrixAttribute.Animations}"));
 
       public AClassThatSharesOneScenarioUnderEachCombination()
       {
-         ISharesOneScenario.Once(FirstStep); ISharesOneScenario.Once(SecondStep);
-         ISharesOneScenario.Once(FirstStep);
+         ISharesOneScenario.RunOnce(FirstStep); ISharesOneScenario.RunOnce(SecondStep);
+         ISharesOneScenario.RunOnce(FirstStep);
       }
 
       static void FirstStep() => XunitRunOfAClass.Record($"first step under {AnimationsMatrixAttribute.Animations}");

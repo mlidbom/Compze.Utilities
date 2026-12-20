@@ -6,13 +6,13 @@ namespace Compze.xUnitBDD.Tests.SharingOneScenario;
 public class When_a_filter_picks_only_some_facts_of_a_class_that_shares_one_scenario : ISharesOneScenario
 {
    readonly Task<XunitRunOfAClass> _run =
-      ISharesOneScenario.Once(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenario), ParallelMode.None, [nameof(AClassThatSharesOneScenario.a_fact)]));
+      ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenario), ParallelMode.None, [nameof(AClassThatSharesOneScenario.a_fact)]));
 
 #pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
    internal sealed class AClassThatSharesOneScenario : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
-      readonly PartOfAScenario _part = ISharesOneScenario.Once(() => new PartOfAScenario("the part"));
+      readonly PartOfAScenario _part = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("the part"));
 
       [XF] public void a_fact() => XunitRunOfAClass.Record($"a fact looked at {_part}");
       [XF] public void a_fact_the_filter_leaves_out() => XunitRunOfAClass.Record($"a fact looked at {_part}");

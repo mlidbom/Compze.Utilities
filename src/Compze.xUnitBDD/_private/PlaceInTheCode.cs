@@ -3,9 +3,8 @@ using System.Reflection;
 namespace Compze.xUnitBDD._private;
 
 /// <summary>
-/// Where a part of a <see cref="ScenarioOfTheClass"/> is built, by which, and by the combination it is built under, the<br/>
-/// scenario keeps it: the file and line of the call<br/>
-/// to <see cref="ISharesOneScenario.Once{TPart}"/>, and the method that builds the part, the lambda that call is given.
+/// Identifies a step in a <see cref="SharedScenario"/> by the file and line of the call to<br/>
+/// <see cref="ISharesOneScenario.BuildOnce{TPart}"/> or <see cref="ISharesOneScenario.RunOnce"/> and the method passed to it.
 /// </summary>
 /// <remarks>The method that builds the part tells two calls on one line apart, which the file and line alone can't.</remarks>
 sealed class PlaceInTheCode(string file, int line, MethodInfo buildsThePart) : IEquatable<PlaceInTheCode>

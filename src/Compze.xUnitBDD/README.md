@@ -131,7 +131,7 @@ public class When_a_user_registers_with_valid_data : ISharesOneScenario
    readonly RegistrationResult _result;
 
    public When_a_user_registers_with_valid_data() =>
-      _result = ISharesOneScenario.Once(() => new RegistrationService().Register("john@doe.com", "Secret123!"));
+      _result = ISharesOneScenario.BuildOnce(() => new RegistrationService().Register("john@doe.com", "Secret123!"));
 
    [XF] public void registration_succeeds()        => _result.Succeeded.Must().BeTrue();
    [XF] public void a_confirmation_email_is_sent() => _result.ConfirmationEmailSent.Must().BeTrue();
@@ -139,17 +139,18 @@ public class When_a_user_registers_with_valid_data : ISharesOneScenario
 }
 ```
 
-- **Each call of `ISharesOneScenario.Once` builds a part of the scenario** as the class's first fact is set up, and the facts after it get the same part. A part is kept by the call's place in the code, so each call builds a part of its own.
+- **Use `ISharesOneScenario.BuildOnce(build)` to share a result.** The first fact to reach the call builds the part. Each later fact gets that same part. Each call site builds a part of its own.
+- **Use `ISharesOneScenario.RunOnce(action)` for a synchronous setup step** such as `ISharesOneScenario.RunOnce(SeedDatabase)`. Every fact that reaches the call waits for the step to finish and receives its exception if it fails.
 - **Implementing `ISharesOneScenario` promises that the facts change nothing in the scenario:** a fact that changed it would change it for the facts that run after it.
 - **The scenario ends as xUnit finishes the class,** however many of its facts ran, as when a filter picks only some: each part that is disposable, or only asynchronously disposable, is disposed, the last built first.
-- **A part can be built asynchronously:** `ISharesOneScenario.Once(() => StartTheServerAsync())` is a task that each fact awaits. As the scenario ends, what the task completed with is disposed, once it has completed.
+- **A part can be built asynchronously.** Each fact awaits the task returned by `ISharesOneScenario.BuildOnce(() => StartTheServerAsync())`. As the scenario ends, what the task completed with is disposed, once it has completed.
 - **A part that throws as it is built fails every fact of the class with its exception,** and isn't built again.
 - **Each class has a scenario of its own.** A nested class that derives from one builds the parts its base class builds again, for its own facts, and then its own.
 - **Facts that run in parallel** (xUnit's `ParallelMode.All`) wait for the part one of them builds.
 - **Under [Compze.xUnitMatrix](https://www.nuget.org/packages/Compze.xUnitMatrix), each combination has a scenario of its own,** shared by the facts that run under it, since the constructors may build it from the combination. All of them end as the class finishes, so they live side by side: a scenario that takes what only one can have at a time, such as a fixed port, collides with itself under a second combination.
-- **What the facts look at must all be built with `Once`:** what a constructor builds otherwise is built again for each fact, and a part built from it keeps what the first fact's constructor built.
+- **Build shared parts with `ISharesOneScenario.BuildOnce`.** Anything else a constructor builds is built again for each fact, and a shared part built from it retains what the first fact's constructor built.
 
-`ISharesOneScenario` is an xUnit class fixture: xUnit makes a `ScenarioOfTheClass` for each class that implements it as the class starts, and disposes it as the class finishes.
+For each class that implements `xUnitBDD.ISharesOneScenario`, xUnit creates a `xUnitBDD.SharedScenario` fixture as the class starts and disposes it as the class finishes.
 
 ## Key benefits
 

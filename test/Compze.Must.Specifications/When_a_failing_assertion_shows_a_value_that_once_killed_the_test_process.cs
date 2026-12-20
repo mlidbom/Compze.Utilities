@@ -2,9 +2,9 @@ namespace Compze.Must.Specifications;
 
 public class When_a_failing_assertion_shows_a_value_that_once_killed_the_test_process : UniversalTestBase
 {
-   const string TheScenarioPassed = ExplicitTestInAChildProcess.SummaryOfOnePassingTest;
+   const string TheScenarioPassed = ExplicitTestProcess.SummaryOfOnePassingTest;
 
-   static Task<string> RunInAChildProcessAsync(string scenario) => ExplicitTestInAChildProcess.RunAsync(typeof(ScenariosThatOnceKilledTheTestProcess), scenario, TimeSpan.FromMinutes(1));
+   static Task<string> RunInAChildProcessAsync(string scenario) => ExplicitTestProcess.RunAsync(typeof(ScenariosThatOnceKilledTheTestProcess), scenario, TimeSpan.FromMinutes(1));
 
    public class that_holds_a_delegate : When_a_failing_assertion_shows_a_value_that_once_killed_the_test_process
    {

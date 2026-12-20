@@ -4,6 +4,14 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.18.0-beta
+
+- **Breaking** — The class fixture `xUnitBDD.ScenarioOfTheClass` is now `xUnitBDD.SharedScenario`.
+- **Breaking** — Replace `ISharesOneScenario.Once(action)` with `ISharesOneScenario.RunOnce(action)` for synchronous setup.
+- **Breaking** — Replace `ISharesOneScenario.Once<TPart>(built)` with `ISharesOneScenario.BuildOnce<TPart>(build)`
+  to share a result. Change any `built:` argument labels to `build:`.
+- Requires exactly Compze.xUnit 0.18.0-beta (was 0.17.0-beta).
+
 ## 0.17.0-beta
 
 - **Internal only:** its own conveniences for xUnit's and the BCL's types are marked BX, our mark for a bux. Nothing changed for a

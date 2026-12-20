@@ -7,13 +7,13 @@ public class When_a_part_of_a_shared_scenario_throws_as_it_is_built : ISharesOne
    const string TheBuildStarted = "the part's build started";
    const string WhyTheBuildFailed = "The part could not be built.";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.Once(() => XunitRunOfAClass.Of(typeof(AClassWhosePartThrowsAsItIsBuilt)));
+   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhosePartThrowsAsItIsBuilt)));
 
 #pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
    internal sealed class AClassWhosePartThrowsAsItIsBuilt : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
-      readonly PartOfAScenario _part = ISharesOneScenario.Once<PartOfAScenario>(() =>
+      readonly PartOfAScenario _part = ISharesOneScenario.BuildOnce<PartOfAScenario>(() =>
       {
          XunitRunOfAClass.Record(TheBuildStarted);
          throw new InvalidOperationException(WhyTheBuildFailed);
