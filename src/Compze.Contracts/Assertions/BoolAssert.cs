@@ -39,6 +39,11 @@ public static partial class BoolAssert
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool assert1,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "")
       {
+         //todo: at the next breaking Contracts release, add `ConditionOnly _ = default` before expression1 here, and after the
+         //   last condition of the overloads below: a public [EditorBrowsable(Never)] readonly struct ConditionOnly. A message
+         //   that is a plain string, a variable or joined with + binds here today, as the condition's text; it then fails to
+         //   compile, and a $"…" without values binds to the formatting overload. Magnus's go, 2026-12-20, on the topic
+         //   "Compze.Contracts: a message built with + can bind to the wrong Assert" (cloyt:topic?id=6be8e2cb072f4b5fa1cb7d497a613ff7).
          if(!assert1) @this.ThrowFailed(expression1);
          return @this;
       }
