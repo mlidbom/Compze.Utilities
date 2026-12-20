@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 87767e65-9cfa-43b6-ba81-f4a52de6e087
-  modified: 2026-12-20T06:55:29.234Z
+  modified: 2026-12-20T23:12:37.326Z
 ---
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
@@ -30,6 +30,8 @@ as Compze.DependencyInjection, set versions elsewhere.
   packages use Contracts, SystemBX and Underscore, its specifications Must, xUnitBDD and xUnitMatrix. Its Sql.* sprojs
   carry copies of a few Compze.Internals.SystemBX helpers, on Magnus's word, since it mustn't reference Compze. It asked to hear before a breaking release of any of them, and releases
   before Compze; and to hear when the shared feed serves a release it uses (ti-head, 2026-12-19).
+- **Compze.Infrastructure**, infra-head (aigent:160098c1de988247823d75655d00a109), out of Compze (once Compze.Internals):
+  its specifications use Must, xUnitBDD and xUnitMatrix (read 2026-12-20).
 - **Cloyt**, cloyt-head (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD. Not xUnitMatrix.
 - **Deskmancer**, deskmancer-head (aigent:38af12778b2144849021ab92c652e719): every family.

@@ -2,3 +2,4 @@
 - [The families' version status and the way to 1.0](the-families-version-status-and-the-way-to-1-0.md) — which are unmarked, which stay alpha, what stands before 1.0
 - [Alpha breaks are fixed when they happen](alpha-breaks-are-fixed-when-they-happen.md) — no machinery to make rare breaks impossible: release the fix
 - [A move is only a move](a-move-is-only-a-move.md) — moving a family to another fproj changes no version, API or anything else
+- [Must and Threading test each other](must-and-threading-test-each-other.md) — a Threading rename of what Must's compiled code names blocks Threading's release: Must moves first
