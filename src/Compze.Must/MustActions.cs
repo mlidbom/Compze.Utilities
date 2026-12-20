@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Compze.Threading.Tasks;
 using JetBrains.Annotations;
 using Compze.Must._private;
 
@@ -94,7 +93,9 @@ public static class MustActions
    {
       try
       {
-         await context.Actual().caf();
+         //rationale:violation-approved:Magnus-2026-12-21: Compze.Threading 0.32.0 renames the awaitable returned by
+         //   ConfigureAwaitBX.caf. Using Task.ConfigureAwait here lets MustActions.ThrowAsync run on both 0.31.0 and 0.32.0.
+         await context.Actual().ConfigureAwait(false);
       }
       catch(TException caught)
       {

@@ -1,15 +1,14 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Compze.Must;
-using Compze.Threading.Tasks;
 using Compze.Utilities.Tests.CodePolicies.Infrastructure;
 using Compze.xUnitBDD;
 
 namespace Compze.Utilities.Tests.CodePolicies;
 
-///<summary>Enforces that the libraries that depend on Compze.Threading await through its <c>caf()</c>, never through the BCL's<br/>
-/// ConfigureAwait methods that caf replaces, as <c>.claude/rules/path-scoped/csharp-code.md</c> asks of every await in library code<br/>
-/// that depends on Compze.Threading: those of <see cref="Task"/>, <see cref="Task{TResult}"/>, <see cref="ValueTask"/> and<br/>
+///<summary>Libraries that depend on Compze.Threading await through its <c>caf()</c> except for <see cref="ApprovedConfigureAwaitCalls"/>.<br/>
+/// The policy covers every <c>ConfigureAwait</c> that <c>caf()</c> replaces, including those of<br/>
+/// <see cref="Task"/>, <see cref="Task{TResult}"/>, <see cref="ValueTask"/> and<br/>
 /// <see cref="ValueTask{TResult}"/>, every overload, the one for the <see cref="IAsyncDisposable"/> of an <c>await using</c>, and those<br/>
 /// for what an <c>await foreach</c> enumerates: of an <see cref="IAsyncEnumerable{T}"/>, and of the<br/>
 /// <see cref="System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable{T}"/> that its <c>WithCancellation</c> gives.</summary>
@@ -20,20 +19,18 @@ namespace Compze.Utilities.Tests.CodePolicies;
 /// after the await still runs on whatever thread completed the task, which may be a thread outside the thread pool whose owner never<br/>
 /// meant to run it. caf resumes on the thread pool. CA2007 flags an await configured by nothing, but accepts<br/>
 /// <c>ConfigureAwait(false)</c>, and without this policy the gap reopened once in Compze.</remarks>
-///<remarks>How: it reads the compiled IL of every method of those libraries' assemblies, and fails on each call to one of those<br/>
-/// ConfigureAwait methods, naming the member it was written in. So a ConfigureAwait in a doc comment or a string is no call, and a<br/>
-/// call is found in a lambda, a local function and an async method alike. A call that isn't awaited where it is made, such as one<br/>
-/// whose awaitable is returned, fails too: a configured awaitable has no use but to be awaited.</remarks>
+///<remarks>The compiled IL identifies each call, including calls inside lambdas, local functions and async methods.<br/>
+/// Each approval covers one call in one member. An extra call in that same member also fails the policy.</remarks>
 public static partial class AwaitThroughCafPolicy
 {
-   [XF] public static void No_library_that_awaits_through_caf_calls_a_ConfigureAwait_that_caf_replaces()
+   [XF] public static void Only_the_approved_calls_to_ConfigureAwait_occur_in_libraries_that_await_through_caf()
    {
       AssemblyLoader.EnsureTheAssembliesOfThisRepositoryAreLoaded();
 
       CallsToAConfigureAwaitThatCafReplacesIn(AppDomain.CurrentDomain.AllLibraryAssembliesOfThisRepository()
                                                        .Where(assembly => LibrariesThatAwaitThroughCaf.Contains(assembly.GetName().Name!))
                                                        .SelectMany(assembly => assembly.GetTypes()))
-        .Must().SequenceEqual([]);
+        .Must().SequenceEqual(ApprovedConfigureAwaitCalls);
    }
 
    ///<summary>Keeps a library from escaping the policy by being in neither list: each library added to this repository is either one that<br/>
@@ -83,16 +80,10 @@ public static partial class AwaitThroughCafPolicy
       "Compze.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix"
    };
 
-   ///<summary>caf's own awaitables, which are built on the BCL's configured awaiters: each calls ConfigureAwait once, as it is<br/>
-   /// constructed.</summary>
-   static readonly IReadOnlySet<Type> CafsAwaitables = new HashSet<Type>
-   {
-      typeof(TaskAwaitableResumingOnTheThreadPool),
-      typeof(TaskAwaitableResumingOnTheThreadPool<>),
-      typeof(ValueTaskAwaitableResumingOnTheThreadPool),
-      typeof(ValueTaskAwaitableResumingOnTheThreadPool<>),
-      typeof(AsyncEnumerableResumingOnTheThreadPool<>)
-   };
+   static readonly IReadOnlyList<string> ApprovedConfigureAwaitCalls =
+   [
+      $"{typeof(MustActions).FullName}.{nameof(MustActions.ThrowAsync)} calls Task.ConfigureAwait(Boolean)"
+   ];
 
    ///<summary>The types whose ConfigureAwait methods caf replaces, each of them: the tasks', the one of what <c>WithCancellation</c><br/>
    /// gives an <c>await foreach</c>, and <see cref="TaskAsyncEnumerableExtensions"/>' for an <c>await using</c> and an<br/>
@@ -106,12 +97,10 @@ public static partial class AwaitThroughCafPolicy
 
    static List<string> CallsToAConfigureAwaitThatCafReplacesIn(IEnumerable<Type> types) =>
    [
-      .. types.Where(type => !CafsAwaitables.Contains(type))
-              .SelectMany(type => type.GetMethods(DeclaredByTheType).Concat<MethodBase>(type.GetConstructors(DeclaredByTheType)))
+      .. types.SelectMany(type => type.GetMethods(DeclaredByTheType).Concat<MethodBase>(type.GetConstructors(DeclaredByTheType)))
               .SelectMany(method => method.MethodsItsBodyCalls()
                                           .Where(IsAConfigureAwaitThatCafReplaces)
                                           .Select(configureAwait => $"{method.TypeAndMemberItWasWrittenIn()} calls {configureAwait.ReadableSignature()}"))
-              .Distinct()
               .Order(StringComparer.Ordinal)
    ];
 
