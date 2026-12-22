@@ -45,9 +45,6 @@ isr-head, and use none of your packages.
   commit on main under a verified release SHA makes its fast-forward fail.
 - **Places:** ask machine-manager before each start, and tell it at each end. Anything that loads a machine unusually
   needs its yes. Its answer covers that one request: never write it into a brief or a rule.
-- **What a Codex haigent can't do itself,** you do for it: dispatch its CI run,
-  `gh workflow run ci.yml --repo mlidbom/Compze.Utilities --ref <branch>`, and push its tag,
-  `gh api -X POST repos/mlidbom/Compze.Utilities/git/refs -f ref=refs/tags/<family>/v<version> -f sha=<sha>`.
 
 ## Releases
 
