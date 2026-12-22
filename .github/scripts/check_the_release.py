@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ElementTree
 import zipfile
 
 REPOSITORY = pathlib.Path(__file__).resolve().parents[2]
-FEEDS = ["https://api.nuget.org/v3-flatcontainer/", "https://nuget.deskmancer.com/flatcontainer/"]
+FEEDS = ["https://api.nuget.org/v3-flatcontainer/", "https://nuget.compze.net/flatcontainer/"]
 
 
 class ReleaseFamilies:
