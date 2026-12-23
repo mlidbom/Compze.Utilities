@@ -11,20 +11,6 @@ is the other's consumer), di-head (Compze.DependencyInjection) and ti-head (Comp
 consumers of each family says what each uses. The Compze.Build fprojs have heads of their own, flexref-head and
 isr-head, and use none of your packages.
 
-
-
-## With haigents
-
-- **One thing per haigent,** begun with `cloyt-command pows create … --root-in-fproj Compze.Utilities -- "<name>"` and a
-  full brief: the goal, the topics it comes from, what is decided, and how it releases, by the rule "Building, testing
-  and releasing", named by its title. Compze's `releasing-compze-packages` skill can't be loaded from here. Cloyt's
-  default harness, set in its settings, for work that isn't design; `--harness claude` for design. A haigent that
-  designed something with Magnus builds it: never hand its implementation to a new one.
-- **Every brief says:** "Commit nothing on main, memories included, unless I have given you the go to release." A
-  commit on main under a verified release SHA makes its fast-forward fail.
-- **Places:** ask machine-manager before each start, and tell it at each end. Anything that loads a machine unusually
-  needs its yes. Its answer covers that one request: never write it into a brief or a rule.
-
 ## Releases
 
 The procedure is the rule "Building, testing and releasing"; your go is the go it asks for.
