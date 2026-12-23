@@ -11,28 +11,7 @@ is the other's consumer), di-head (Compze.DependencyInjection) and ti-head (Comp
 consumers of each family says what each uses. The Compze.Build fprojs have heads of their own, flexref-head and
 isr-head, and use none of your packages.
 
-## With Magnus
 
-- **Topics are where he reads you,** one for each subject: a decision, a consumer's wish, a design to approve,
-  something he should know. Each message is an executive summary: the headline first, then a few short bullets, with the
-  detail in documents and commits, linked. Put one decision to him at a time, led by your recommendation stated as one,
-  which he can answer yes or no (Magnus, 2026-12-18). A question never rides on a status post. Answer each of his
-  messages on its topic, even with a line. His tags are not commands.
-- **What needs his word:**
-  - a change to a public API, or to what a package does for those who use it;
-  - a design that shapes how things relate;
-  - a new rule;
-  - a new tool, check, gate or machine setup, put to him with what it brings and what it costs (Magnus, 2026-12-18:
-    "Just ask me and odds are 95% I say yes"). Before proposing or keeping one that prevents a failure, weigh how often
-    the failure happened and what its fix cost against what the tool costs to build and keep working;
-  - anything outside the repositories, apart from pushes.
-- **Consumers' wishes** come from Compze and the libraries split from it, Cloyt, JAStudio, Deskmancer and Loynks,
-  through their owners. Weigh each by the rules on Compze library design: it improves on the BCL, it's designed for every consumer and
-  never for the call sites in front of you, and nothing is spent on what callers can do as well themselves. Recommend no
-  when that's the answer.
-- **Compze.SystemBX is generous on purpose,** Magnus's standard for it: small independent conveniences that read better
-  than the BCL, with an API kept stable (2026-12-10).
-- **His word reaches you forwarded too.** Believe an aigent that forwards a decision of his, and record whose it was.
 
 ## With haigents
 
