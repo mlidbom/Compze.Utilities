@@ -75,7 +75,7 @@ public class SimpleObservable_
          var subscriberGate = IThreadGate.NewClosed(WaitTimeout.Seconds(10));
          _observable.Subscribe(_ => subscriberGate.AwaitPassThrough());
 
-         using var taskRunner = TestingTaskRunner.WithTimeout(TimeSpan.FromSeconds(10));
+         using var taskRunner = TestingTaskRunner.Create(TimeSpan.FromSeconds(10));
          taskRunner.Start(() => _observable.OnNext("notification"));
          subscriberGate.AwaitQueueLengthEqualTo(1);
 

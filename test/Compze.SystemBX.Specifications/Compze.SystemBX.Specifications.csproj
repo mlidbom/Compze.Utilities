@@ -14,9 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
     <ProjectReference Include="..\..\src\Compze.SystemBX\Compze.SystemBX.csproj" />
-    <!-- todo: raise to 0.30.0-alpha, which requires Compze.Threading 0.32.0. SimpleObservable_ then calls TestingTaskRunner.Create
-         in place of WithTimeout. Compze.Must itself stays on Compze.Threading 0.31.0, the lowest version it runs on. -->
-    <PackageReference Include="Compze.Threading.Testing" Version="0.29.0-alpha" />
+    <PackageReference Include="Compze.Threading.Testing" Version="0.31.0-alpha" />
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
     <ProjectReference Include="..\Compze.Utilities.Tests.Infrastructure\Compze.Utilities.Tests.Infrastructure.csproj" />
   </ItemGroup>

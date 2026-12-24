@@ -18,7 +18,7 @@
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Internals.Contracts'">0.9.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Unit'">0.8.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.Underscore'">0.8.0</Version>
-    <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.22.0</Version>
+    <Version Condition="'$(ReleaseFamily)' == 'Compze.Must'">0.23.0</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.xUnit'">0.18.1-beta</Version>
     <Version Condition="'$(ReleaseFamily)' == 'Compze.SystemBX'">0.8.0-beta</Version>
   </PropertyGroup>

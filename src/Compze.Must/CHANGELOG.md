@@ -4,6 +4,19 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.23.0
+
+Nothing changed in Compze.Must's API or its failure messages. One dependency did:
+
+- **Requires Compze.Threading 0.33.0** (was 0.31.0), so Compze.Must no longer brings in Compze.Contracts, only
+  Compze.Internals.Contracts. Code that uses Compze.Contracts without referencing it no longer compiles: reference Compze.Contracts
+  0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how.
+- **If you use Compze.Threading yourself,** or Compze.Threading.Interprocess or Compze.Threading.Testing, this upgrade raises it past
+  the breaking changes of 0.32.0 and 0.33.0:
+  [its changelog](https://github.com/mlidbom/Compze.Threading/blob/main/src/Compze.Threading/CHANGELOG.md) says what to change, and
+  which versions of the other two to take with it.
+
 ## 0.22.0
 
 Nothing changed in Compze.Must's API or its failure messages. One dependency did:
