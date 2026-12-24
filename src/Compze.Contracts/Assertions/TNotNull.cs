@@ -11,6 +11,10 @@ public static class TNotNull
    //   nothing calls them. Null checks are about the most common assertions in contract checking, and keeping several
    //   of them one short, readable line is very valuable. A usage analysis that lists them as unused, such as
    //   C-Get-PublicApiUsage, is no reason to remove them.
+   //todo: with the next change to Compze.Contracts, mark each value parameter below [NoEnumeration], from
+   //   JetBrains.Annotations.Sources with PrivateAssets="all", as Compze.Must takes it. Without it, a sequence that is
+   //   checked with NotNull and then used gets a false PossibleMultipleEnumeration [Possible multiple enumeration] finding,
+   //   such as the 4 in Compze.Must's EnumerableAssertions.
    extension(ContractAsserter @this)
    {
       ///<summary>Throws if the value is null.</summary>

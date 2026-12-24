@@ -18,6 +18,11 @@ public static partial class BoolAssert
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool value,
                                      [InterpolatedStringHandlerArgument(nameof(value))] ref AssertInterpolatedStringHandler message)
       {
+         //todo: with the next change to Compze.Contracts, name in the remarks above, and in README.md, the other messages that
+         //   Assert(bool, string) takes as the asserted expression: a string variable, and parts joined with + of which one is
+         //   not interpolated, as in $"…{x}" + "plain". Such a message is also formatted on every call. The cure is one
+         //   interpolated string, a raw $""" one if it is long, or a lambda. Once ConditionOnly, in the todo on
+         //   Assert(bool, string) below, is in, such messages don't compile, and the remarks above no longer apply.
          if(!value) @this.ThrowFailedWithMessage(message.FormattedMessage());
          return @this;
       }
