@@ -7,8 +7,8 @@ using Compze.xUnitBDD;
 namespace Compze.Internals.Contracts.Specifications.AssertionMethods.Assert;
 
 /// <summary>
-/// Which messages a consumer's compiler accepts in an <c>Assert</c>: a message compiles only where it is the exception's message, and<br/>
-/// costs nothing when the assertion holds. One that could take the place of a condition's text, which the compiler fills in, doesn't compile.
+/// Which messages a consumer's compiler accepts in an <c>Assert</c>: a message compiles only where it is the exception's message, made<br/>
+/// only when the assertion fails. One that could take the place of a condition's text, which the compiler fills in, doesn't compile.
 /// </summary>
 /// <remarks>
 /// Each error stands beside a call that differs only in its message and compiles, so that it is the message the compiler refuses.<br/>
