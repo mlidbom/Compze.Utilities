@@ -65,7 +65,7 @@ showed only a "was null:" line among the values.
 
 His idea did fit the expected values: a null one is the test's own mistake. 0.6.0 let .NET's own
 `ArgumentNullException` escape for some (`StartWith`, `SequenceEqual`, naming .NET's parameter) and silently passed for
-others (`"b".Must().BeGreaterThan(null)`, as null orders before every string). Now each asserts with Compze.Contracts.
+others (`"b".Must().BeGreaterThan(null)`, as null orders before every string). Now each asserts with Compze.Internals.Contracts.
 
 ## Addition: collection assertions take their element type from the subject (2026-11-12, Compze.Must 0.8.0-alpha)
 

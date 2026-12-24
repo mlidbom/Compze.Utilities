@@ -12,11 +12,14 @@ specifications, instead of by Compze's whole suite. Compze, DbPool and Magnus's 
 A family's packages are released together, at one version, under one tag, `<family>/v<version>`. Each family has its
 own version and cadence. `ReleaseFamilies.props` says which packages each holds, and each family's version.
 
-- **Compze.Contracts:** fluent runtime assertions for preconditions, invariants and state checks. netstandard2.0.
+- **Compze.Internals.Contracts:** fluent runtime assertions for preconditions, invariants and state checks, for Compze's
+  internal use. netstandard2.0. It was Compze.Contracts up to 0.8.0: consumers may still use that one beside it, each
+  moving when its owner chooses.
 - **Compze.Unit:** the `Unit` type. netstandard2.0.
 - **Compze.Underscore:** the pipe forward operator and friends. netstandard2.0.
 - **Compze.SystemBX:** a bux, small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`,
-  `5.Seconds()` and `FailureGatherer`. It depends on Compze.Contracts alone, so that every library may use it.
+  `5.Seconds()` and `FailureGatherer`. It depends on Compze.Internals.Contracts alone, so that every library may
+  use it.
   Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
   package.

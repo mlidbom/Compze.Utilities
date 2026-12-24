@@ -77,7 +77,6 @@ Func<string, Task> backToAsyncAction3 = asyncFunc3.ToAsyncAction();
 | Package | Description |
 |---------|-------------|
 | [Compze.Underscore](https://www.nuget.org/packages/Compze.Underscore) | Code that reads the way you would describe the algorithm in words. Powered by the pipe forward operator and friends. |
-| [Compze.Contracts](https://www.nuget.org/packages/Compze.Contracts) | Design-by-contract assertions |
 
 ## License
 

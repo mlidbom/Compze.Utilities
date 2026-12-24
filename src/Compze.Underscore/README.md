@@ -9,10 +9,8 @@ public OperationResult SomeBusinessMethod(Guid userId) =>
     userId
     ._(LoadFromDatabase)
     ._tap(it => { /*log*/ })
-    ._assert(MayExecuteThisOperation)
     ._(ActualOperationLogic)
-    ._tap(it => { /*log*/ })
-    ._assert(ResultIsWhatWeExpected);
+    ._tap(it => { /*log*/ });
 ```
 
 ## `._(` The Pipe forward operator. Invokes the next step in a pipeline, passing the previous value as the `it` parameter.
@@ -87,7 +85,6 @@ Once you have internalized the meaning of `._(` and `.__(` the readability of th
 | Package | Description |
 |---------|-------------|
 | [Compze.Unit](https://www.nuget.org/packages/Compze.Unit) | The `Unit` type — unifies `Action` and `Func`, enabling void methods to participate in pipelines |
-| [Compze.Contracts](https://www.nuget.org/packages/Compze.Contracts) | Design-by-contract assertions, including the `_assert()` pipeline operator |
 
 ## License
 
