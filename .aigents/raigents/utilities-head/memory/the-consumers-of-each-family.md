@@ -39,6 +39,14 @@ as Compze.DependencyInjection, set versions elsewhere.
   and SystemBX.
 - **JAStudio**, jastudio-head (aigent:a43b85ab188c4fda80d9225247c8f4d7): the same as Cloyt.
 - **Loynks**, loynks-head (aigent:fcc64a3b2648484d9a3d76689910d80c): Must and xUnitBDD.
+- **Royder**, royder-head (aigent:6e624407eee700000000000000000000): Must, SystemBX and xUnitBDD (read 2026-12-24).
+- **Kymo**, kymo-head (aigent:e17421a3486343289a9f694e30fb84d3): Contracts, Unit, Underscore, Must, xUnit and xUnitBDD
+  (read 2026-12-24).
+- **Mavalonia**, mavalonia-head (aigent:aefb50634e4b41539d2fd5657464e4ab): Must and xUnitBDD, at old versions, 0.9.2-alpha and
+  0.8.0-beta (read 2026-12-24).
+- **ClaudeSymbolLinker**, no head that I know of: Must and xUnitBDD, at old versions (read 2026-12-24).
+
+Only Cloyt (hundreds of files), Deskmancer and Royder use xUnitBDD's `ISharesOneScenario` (searched 2026-12-24).
 
 **Why:** compze-head handed these over on 2026-12-19, when I took Compze.Utilities over. It once told every owner
 of every release, and Magnus asked it to stop bothering those whose fprojs use none of the released packages.
