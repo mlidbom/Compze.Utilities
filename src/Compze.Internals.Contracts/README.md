@@ -3,7 +3,9 @@
 For Compze internal use only. Do not take a direct dependency on this package.
 
 The runtime assertions that Compze's packages check preconditions, invariants and state with. It was Compze.Contracts up to
-0.8.0: CHANGELOG.md says how to move from it.
+0.8.0:
+[its changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how to
+move.
 
 **A failed assertion means a bug. Its exceptions are not for catching:** fix the code that broke the assertion.
 

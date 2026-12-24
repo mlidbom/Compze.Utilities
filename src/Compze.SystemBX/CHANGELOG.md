@@ -4,6 +4,19 @@ All notable changes to Compze.SystemBX, named Compze.SystemCE up to 0.4.0-beta, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.8.0-beta
+
+Nothing changed in what Compze.SystemBX offers. One dependency did:
+
+- **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** If your code uses Compze.Contracts and got it only
+  through Compze.SystemBX, it no longer compiles: reference Compze.Contracts 0.8.0 yourself, or move your code to
+  Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The two work
+  side by side.
+- **A failed argument check now throws `Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException`,** an
+  `ArgumentException` as before, where it threw `Compze.Contracts`' exception of that name. It means a bug in the calling code, and isn't for
+  catching.
+
 ## 0.7.0-beta
 
 - **New: `ToUniversalTimeRequiringKind()` on `DateTime`,** with `using Compze.SystemBX;`: what `ToUniversalTime()` returns, except

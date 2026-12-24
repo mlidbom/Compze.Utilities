@@ -1,8 +1,41 @@
 # Changelog
 
-All notable changes to Compze.Contracts will be documented in this file.
+All notable changes to Compze.Internals.Contracts, named Compze.Contracts up to 0.8.0, will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
+
+## 0.9.0
+
+- **Breaking: the package is Compze.Internals.Contracts now, and was Compze.Contracts.** It is for Compze's internal use, and not
+  recommended for direct use. Compze.Contracts 0.8.0 is that package's last release. The two are different assemblies with
+  different namespaces, so both can be loaded in one process, and your code can move when it suits you. To move:
+  1. **Replace your references** to Compze.Contracts with ones to Compze.Internals.Contracts.
+  2. **Replace `Compze.Contracts` with `Compze.Internals.Contracts` everywhere in your code:** in `using`, `using static` and
+     `global using` directives, and where a name is written in full. Then search for `Compze.Contracts` once more: while another
+     package, such as Compze.Threading, still brings it in, code that you missed compiles, and goes on using the old package.
+     Code that imports both namespaces gets CS0121 or CS0229 for an ambiguous call, or CS1929 where it takes `Contract` from the
+     one and the extension methods from the other.
+  3. **Correct each `Assert` that no longer compiles,** as described below. Each is a message that was reported as the condition.
+  4. **Look at code that names an assertion's exception,** such as a specification that expects a `StateAssertionFailedException`.
+     If another library throws it, its type is that of the package that library was built on. Name the .NET exception
+     that both derive from instead: `InvalidOperationException` for `Contract.State`, `ArgumentException` for
+     `Contract.Argument`. A `catch` that names the wrong one of the two compiles, and catches nothing.
+- **Breaking: an `Assert` no longer takes a plain string as its message.** `Assert(found, "No such user")` compiled, and reported
+  the message as if it were the condition: `State.Assert(No such user)`. So did a string variable, and an interpolated string
+  joined with a plain one, as in `$"No user {id}. " + "Create it first."`, which was also made on every call. None of them compiles
+  now: the compiler reports CS9205 or CS1620, or CS1503 after several conditions.
+  - Write one interpolated string, `$"No such user"`, a raw `$"""` one if the message is long, or a lambda. An interpolated string
+    with no values in it is the message now, where it was reported as the condition before.
+  - An `Assert` of several conditions takes no message, as before. Assert the condition that has one by itself.
+  - If you pass a condition's text yourself, name the parameter: `Assert(found, expression1: text)`.
+  - What does this is a parameter after the conditions, of the new type `ConditionOnly`, which code never passes.
+- **Breaking: the classes that hold the extension methods have new names.** Only code that names one is affected, and little does,
+  since a call names the method: `BoolAssert` is `ConditionAssertions`, `TNotNull` is `NotNullAssertions`, `TStructNotDefault` is
+  `NotDefaultAssertions`, `IDisposableNotDisposed` is `NotDisposedAssertions`, `StringNotNullOrEmpty` is
+  `StringNotNullOrEmptyAssertions`, `StringNotNullEmptyOrWhitespace` is `StringNotNullEmptyOrWhitespaceAssertions`, and `TAssertions`
+  is `PipeAssertions`.
+- **Fixed: ReSharper and Rider no longer report "Possible multiple enumeration" for a sequence that is checked with `NotNull`,** or with
+  `_assert()`, and then used once.
 
 ## 0.8.0
 

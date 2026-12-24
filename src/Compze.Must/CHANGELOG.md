@@ -4,6 +4,16 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.22.0
+
+Nothing changed in Compze.Must's API or its failure messages. One dependency did:
+
+- **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** If your specifications use Compze.Contracts and got
+  it only through Compze.Must, they compile as long as Compze.Threading, which Compze.Must also requires, brings it in. Don't count on
+  that: reference Compze.Contracts 0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The two work
+  side by side.
+
 ## 0.21.0
 
 - **Breaking** — In custom assertions, replace `AssertionPrimitive.RunAssertionThatANullValueFails` with
