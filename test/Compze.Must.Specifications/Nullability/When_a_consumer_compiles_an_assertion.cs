@@ -1,3 +1,5 @@
+using Compze.Utilities.Tests.Infrastructure.Compilation;
+
 namespace Compze.Must.Specifications.Nullability;
 
 /// <summary>
@@ -13,7 +15,7 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
    ///<param name="parameters">The parameters of the consumer's method, which declare the subject, such as <c>string? subject</c>.</param>
    protected When_a_consumer_compiles_an_assertion(string parameters) => _parameters = parameters;
 
-   private protected ConsumerCode Compiling(string statements) => ConsumerCode.Compiling(_parameters, statements);
+   private protected ConsumerCode Compiling(string statements) => CompzeMust.Consumer.Compiling(_parameters, statements);
 
    public class on_a_string_declared_nullable() : When_a_consumer_compiles_an_assertion("string? subject")
    {

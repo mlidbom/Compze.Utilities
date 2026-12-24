@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The specification harness of this repository's packages: the base class of tests that set up and tear down, explicit
-       tests in child processes, and a measure of managed allocation. Copied from Compze's Compze.Tests.Infrastructure, so that
+       tests in child processes, a measure of managed allocation, and a compiler of code that uses a library. Copied from Compze's Compze.Tests.Infrastructure, so that
        the specifications build with nothing of Compze's; what only Compze.Threading's specifications used left with them, to
        mlidbom/Compze.Threading. Not a test project itself: test/Directory.Build.props marks every project under test/ as
        one. -->
@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations.Sources" Version="2025.2.4" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
     <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.3" />
   </ItemGroup>
 </Project>

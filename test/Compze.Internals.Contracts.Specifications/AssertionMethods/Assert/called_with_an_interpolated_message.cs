@@ -30,6 +30,15 @@ public class called_with_an_interpolated_message : AssertionMethodsTest
                               "number 00042, [  abc] [abc  ] [] [  ] 7 formatted none []");
    }
 
+   [XF] public void throws_with_a_message_that_holds_no_values_as_the_whole_message_if_the_condition_is_false() =>
+      MustThrowWithTheMessage(() => Asserter.Assert(false, $"No such user"), "No such user");
+
+   [XF] public void throws_with_interpolated_strings_joined_with_plus_as_the_whole_message_if_the_condition_is_false()
+   {
+      var id = 42;
+      MustThrowWithTheMessage(() => Asserter.Assert(false, $"No user {id}. " + $"Create user {id} first."), "No user 42. Create user 42 first.");
+   }
+
    [XF] public void formats_the_message_s_values_by_the_current_culture_s_rules()
    {
       var cultureBefore = CultureInfo.CurrentCulture;

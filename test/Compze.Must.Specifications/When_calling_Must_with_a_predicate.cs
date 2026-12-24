@@ -1,3 +1,5 @@
+using Compze.Utilities.Tests.Infrastructure.Compilation;
+
 namespace Compze.Must.Specifications;
 
 /// <summary>
@@ -78,7 +80,7 @@ public class When_calling_Must_with_a_predicate : UniversalTestBase
    /// </summary>
    public class compiled_by_a_consumer : When_calling_Must_with_a_predicate
    {
-      static ConsumerCode Compiling(string statements) => ConsumerCode.Compiling("List<string> items, string item, double number", statements);
+      static ConsumerCode Compiling(string statements) => CompzeMust.Consumer.Compiling("List<string> items, string item, double number", statements);
 
       [XF] public void with_a_lambda_that_returns_a_bool_compiles_without_warnings() => Compiling("items.Must(it => !it.Contains(item)).HaveCount(1);").WarningsAndErrors.Must().BeEmpty();
 

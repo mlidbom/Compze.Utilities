@@ -11,18 +11,13 @@ public static partial class ConditionAssertions
       ///<summary>Throws if <paramref name="value"/> is false, with <paramref name="message"/> as the exception's whole message, written as an<br/>
       /// interpolated string: <c>Assert(found, $"No user {userId}")</c>. The message is formatted only when the assertion fails, so a<br/>
       /// passing assertion allocates nothing, whatever values the message holds.</summary>
-      ///<remarks>An interpolated string with no values, or only constant ones, is a constant string, which the compiler passes to<br/>
-      /// <see cref="extension(ContractAsserter).Assert(bool, string)"/> as the asserted expression instead. Write such a message as a lambda, which costs nothing<br/>
-      /// when it captures nothing: <c>Assert(found, () => "No such user")</c>.</remarks>
+      ///<remarks>No other string compiles as a message: not a variable, a plain <c>"…"</c>, nor parts joined with <c>+</c> of which one isn't<br/>
+      /// interpolated, as in <c>$"…{value}" + "plain"</c>. Write one interpolated string, also for a message with no values in it, a raw<br/>
+      /// <c>$"""</c> one if the message is long, or a lambda.</remarks>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool value,
                                      [InterpolatedStringHandlerArgument(nameof(value))] ref AssertInterpolatedStringHandler message)
       {
-         //todo: with the next change to Compze.Contracts, name in the remarks above, and in README.md, the other messages that
-         //   Assert(bool, string) takes as the asserted expression: a string variable, and parts joined with + of which one is
-         //   not interpolated, as in $"…{x}" + "plain". Such a message is also formatted on every call. The cure is one
-         //   interpolated string, a raw $""" one if it is long, or a lambda. Once ConditionOnly, in the todo on
-         //   Assert(bool, string) below, is in, such messages don't compile, and the remarks above no longer apply.
          if(!value) @this.ThrowFailedWithMessage(message.FormattedMessage());
          return @this;
       }
@@ -42,13 +37,9 @@ public static partial class ConditionAssertions
       ///<summary>Throws if the condition is false.</summary>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool assert1,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "")
       {
-         //todo: at the next breaking Contracts release, add `ConditionOnly _ = default` before expression1 here, and after the
-         //   last condition of the overloads below: a public [EditorBrowsable(Never)] readonly struct ConditionOnly. A message
-         //   that is a plain string, a variable or joined with + binds here today, as the condition's text; it then fails to
-         //   compile, and a $"…" without values binds to the formatting overload. Magnus's go, 2026-12-20, on the topic
-         //   "Compze.Contracts: a message built with + can bind to the wrong Assert" (cloyt:topic?id=6be8e2cb072f4b5fa1cb7d497a613ff7).
          if(!assert1) @this.ThrowFailed(expression1);
          return @this;
       }
@@ -57,6 +48,7 @@ public static partial class ConditionAssertions
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool assert1,
                                      [DoesNotReturnIf(false)] bool assert2,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "")
       {
@@ -70,6 +62,7 @@ public static partial class ConditionAssertions
       public ContractAsserter Assert([DoesNotReturnIf(false)] bool assert1,
                                      [DoesNotReturnIf(false)] bool assert2,
                                      [DoesNotReturnIf(false)] bool assert3,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "")
@@ -86,6 +79,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert2,
                                      [DoesNotReturnIf(false)] bool assert3,
                                      [DoesNotReturnIf(false)] bool assert4,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",
@@ -105,6 +99,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert3,
                                      [DoesNotReturnIf(false)] bool assert4,
                                      [DoesNotReturnIf(false)] bool assert5,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",
@@ -127,6 +122,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert4,
                                      [DoesNotReturnIf(false)] bool assert5,
                                      [DoesNotReturnIf(false)] bool assert6,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",
@@ -152,6 +148,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert5,
                                      [DoesNotReturnIf(false)] bool assert6,
                                      [DoesNotReturnIf(false)] bool assert7,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",
@@ -180,6 +177,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert6,
                                      [DoesNotReturnIf(false)] bool assert7,
                                      [DoesNotReturnIf(false)] bool assert8,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",
@@ -211,6 +209,7 @@ public static partial class ConditionAssertions
                                      [DoesNotReturnIf(false)] bool assert7,
                                      [DoesNotReturnIf(false)] bool assert8,
                                      [DoesNotReturnIf(false)] bool assert9,
+                                     ConditionOnly _ = default,
                                      [CallerArgumentExpression(nameof(assert1))] string expression1 = "",
                                      [CallerArgumentExpression(nameof(assert2))] string expression2 = "",
                                      [CallerArgumentExpression(nameof(assert3))] string expression3 = "",

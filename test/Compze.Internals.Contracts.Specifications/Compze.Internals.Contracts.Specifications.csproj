@@ -15,5 +15,6 @@
     <ProjectReference Include="..\..\src\Compze.Must\Compze.Must.csproj" />
     <ProjectReference Include="..\..\src\Compze.Internals.Contracts\Compze.Internals.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
+    <ProjectReference Include="..\Compze.Utilities.Tests.Infrastructure\Compze.Utilities.Tests.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
