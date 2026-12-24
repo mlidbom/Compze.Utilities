@@ -1,4 +1,4 @@
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX.ReactiveBX;
 using Compze.Utilities.Tests.Infrastructure.Diagnostics;
 using Compze.Threading;

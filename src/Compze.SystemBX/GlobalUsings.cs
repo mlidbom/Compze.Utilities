@@ -1,1 +1,1 @@
-global using static Compze.Contracts.Contract;
+global using static Compze.Internals.Contracts.Contract;

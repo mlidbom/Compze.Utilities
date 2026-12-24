@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace Compze.SystemBX.CollectionsBX.GenericBX;
 

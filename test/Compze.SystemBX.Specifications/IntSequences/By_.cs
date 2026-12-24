@@ -1,4 +1,4 @@
-using Compze.Contracts.Exceptions;
+using Compze.Internals.Contracts.Exceptions;
 using static Compze.Must.MustActions;
 
 namespace Compze.SystemBX.Specifications.IntSequences;

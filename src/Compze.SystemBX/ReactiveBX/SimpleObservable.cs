@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace Compze.SystemBX.ReactiveBX;
 

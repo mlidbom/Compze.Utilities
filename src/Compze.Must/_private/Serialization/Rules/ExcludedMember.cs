@@ -1,5 +1,5 @@
 using System.Reflection;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace Compze.Must._private.Serialization.Rules;
 

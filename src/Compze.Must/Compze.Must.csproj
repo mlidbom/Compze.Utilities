@@ -10,7 +10,7 @@
     <PackageReference Include="JetBrains.Annotations.Sources" Version="2025.2.4" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\Compze.Internals.Contracts\Compze.Internals.Contracts.csproj" />
     <ProjectReference Include="..\Compze.Underscore\Compze.Underscore.csproj" />
     <ProjectReference Include="..\Compze.Unit\Compze.Unit.csproj" />
   </ItemGroup>

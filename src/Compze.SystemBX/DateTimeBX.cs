@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace Compze.SystemBX;
 

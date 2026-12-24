@@ -7,6 +7,6 @@
     <PackageTags>compze;bcl;extensions;string;ordinal;invariant-culture;timespan;value-equality</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\Compze.Internals.Contracts\Compze.Internals.Contracts.csproj" />
   </ItemGroup>
 </Project>

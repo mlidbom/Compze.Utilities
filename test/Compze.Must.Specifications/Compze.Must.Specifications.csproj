@@ -14,7 +14,7 @@
     <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Compze.Contracts\Compze.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.Contracts\Compze.Internals.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Compze.Underscore\Compze.Underscore.csproj" />
     <ProjectReference Include="..\..\src\Compze.Unit\Compze.Unit.csproj" />
     <ProjectReference Include="..\..\src\Compze.xUnitBDD\Compze.xUnitBDD.csproj" />
