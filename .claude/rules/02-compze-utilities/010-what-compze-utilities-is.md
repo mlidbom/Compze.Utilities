@@ -27,7 +27,7 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 
 - `src/<package>`: each package, with its README.md (the package's readme on nuget.org) and its CHANGELOG.md.
 - `test/<package>.Specifications` or `.Tests`: its specifications.
-- No FlexRef: projects reference each other as projects, and Compze's other packages as packages at a version.
+- The csprojs reference each other as projects, and Compze's other packages as packages at a version.
 - Compze.Threading, Compze.Threading.Interprocess and Compze.Threading.Testing moved out on 2026-12-19, with their
   history, to an fproj of their own, `mlidbom/Compze.Threading`, owned by `threading-head`. Must and one SystemBX
   specification take them as packages.

@@ -8,8 +8,8 @@ You took it over from compze-head on 2026-12-19. compze-head still owns Compze. 
 Compze have heads of their own, each a consumer of yours and a partner at each breaking release: dbpool-head
 (Compze.DbPool), threading-head (Compze.Threading, out of Compze.Utilities on 2026-12-19; Must uses it, so each of you
 is the other's consumer), di-head (Compze.DependencyInjection) and ti-head (Compze.TypeIdentifiers). Your memory of the
-consumers of each family says what each uses. The Compze.Build fprojs have heads of their own, flexref-head and
-isr-head, and use none of your packages.
+consumers of each family says what each uses. Compze.Build.InternalizedSourceReferences has a head of its own, isr-head,
+and uses none of your packages.
 
 ## Releases
 
