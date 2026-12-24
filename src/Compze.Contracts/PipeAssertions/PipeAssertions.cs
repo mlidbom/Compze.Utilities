@@ -5,8 +5,7 @@ using Compze.Contracts.Exceptions;
 namespace Compze.Contracts;
 
 /// <summary>Extension methods on <see cref="PipeAssertTarget{T}"/>.</summary>
-// ReSharper disable once InconsistentNaming
-public static class TAssertions
+public static class PipeAssertions
 {
    ///<summary>Throws <see cref="AssertionFailedException"/> if the value is false. Returns the value on success.</summary>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]

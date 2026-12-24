@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 namespace Compze.Contracts;
 
 /// <summary>String null/empty/whitespace assertion extensions for <see cref="ContractAsserter"/>.</summary>
-public static class StringNotNullEmptyOrWhitespace
+public static class StringNotNullEmptyOrWhitespaceAssertions
 {
    //rationale:violation-approved:Magnus-2026-11-28: the overloads that check several values at once stay, even while
    //   nothing calls them. Checks that a string is neither null, empty nor whitespace are about the most common

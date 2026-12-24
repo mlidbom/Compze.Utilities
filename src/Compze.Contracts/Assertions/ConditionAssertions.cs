@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace Compze.Contracts;
 
 /// <summary>Boolean assertion extensions for <see cref="ContractAsserter"/>.</summary>
-public static partial class BoolAssert
+public static partial class ConditionAssertions
 {
    extension(ContractAsserter @this)
    {

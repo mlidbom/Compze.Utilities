@@ -4,8 +4,7 @@ using System.Runtime.CompilerServices;
 namespace Compze.Contracts;
 
 /// <summary>Disposed-state assertion extension for <see cref="ContractAsserter"/>.</summary>
-// ReSharper disable once InconsistentNaming
-public static class IDisposableNotDisposed
+public static class NotDisposedAssertions
 {
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    [DoesNotReturn] static void ThrowObjectDisposed(IDisposable theInstance) => throw new ObjectDisposedException(theInstance.GetType().FullName);

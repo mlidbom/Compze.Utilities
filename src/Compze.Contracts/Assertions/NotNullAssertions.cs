@@ -4,8 +4,7 @@ using System.Runtime.CompilerServices;
 namespace Compze.Contracts;
 
 /// <summary>Null-check assertion extensions for <see cref="ContractAsserter"/>.</summary>
-// ReSharper disable once InconsistentNaming
-public static class TNotNull
+public static class NotNullAssertions
 {
    //rationale:violation-approved:Magnus-2026-11-28: the overloads that check several values at once stay, even while
    //   nothing calls them. Null checks are about the most common assertions in contract checking, and keeping several

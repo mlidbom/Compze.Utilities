@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Compze.Contracts;
 
-public static partial class BoolAssert
+public static partial class ConditionAssertions
 {
    ///<summary>What the compiler turns the interpolated string <c>$"…"</c> into where an <c>Assert</c> takes one as its failure message,<br/>
-   /// as <see cref="BoolAssert.extension(ContractAsserter).Assert(bool, ref AssertInterpolatedStringHandler)"/> does: it formats the message only<br/>
+   /// as <see cref="ConditionAssertions.extension(ContractAsserter).Assert(bool, ref AssertInterpolatedStringHandler)"/> does: it formats the message only<br/>
    /// when the assertion fails. Code never names it: it writes the <c>$"…"</c>.</summary>
    ///<remarks>A message written as a lambda, <c>() => $"…{value}"</c>, costs a closure and a delegate on every call that captures<br/>
    /// anything, also when the assertion holds. Here the compiler passes the condition to the constructor first, which tells it to skip<br/>
