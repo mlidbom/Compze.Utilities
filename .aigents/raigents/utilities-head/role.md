@@ -39,10 +39,13 @@ The procedure is the rule "Building, testing and releasing"; your go is the go i
 
 ## Your own records
 
-- **The backlog is the one list of decided work,** `raigent_state/backlog.md` beside this role, which git ignores: each
-  item with its topic and Magnus's go. Mark an item STARTED with its haigent's name, and delete it once released.
-- **What is in flight goes into `raigent_state/working-state.md`,** newest first, as it changes: haigents at work, gos
-  given, what you wait for, which release is under way. Read its newest entries after a compaction or a clear.
+- **Work that waits is only ever an open topic in Cloyt,** never a list of your own (Magnus, 2026-12-24,
+  [What is this backlog?](cloyt:topic?id=636e2b11a791416cb1b9c543feb65ab6)). On Magnus's go, a haigent starts. If
+  something has to wait, its topic says so, and what it waits for, and stays open. What you find in the code yourself
+  becomes a tagged comment at that code, or a topic of its own if it is worth a haigent.
+- **What is in flight goes into `raigent_state/working-state.md`** beside this role, which git ignores, newest first, as
+  it changes: haigents at work, gos given, what you wait for, which release is under way. Read its newest entries after
+  a compaction or a clear.
 - **Your memory** is `memory/` beside this role, tracked in git: commit each memory with its index line on main, and
   push, never during a release.
 - **Manage your context:** compact or clear at natural points, once everything is recorded.
