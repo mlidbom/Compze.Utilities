@@ -32,6 +32,8 @@ as Compze.DependencyInjection, set versions elsewhere.
   before Compze; and to hear when the shared feed serves a release it uses (ti-head, 2026-12-19).
 - **Compze.Infrastructure**, infra-head (aigent:160098c1de988247823d75655d00a109), out of Compze (once Compze.Internals):
   its specifications use Must, xUnitBDD and xUnitMatrix (read 2026-12-20).
+- **Compze.Tessaging**, tessaging-head (aigent:71d4bbe15b358fbca61f774bebb256d9), out of Compze since 2026-12-24: every family,
+  Compze.Internals.Contracts included, at the versions in its `CompzePackagesFromOtherRepositories.props` (read 2026-12-24).
 - **Cloyt**, cloyt-head (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
   xUnit and xUnitBDD. Not xUnitMatrix.
 - **Deskmancer**, deskmancer-head (aigent:38af12778b2144849021ab92c652e719): every family.
@@ -48,7 +50,9 @@ as Compze.DependencyInjection, set versions elsewhere.
 
 **Contracts below means Compze.Contracts,** which became Compze.Internals.Contracts 0.9.0 on 2026-12-24 (Magnus's go). The two load
 side by side, so each fproj moves on its own. That day I gave the steps to the heads of all that use it: Compze, Threading,
-DependencyInjection, TypeIdentifiers, Infrastructure, Cloyt, Deskmancer, JAStudio and Kymo. Until Threading has moved, it still
+DependencyInjection, TypeIdentifiers, Infrastructure, Cloyt, Deskmancer, JAStudio and Kymo. By that evening Compze, Infrastructure,
+Cloyt, JAStudio and Kymo had moved. Deskmancer was told that it may reference it directly, in spite of the README's warning, which is
+meant for the public: my reading of Magnus's go, not his words. Until Threading has moved, it still
 brings the old package to its consumers.
 
 Only Cloyt (hundreds of files), Deskmancer and Royder use xUnitBDD's `ISharesOneScenario` (searched 2026-12-24).
