@@ -25,6 +25,8 @@ Magnus's standing decisions on the families' versions, handed over by compze-hea
   Threading dependency (2026-12-11, [Must's version status](cloyt:topic?id=5b6ef683ac3a4c6dbdbb03676b4b5eba)). Before
   Must's 1.0, settle its open snames: `ContainExactlyInAnyOrder`, the `//Todo: rename` in `EnumerableAssertions`, and
   `Must(predicate)`.
+- **Contracts is unmarked, as Compze.Internals.Contracts since 0.9.0** (2026-12-24): Must is, and depends on it. Whether it goes 1.0
+  is Magnus's open question on [Contracts goes stable?](cloyt:topic?id=d3da234f5b844afba0d8cfc4dd692ac5).
 - **SystemBX holds only what is stable, designed for every consumer, and better than the BCL;**
   Compze.Internals.SystemBX stays in Compze as its kitchen sink (2026-12-10,
   [Split SystemCE: a stable Compze.SystemCE in Compze.Utilities](cloyt:topic?id=088d0298ff9c4bf8853aa10467c27cac); the

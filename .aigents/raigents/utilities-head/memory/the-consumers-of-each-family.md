@@ -10,7 +10,7 @@ metadata:
 
 What each consumer's package files named on 2026-12-19. Read them again before telling anyone of a release: tell only an
 owner whose fproj uses a released package (Magnus, 2026-12-18). The command that read them:
-`grep -rohE 'Include="Compze\.(Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*)"'
+`grep -rohE 'Include="Compze\.(Contracts|Internals\.Contracts|Unit|Underscore|SystemBX|Must|xUnit[A-Za-z]*)"'
 --include=*.props --include=*.csproj` over its main checkout. Not `Directory.Packages.props` alone: some fprojs, such
 as Compze.DependencyInjection, set versions elsewhere.
 
@@ -45,6 +45,11 @@ as Compze.DependencyInjection, set versions elsewhere.
 - **Mavalonia**, mavalonia-head (aigent:aefb50634e4b41539d2fd5657464e4ab): Must and xUnitBDD, at old versions, 0.9.2-alpha and
   0.8.0-beta (read 2026-12-24).
 - **ClaudeSymbolLinker**, no head that I know of: Must and xUnitBDD, at old versions (read 2026-12-24).
+
+**Contracts below means Compze.Contracts,** which became Compze.Internals.Contracts 0.9.0 on 2026-12-24 (Magnus's go). The two load
+side by side, so each fproj moves on its own. That day I gave the steps to the heads of all that use it: Compze, Threading,
+DependencyInjection, TypeIdentifiers, Infrastructure, Cloyt, Deskmancer, JAStudio and Kymo. Until Threading has moved, it still
+brings the old package to its consumers.
 
 Only Cloyt (hundreds of files), Deskmancer and Royder use xUnitBDD's `ISharesOneScenario` (searched 2026-12-24).
 
