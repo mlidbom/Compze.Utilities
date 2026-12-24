@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 using AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
-using Exceptions_AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
 
 #pragma warning disable CA1052 // BDD-style nested specification classes cannot be static
 
@@ -18,16 +17,16 @@ public static class _assert_method
 
       [XF] public void throws_AssertionFailedException_when_the_predicate_fails() =>
          Invoking(() => (-1)._assert(x => x > 0))
-            .Must().Throw<Exceptions_AssertionFailedException>();
+            .Must().Throw<AssertionFailedException>();
 
       [XF] public void the_exception_message_contains_the_predicate_source_expression() =>
          Invoking(() => (-1)._assert(x => x > 0))
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain("x => x > 0");
 
       [XF] public void the_exception_message_contains_the_asserted_value() =>
          Invoking(() => (-1)._assert(x => x > 0))
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain("-1");
    }
 
@@ -38,7 +37,7 @@ public static class _assert_method
 
       [XF] public void throws_with_the_factory_produced_message_when_the_predicate_fails() =>
          Invoking(() => (-1)._assert(x => x > 0, x => $"Expected positive but got {x}"))
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain("Expected positive but got -1");
    }
 

@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 using AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
-using Exceptions_AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
 
 #pragma warning disable CA1052
 
@@ -16,11 +15,11 @@ public class NotNull_method
    public class called_on_null_value : NotNull_method
    {
       [XF] public void throws_AssertionFailedException() =>
-         Invoking(() => NullString._assert().NotNull()).Must().Throw<Exceptions_AssertionFailedException>();
+         Invoking(() => NullString._assert().NotNull()).Must().Throw<AssertionFailedException>();
 
       [XF] public void exception_message_contains_the_value_expression() =>
          Invoking(() => NullString._assert().NotNull())
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain(nameof(NullString));
    }
 

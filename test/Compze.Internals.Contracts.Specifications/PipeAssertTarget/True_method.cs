@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 using AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
-using Exceptions_AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
 
 #pragma warning disable CA1052
 
@@ -16,11 +15,11 @@ public class True_method
    public class called_on_a_false_value : True_method
    {
       [XF] public void throws_AssertionFailedException() =>
-         Invoking(() => FalseCondition._assert().True()).Must().Throw<Exceptions_AssertionFailedException>();
+         Invoking(() => FalseCondition._assert().True()).Must().Throw<AssertionFailedException>();
 
       [XF] public void exception_message_contains_the_value_expression() =>
          Invoking(() => FalseCondition._assert().True())
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain(nameof(FalseCondition));
    }
 

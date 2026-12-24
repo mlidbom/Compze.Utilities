@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 using AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
-using Exceptions_AssertionFailedException = Compze.Internals.Contracts.Exceptions.AssertionFailedException;
 
 // ReSharper disable PreferConcreteValueOverDefault
 
@@ -18,11 +17,11 @@ public class NotDefault_method
    public class called_on_default_value : NotDefault_method
    {
       [XF] public void throws_AssertionFailedException() =>
-         Invoking(() => DefaultGuid._assert().NotDefault()).Must().Throw<Exceptions_AssertionFailedException>();
+         Invoking(() => DefaultGuid._assert().NotDefault()).Must().Throw<AssertionFailedException>();
 
       [XF] public void exception_message_contains_the_value_expression() =>
          Invoking(() => DefaultGuid._assert().NotDefault())
-            .Must().Throw<Exceptions_AssertionFailedException>()
+            .Must().Throw<AssertionFailedException>()
             .Which.Message.Must().Contain(nameof(DefaultGuid));
    }
 
