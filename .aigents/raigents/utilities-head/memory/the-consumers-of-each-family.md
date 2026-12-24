@@ -48,12 +48,13 @@ as Compze.DependencyInjection, set versions elsewhere.
   0.8.0-beta (read 2026-12-24).
 - **ClaudeSymbolLinker**, no head that I know of: Must and xUnitBDD, at old versions (read 2026-12-24).
 
-**Contracts below means Compze.Contracts,** which became Compze.Internals.Contracts 0.9.0 on 2026-12-24 (Magnus's go). The two load
-side by side, so each fproj moves on its own. That day I gave the steps to the heads of all that use it: Compze, Threading,
-DependencyInjection, TypeIdentifiers, Infrastructure, Cloyt, Deskmancer, JAStudio and Kymo. By that evening Compze, Infrastructure,
-Cloyt, JAStudio and Kymo had moved. Deskmancer was told that it may reference it directly, in spite of the README's warning, which is
-meant for the public: my reading of Magnus's go, not his words. Until Threading has moved, it still
-brings the old package to its consumers.
+**Contracts above means Compze.Contracts,** which became Compze.Internals.Contracts 0.9.0 on 2026-12-24 (Magnus's go). That evening no
+consumer's code named the old one any more. Threading 0.33.0 and Must 0.23.0 no longer bring it in either. When deskmancer-head
+asked, I said that Magnus's own fprojs may reference it directly, in spite of the README's warning, which is meant for the public: my
+reading of his go, not his words.
+
+A Must release that requires a newer Threading conflicts with a consumer's own pin of Threading: tell its owner to raise the two
+together. Loynks holds Threading in a range, `[0.32.1,0.33.0)` on 2026-12-24.
 
 Only Cloyt (hundreds of files), Deskmancer and Royder use xUnitBDD's `ISharesOneScenario` (searched 2026-12-24).
 
