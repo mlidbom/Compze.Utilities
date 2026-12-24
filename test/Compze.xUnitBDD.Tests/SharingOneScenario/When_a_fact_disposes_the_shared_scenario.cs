@@ -28,7 +28,7 @@ public class When_a_fact_disposes_the_shared_scenario : ISharesOneScenario
    }
 
    [XF] public async Task its_part_is_disposed_then_and_not_again_as_the_class_finishes() =>
-      (await _run).Recorded.Take(3).Must().SequenceEqual(["the part built", "the part disposed", "the scenario is disposed"]);
+      (await _run).Recorded.Where(it => !SaysThatTheScenarioHasEnded(it)).Must().SequenceEqual(["the part built", "the part disposed", "the scenario is disposed"]);
 
    [XF] public async Task each_call_of_BuildOnce_after_that_fails_saying_that_the_scenario_has_ended() =>
       (await _run).Recorded.Where(SaysThatTheScenarioHasEnded).Must().HaveCount(2);

@@ -1,8 +1,8 @@
 namespace Compze.xUnitBDD._private;
 
 /// <summary>
-/// The calls that use a <see cref="SharedScenario"/> now. <see cref="EndAsync"/> waits for them, and once it has completed no<br/>
-/// call can start: then nothing uses the scenario, and nothing will.
+/// The calls that use a <see cref="SharedResource{TResource}"/> now. <see cref="EndAsync"/> waits for them, and once it has<br/>
+/// completed no call can start: then nothing uses the resource, and nothing will.
 /// </summary>
 sealed class CallsInProgress
 {

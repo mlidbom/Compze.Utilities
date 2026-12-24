@@ -18,9 +18,7 @@ namespace Compze.xUnitBDD;
 /// </remarks>
 public sealed class SharedScenario : IAsyncDisposable
 {
-   readonly CallsInProgress _callsInProgress = new();
-   /// <summary>Null once the scenario has ended, which <see cref="_callsInProgress"/> tells: no call that has started finds it null.</summary>
-   ScenarioParts? _parts = new();
+   readonly SharedResource<ScenarioParts> _parts = new(new ScenarioParts());
    bool _isDisposed;
 
    /// <summary>For xUnit, which makes one for each class that implements <see cref="ISharesOneScenario"/>, as the class starts.</summary>
@@ -31,22 +29,16 @@ public sealed class SharedScenario : IAsyncDisposable
    /// of all the parts.
    /// </summary>
    /// <remarks>
-   /// A part that is still being built is disposed with the others: this waits until it is built.<br/>
+   /// A part that is still being built is disposed with the others: this waits until it is built. So a build that never<br/>
+   /// finishes, or that waits for another part to be disposed, keeps the class from finishing.<br/>
    /// Each part is disposed even when one disposed before it fails: then this throws, once all the parts are disposed.
    /// </remarks>
    public async ValueTask DisposeAsync()
    {
       if(Interlocked.Exchange(ref _isDisposed, true)) return;
 
-      await _callsInProgress.EndAsync().ConfigureAwait(false);
-      await LetGoOfTheParts().DisposeAsync().ConfigureAwait(false);
-
-      ScenarioParts LetGoOfTheParts()
-      {
-         var parts = _parts!;
-         _parts = null;
-         return parts;
-      }
+      var parts = await _parts.EndAsync().ConfigureAwait(false);
+      await parts.DisposeAsync().ConfigureAwait(false);
    }
 
    /// <summary>The scenario of the class whose fact runs now, which xUnit made as the class started, as its fixture.</summary>
@@ -67,18 +59,8 @@ public sealed class SharedScenario : IAsyncDisposable
    /// The part that <paramref name="build"/> builds at <paramref name="whereItIsBuilt"/>, under the combination the fact that runs<br/>
    /// now runs under, if any: built by the first call, and the same for each call after it under that combination.
    /// </summary>
-   internal TPart Part<TPart>(PlaceInTheCode whereItIsBuilt, Func<TPart> build, string caller)
-   {
-      if(!_callsInProgress.TryStart()) throw CreateScenarioHasEndedException(caller);
-      try
-      {
-         return _parts!.GetOrBuild(whereItIsBuilt, build);
-      }
-      finally
-      {
-         _callsInProgress.Finish();
-      }
-   }
+   internal TPart Part<TPart>(PlaceInTheCode whereItIsBuilt, Func<TPart> build, string caller) =>
+      _parts.TryUse(it => it.GetOrBuild(whereItIsBuilt, build), out var part) ? part : throw CreateScenarioHasEndedException(caller);
 
    static InvalidOperationException CreateScenarioHasEndedException(string caller, Exception? innerException = null) =>
       new($"{DescribeCall(caller)} after its scenario has ended. xUnit ends the scenario as the class finishes: what the class started and that outlives it, " +

@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   that was already disposed.
 - **A part that is still being built as the class finishes is disposed with the others:** the class waits until it is built.
   Before, nothing disposed it.
+  - **What a consumer could notice:** a build that never finishes, started by a task that no fact waits for, now keeps the
+    class from finishing. Before, the class finished without it.
 - Requires exactly Compze.xUnit 0.18.1-beta (was 0.18.0-beta).
 
 ## 0.18.0-beta
