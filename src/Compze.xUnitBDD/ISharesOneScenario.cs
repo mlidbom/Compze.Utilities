@@ -36,7 +36,8 @@ public interface ISharesOneScenario : IClassFixture<SharedScenario>
    /// </summary>
    /// <remarks>
    /// As with <see cref="BuildOnce{TPart}"/>, the caller's <paramref name="file"/> and <paramref name="line"/> and the method<br/>
-   /// of <paramref name="action"/> identify the step. A wrapper should forward its caller's file and line.
+   /// of <paramref name="action"/> identify the step. A wrapper should forward its caller's file and line.<br/>
+   /// Once the scenario has ended, a call fails, saying so, without running <paramref name="action"/>.
    /// </remarks>
    static void RunOnce(Action action, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
    {
@@ -60,7 +61,8 @@ public interface ISharesOneScenario : IClassFixture<SharedScenario>
    /// When the class's facts run in parallel, one of them builds the part, and the others wait for it.<br/>
    /// A part that is disposable is disposed as the scenario ends: see <see cref="SharedScenario"/>. A part that is a task,<br/>
    /// such as one an async lambda builds, is awaited by the facts that look at it: as the scenario ends, what it completed<br/>
-   /// with is disposed, if that is disposable, once it has completed.
+   /// with is disposed, if that is disposable, once it has completed.<br/>
+   /// Once the scenario has ended, a call fails, saying so: it neither builds a part nor returns one built before.
    /// </remarks>
    static TPart BuildOnce<TPart>(Func<TPart> build, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
    {
@@ -69,5 +71,5 @@ public interface ISharesOneScenario : IClassFixture<SharedScenario>
    }
 
    private static TPart GetOrBuildPart<TPart>(Delegate callback, string file, int line, Func<TPart> build, [CallerMemberName] string caller = "") =>
-      SharedScenario.OfTheClassThatRunsNow(caller).Part(new PlaceInTheCode(file, line, callback.Method), build);
+      SharedScenario.OfTheClassThatRunsNow(caller).Part(new PlaceInTheCode(file, line, callback.Method), build, caller);
 }

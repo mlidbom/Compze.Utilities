@@ -13,7 +13,8 @@ static class ITestContextBX
       /// </summary>
       /// <remarks>
       /// xUnit hands out a fixture it has already made at once, though its lookup is asynchronous. This fails, saying so, should<br/>
-      /// a later xUnit not, rather than wait for it.
+      /// a later xUnit not, rather than wait for it.<br/>
+      /// Throws <see cref="ObjectDisposedException"/> once xUnit has begun to dispose the fixtures of the class, as the class finishes.
       /// </remarks>
       internal TFixture? FixtureOfTheClass<TFixture>() where TFixture : class
       {

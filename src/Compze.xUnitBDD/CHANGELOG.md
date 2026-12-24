@@ -4,6 +4,21 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.18.1-beta
+
+- **Fixed a memory leak: a scenario that has ended no longer keeps its parts in memory.** `xUnitBDD.SharedScenario` still
+  referenced every part of the scenario after it had disposed them. When something that the class started outlived the class,
+  such as a timer, a thread or a pooled database connection, it kept the `ExecutionContext` it was started in, which leads to
+  xUnit's `TestContext`, to the class's `xUnitBDD.SharedScenario`, and so to every part. Now the scenario lets go of all its
+  parts as it ends, also when disposing one of them fails. When nothing outlived the class, nothing leaked.
+- **A call of `ISharesOneScenario.BuildOnce` or `ISharesOneScenario.RunOnce` after the scenario has ended fails with an
+  `InvalidOperationException` that says so,** and builds and runs nothing. Before, it failed with an `ObjectDisposedException`
+  about xUnit's `FixtureMappingManager`, or, if code had disposed the `xUnitBDD.SharedScenario` itself, could return a part
+  that was already disposed.
+- **A part that is still being built as the class finishes is disposed with the others:** the class waits until it is built.
+  Before, nothing disposed it.
+- Requires exactly Compze.xUnit 0.18.1-beta (was 0.18.0-beta).
+
 ## 0.18.0-beta
 
 - **Breaking** — The class fixture `xUnitBDD.ScenarioOfTheClass` is now `xUnitBDD.SharedScenario`.
