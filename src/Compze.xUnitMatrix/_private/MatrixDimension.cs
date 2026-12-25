@@ -4,9 +4,10 @@ namespace Compze.xUnitMatrix._private;
 /// One dimension of a test matrix: an enum type whose members are the dimension's values, such as a persistence layer enum
 /// whose members are the persistence layers a test runs against.
 ///</summary>
-//refactor: make this a class. Our C# rule forbids records. MatrixDimensions.Equals compares these by value, so implement IEquatable<MatrixDimension>.
 sealed record MatrixDimension(Type EnumType)
 {
+   //refactor: make this a class. Our C# rule forbids records. MatrixDimensions.Equals compares these by value, so implement IEquatable<MatrixDimension>.
+
    /// <summary>Every value of the dimension, in the order the enum declares them.</summary>
    public IReadOnlyList<Enum> AllValues => Enum.GetValues(EnumType).Cast<Enum>().ToList();
 
