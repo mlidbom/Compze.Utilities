@@ -7,7 +7,6 @@ namespace Compze.SystemBX;
 /// <see cref="CultureInfo.InvariantCulture">invariant culture</see>, such as <c>TimeOnly.ParseExactInvariant(text, "h:mm tt")</c>.</summary>
 public static class TimeOnlyBX
 {
-   //review-naming: TimeOnlyBX, chosen without asking (2026-12-11), as the conveniences on a BCL type are <the type>BX: TimeOnly here.
    extension(TimeOnly)
    {
       ///<summary>The time of day <paramref name="text"/> holds, written in exactly <paramref name="format"/>, read by the rules of the<br/>

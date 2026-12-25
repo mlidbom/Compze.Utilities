@@ -10,7 +10,6 @@ namespace Compze.SystemBX.CollectionsBX.GenericBX;
 /// The list already declares this converter. It is public so a source-generated <see cref="JsonSerializerContext"/> can create it.</summary>
 public sealed class ImmutableValueEqualityListJsonConverter : JsonConverterFactory
 {
-   //review-naming: Does ImmutableValueEqualityListJsonConverter read as clearly as JsonStringEnumConverter for a factory?
    static readonly MethodInfo CreateForItemsOfType =
       typeof(ImmutableValueEqualityListJsonConverter).GetMethod(nameof(ForItemsOfType), BindingFlags.Static | BindingFlags.NonPublic)!;
 

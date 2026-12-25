@@ -9,7 +9,6 @@ namespace Compze.SystemBX;
 /// and converting a date and time to UTC only when it says whether it is local or UTC: <c>written.ToUniversalTimeRequiringKind()</c>.</summary>
 public static class DateTimeBX
 {
-   //review-naming: DateTimeBX, chosen without asking (2026-12-11), as the conveniences on a BCL type are <the type>BX: DateTime here.
    extension(DateTime)
    {
       ///<summary>The date and time <paramref name="text"/> holds, written in exactly <paramref name="format"/>, read by the rules of the<br/>

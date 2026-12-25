@@ -24,8 +24,6 @@ public static partial class ConditionAssertions
       /// <paramref name="condition"/> asserted: sets <paramref name="shouldAppend"/> to format the message only if the condition is false.</summary>
       public AssertInterpolatedStringHandler(int literalLength, int formattedCount, bool condition, out bool shouldAppend)
       {
-         //review-naming: AssertInterpolatedStringHandler, chosen without asking (2026-12-11): named as the BCL's
-         //   Debug.AssertInterpolatedStringHandler, which does the same for Debug.Assert.
          shouldAppend = !condition;
          _message = condition ? null : new StringBuilder(literalLength + formattedCount * EstimatedLengthOfAFormattedValue);
       }

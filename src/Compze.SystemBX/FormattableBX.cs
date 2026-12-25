@@ -17,7 +17,6 @@ public static class FormattableBX
       /// <see cref="int"/>, isn't boxed.</remarks>
       public string ToStringInvariant(string? format = null)
       {
-         //review-naming: FormattableBX, chosen without asking (2026-12-10), as the conveniences on a BCL type are <the type>BX: IFormattable here.
          return @this.ToString(format, CultureInfo.InvariantCulture);
       }
    }

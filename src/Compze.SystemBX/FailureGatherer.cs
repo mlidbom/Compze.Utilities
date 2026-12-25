@@ -22,9 +22,6 @@ namespace Compze.SystemBX;
 ///</remarks>
 public sealed class FailureGatherer
 {
-   //review-naming: FailureGatherer, with its members RunEach, RunEachAsync, Run, RunAsync, Add, Count and ThrowIfAny, and the parameter
-   //   messageIfSeveral: chosen without asking (2026-12-10).
-
    readonly List<Exception> _failures = [];
 
    ///<summary>Runs each of <paramref name="steps"/>, in order, each whatever the steps before it threw, then throws their failures, if any:<br/>

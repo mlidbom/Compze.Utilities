@@ -15,8 +15,6 @@ public static partial class StringBX
    /// only the string it returns, and takes a <c>+</c> of several interpolated strings as one.</remarks>
    public static string Invariant(ref InvariantCultureInterpolatedStringHandler text)
    {
-      //review-naming: Invariant and InCurrentCulture, the snames of Magnus's go on the wish (2026-12-10), on StringBX rather than a class
-      //   of their own, as they make strings: called as Invariant($"…") with using static Compze.SystemBX.StringBX.
       return text.ToStringAndClear();
    }
 

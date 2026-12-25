@@ -29,7 +29,6 @@ public static class DictionaryBX
    public static TValue GetOrAddNewValue<TKey, TValue>(this IDictionary<TKey, TValue> me, TKey key) where TValue : new()
                                                                                                where TKey : notnull
    {
-      //review-naming: GetOrAddNewValue, was GetOrAddDefault, which read as adding default(TValue), a null for a class (2026-12-10).
       Argument.NotNull2(me, key);
       //Not GetOrAdd with a lambda: the lambda costs enough to matter in tight loops.
       if(me.TryGetValue(key, out var value))

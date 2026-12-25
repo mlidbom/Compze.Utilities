@@ -7,7 +7,6 @@ namespace Compze.SystemBX;
 /// <see cref="CultureInfo.InvariantCulture">invariant culture</see>, such as <c>DateOnly.ParseExactInvariant(text, "dd MMM yyyy")</c>.</summary>
 public static class DateOnlyBX
 {
-   //review-naming: DateOnlyBX, chosen without asking (2026-12-11), as the conveniences on a BCL type are <the type>BX: DateOnly here.
    extension(DateOnly)
    {
       ///<summary>The date <paramref name="text"/> holds, written in exactly <paramref name="format"/>, read by the rules of the<br/>

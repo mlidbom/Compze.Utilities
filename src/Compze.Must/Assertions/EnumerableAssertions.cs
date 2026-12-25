@@ -83,8 +83,6 @@ public static class EnumerableAssertions
    /// </remarks>
    public static IAssertionContext<IEnumerable<TElement>> ContainExactlyInAnyOrder<TElement>(this IAssertionContext<IEnumerable<TElement>?> context, IEnumerable<TElement> expected, [CallerArgumentExpression(nameof(expected))] string expectedExpression = null!)
    {
-      //review-naming: ContainExactlyInAnyOrder, after AssertJ's containsExactlyInAnyOrder, with Must's Contain. JAStudio suggested
-      //   HoldExactlyInAnyOrder. (Claude, 2026-12-09)
       Argument.NotNull(expected, expectedExpression);
       var subject = context.WithItsSubjectMaterialized();
       var expectedElements = expected.Materialized();

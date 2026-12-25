@@ -24,7 +24,6 @@ public static class ParsableBX
          //review: the CA1000 suppressions on both ParseInvariant and both TryParseInvariant, proposed to Magnus on topic 6798fa8abbe54a16b672761e7760477a
          //   (2026-12-10): the analyzer takes the extension block for a generic type. Without them, a static ParseInvariant or TryParseInvariant
          //   for every IParsable<T> or INumberBase<T> can't be written warning-free.
-         //review-naming: ParsableBX, chosen without asking (2026-12-10), as the conveniences on a BCL type are <the type>BX: IParsable<T> here.
          return T.Parse(text, CultureInfo.InvariantCulture);
       }
 

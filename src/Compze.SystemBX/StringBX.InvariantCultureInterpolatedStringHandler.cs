@@ -20,8 +20,6 @@ public static partial class StringBX
       ///<summary>Called by the compiler, with the length of the literal text and the count of values in the interpolated string.</summary>
       public InvariantCultureInterpolatedStringHandler(int literalLength, int formattedCount)
       {
-         //review-naming: InvariantCultureInterpolatedStringHandler, chosen without asking (2026-12-10): one handler for Invariant,
-         //   AppendInvariant and AppendLineInvariant, named as the BCL's DefaultInterpolatedStringHandler is.
          _text = new DefaultInterpolatedStringHandler(literalLength, formattedCount, CultureInfo.InvariantCulture);
       }
 

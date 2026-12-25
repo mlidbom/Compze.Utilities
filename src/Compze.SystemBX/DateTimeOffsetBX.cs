@@ -7,7 +7,6 @@ namespace Compze.SystemBX;
 /// <see cref="CultureInfo.InvariantCulture">invariant culture</see>, such as <c>DateTimeOffset.ParseExactInvariant(text, "dd MMM yyyy HH:mm zzz")</c>.</summary>
 public static class DateTimeOffsetBX
 {
-   //review-naming: DateTimeOffsetBX, chosen without asking (2026-12-11), as the conveniences on a BCL type are <the type>BX: DateTimeOffset here.
    extension(DateTimeOffset)
    {
       ///<summary>The date and time with its offset from UTC that <paramref name="text"/> holds, written in exactly <paramref name="format"/>,<br/>

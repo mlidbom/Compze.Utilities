@@ -14,8 +14,6 @@ public static partial class StringBX
       /// A call of this method says that the lower case is the form wanted, with no suppression of the rule at the call.</remarks>
       public string ToLowerInvariantIntentional()
       {
-         //review-naming: ToLowerInvariantIntentional, compze-owner-rep's choice: "Invariant" keeps the call saying which culture, as ToLowerInvariant does.
-         //   jastudio-owner-rep suggested ToLowerCaseForm, "the lower-case form of this text".
 #pragma warning disable CA1308 // Normalize strings to uppercase: this method exists for the callers that want lower case as the written form, not to compare.
          return @this.ToLowerInvariant();
 #pragma warning restore CA1308
