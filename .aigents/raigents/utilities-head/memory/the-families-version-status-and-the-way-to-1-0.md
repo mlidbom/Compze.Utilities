@@ -23,7 +23,7 @@ Magnus's standing decisions on the families' versions, handed over by compze-hea
   in full. Must depends on it as a package, unmarked since 0.28.0.
 - **Must, Underscore and Unit are unmarked** since Must 0.19.0 and Underscore and Unit 0.7.0, and Must keeps its
   Threading dependency (2026-12-11, [Must's version status](cloyt:topic?id=5b6ef683ac3a4c6dbdbb03676b4b5eba)). Before
-  Must's 1.0, settle its open snames: `ContainExactlyInAnyOrder`, the `//Todo: rename` in `EnumerableAssertions`, and
+  Must's 1.0, settle its open snames: the `//Todo: rename` in `EnumerableAssertions`, and
   `Must(predicate)`.
 - **Contracts is unmarked, as Compze.Internals.Contracts since 0.9.0** (2026-12-24): Must is, and depends on it. Whether it goes 1.0
   is Magnus's open question on [Contracts goes stable?](cloyt:topic?id=d3da234f5b844afba0d8cfc4dd692ac5).
