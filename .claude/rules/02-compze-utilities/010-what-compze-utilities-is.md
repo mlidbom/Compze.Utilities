@@ -20,7 +20,7 @@ own version and cadence. `ReleaseFamilies.props` says which packages each holds,
 - **Compze.SystemBX:** a bux, small conveniences over the BCL, with an API kept stable, such as `StartsWithOrdinal`,
   `5.Seconds()` and `FailureGatherer`. It depends on Compze.Internals.Contracts alone, so that every library may
   use it.
-  Compze.Internals.SystemBX, in Compze, is Compze's own kitchen sink beside it.
+  Compze.Internals.SystemBX, in Compze.Infrastructure since 2026-12-24, is Compze's own catch-all beside it.
 - **Compze.Must:** assertions whose failure messages do the debugging for you. It references Compze.Threading as a
   package.
 - **Compze.xUnit:** Compze.xUnit, the shared xUnit v3 extensibility base; Compze.xUnitBDD, BDD-style specifications;

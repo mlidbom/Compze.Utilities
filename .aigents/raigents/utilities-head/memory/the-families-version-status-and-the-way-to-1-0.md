@@ -28,7 +28,7 @@ Magnus's standing decisions on the families' versions, handed over by compze-hea
 - **Contracts is unmarked, as Compze.Internals.Contracts since 0.9.0** (2026-12-24): Must is, and depends on it. Whether it goes 1.0
   is Magnus's open question on [Contracts goes stable?](cloyt:topic?id=d3da234f5b844afba0d8cfc4dd692ac5).
 - **SystemBX holds only what is stable, designed for every consumer, and better than the BCL;**
-  Compze.Internals.SystemBX stays in Compze as its kitchen sink (2026-12-10,
+  Compze.Internals.SystemBX, in Compze.Infrastructure since 2026-12-24, is Compze's catch-all (2026-12-10,
   [Split SystemCE: a stable Compze.SystemCE in Compze.Utilities](cloyt:topic?id=088d0298ff9c4bf8853aa10467c27cac); the
   rename to BX came 2026-12-14).
 
