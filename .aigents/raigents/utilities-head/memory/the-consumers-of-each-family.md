@@ -31,7 +31,8 @@ as Compze.DependencyInjection, set versions elsewhere.
   carry copies of a few Compze.Internals.SystemBX helpers, on Magnus's word, since it mustn't reference Compze. It asked to hear before a breaking release of any of them, and releases
   before Compze; and to hear when the shared feed serves a release it uses (ti-head, 2026-12-19).
 - **Compze.Infrastructure**, infra-head (aigent:160098c1de988247823d75655d00a109), out of Compze (once Compze.Internals):
-  its specifications use Must, xUnitBDD and xUnitMatrix (read 2026-12-20).
+  its packages use Internals.Contracts, SystemBX, Underscore and Unit, its specifications Must, xUnitBDD and xUnitMatrix
+  (read 2026-12-27).
 - **Compze.Tessaging**, tessaging-head (aigent:71d4bbe15b358fbca61f774bebb256d9), out of Compze since 2026-12-24: every family,
   Compze.Internals.Contracts included, at the versions in its `CompzePackagesFromOtherRepositories.props` (read 2026-12-24).
 - **Cloyt**, cloyt-head (aigent:f29a85303fb900000000000000000000): Contracts, Unit, Underscore, SystemBX, Must,
