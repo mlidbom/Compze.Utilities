@@ -1,10 +1,12 @@
+using Compze.CodePolicies.Analyzers._private.MicrosoftBX.CodeAnalysisBX;
 using Microsoft.CodeAnalysis;
 
 namespace Compze.CodePolicies.Analyzers.NamespaceVisibility._private;
 
-static class NamespaceSymbolBX
+///<summary>What the sections of a namespace say about who may use its types.</summary>
+static class NamespaceVisibilityExtensions
 {
-   internal const string PrivateSection = "_private";
+   const string PrivateSection = "_private";
    const string InternalSection = "_internal";
 
    extension(INamespaceSymbol @this)
@@ -14,18 +16,11 @@ static class NamespaceSymbolBX
 
       ///<summary>Whether the namespace says that only its own assembly may use its types.</summary>
       internal bool IsPrivate => @this.Sections.Contains(PrivateSection);
+   }
 
-      ///<summary>Whether the namespace is <c>System</c> or below it.</summary>
-      internal bool IsSystem => @this.Sections.LastOrDefault() == nameof(System);
-
-      ///<summary>The names in the namespace's full name, the innermost first.</summary>
-      IEnumerable<string> Sections
-      {
-         get
-         {
-            for(var current = @this; !current.IsGlobalNamespace; current = current.ContainingNamespace)
-               yield return current.Name;
-         }
-      }
+   extension(IAssemblySymbol @this)
+   {
+      ///<summary>Whether the assembly has a namespace with a <c>_private</c> section.</summary>
+      internal bool HasPrivateNamespace => @this.NamespaceNames.Contains(PrivateSection);
    }
 }

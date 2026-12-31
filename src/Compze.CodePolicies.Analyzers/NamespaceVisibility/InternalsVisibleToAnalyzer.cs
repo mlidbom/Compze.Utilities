@@ -25,19 +25,24 @@ public sealed class InternalsVisibleToAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(new AnalyzedCsproj(start.Compilation, start.Options) is not { IsTestCode: true, IsTestCodeOfInternals: false }) return;
+         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsOrdinaryTestCode) return;
 
-         var files = new ConcurrentBag<SyntaxTree>();
-         start.RegisterSyntaxTreeAction(file => files.Add(file.Tree));
-         start.RegisterCompilationEndAction(end => ReportGrants(end, files));
+         var handwrittenFiles = new ConcurrentBag<SyntaxTree>();
+         start.RegisterSyntaxTreeAction(file => handwrittenFiles.Add(file.Tree)); //Roslyn passes it no generated files, unlike Compilation.SyntaxTrees
+         start.RegisterCompilationEndAction(end => ReportGrants(end, FindStartOfFirstFile(handwrittenFiles)));
       });
    }
 
-   static void ReportGrants(CompilationAnalysisContext context, IEnumerable<SyntaxTree> files)
+   static Location? FindStartOfFirstFile(IEnumerable<SyntaxTree> files) =>
+      files.OrderBy(it => it.FilePath, StringComparer.Ordinal).Select(it => Location.Create(it, new TextSpan(0, 0))).FirstOrDefault();
+
+   static void ReportGrants(CompilationAnalysisContext context, Location? location)
    {
-      var testCode = context.Compilation.Assembly;
-      var location = files.OrderBy(it => it.FilePath, StringComparer.Ordinal).Select(it => Location.Create(it, new TextSpan(0, 0))).FirstOrDefault();
-      foreach(var grantor in context.Compilation.SourceModule.ReferencedAssemblySymbols.Where(it => it.GivesAccessTo(testCode)))
-         context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.InternalsVisibleToOrdinaryTestCode, location, grantor.Name, testCode.Name));
+      foreach(var grantor in FindGrantors(context.Compilation))
+         context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.InternalsVisibleToOrdinaryTestCode, location, grantor.Name, context.Compilation.Assembly.Name));
    }
+
+   ///<summary>The assemblies that grant their internals to the one that <paramref name="compilation"/> compiles.</summary>
+   static IEnumerable<IAssemblySymbol> FindGrantors(Compilation compilation) =>
+      compilation.SourceModule.ReferencedAssemblySymbols.Where(it => it.GivesAccessTo(compilation.Assembly));
 }

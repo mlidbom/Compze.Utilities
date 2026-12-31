@@ -2,7 +2,7 @@ namespace Compze.CodePolicies.Analyzers.Specifications.NamespaceVisibility;
 
 public static class An_assembly_that_grants_its_internals
 {
-   static AdoptersCsproj CreateGrantee(string name, IReadOnlyDictionary<string, string> properties) =>
+   static InMemoryCsproj CreateGrantee(string name, IReadOnlyDictionary<string, string> properties) =>
       new(name)
       {
          Files = new Dictionary<string, string>
@@ -12,7 +12,7 @@ public static class An_assembly_that_grants_its_internals
                     ["A.g.cs"] = "namespace Acme.Billing.Tests { public class Generated; }"
                  },
          Properties = properties,
-         References = [new AdoptersCsproj("Acme.Billing") { Code = $"[assembly: System.Runtime.CompilerServices.InternalsVisibleTo(\"{name}\")]" }]
+         References = [new InMemoryCsproj("Acme.Billing") { Code = $"[assembly: System.Runtime.CompilerServices.InternalsVisibleTo(\"{name}\")]" }]
       };
 
    public class to_test_code_whose_name_does_not_say_that_it_tests_internals

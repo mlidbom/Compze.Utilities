@@ -1,8 +1,7 @@
 using System.Collections.Immutable;
+using Compze.CodePolicies.Analyzers._private.MicrosoftBX.CodeAnalysisBX;
 using Compze.CodePolicies.Analyzers.NamespaceVisibility._private;
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace Compze.CodePolicies.Analyzers.NamespaceVisibility;
@@ -32,32 +31,28 @@ public sealed class TypePlacementAnalyzer : DiagnosticAnalyzer
    static void AnalyzeType(SymbolAnalysisContext context)
    {
       var type = (INamedTypeSymbol)context.Symbol;
-      if(type.ContainingType is not null) return;
+      if(type.IsNested) return;
 
-      if(IsPublic(type) && type.ContainingNamespace.IsNonPublic)
+      if(IsPublicInNonPublicNamespace())
          ReportPublicTypeInNonPublicNamespace(context, type);
-      else if(!IsPublic(type) && !type.ContainingNamespace.IsNonPublic && CanMove(type))
+      else if(IsInternalInPublicNamespace() && CanMove(type))
          ReportInternalTypeInPublicNamespace(context, type);
-   }
 
-   static bool IsPublic(INamedTypeSymbol type) => type.DeclaredAccessibility == Accessibility.Public;
+      bool IsPublicInNonPublicNamespace() => type.IsPublic && type.ContainingNamespace.IsNonPublic;
+      bool IsInternalInPublicNamespace() => !type.IsPublic && !type.ContainingNamespace.IsNonPublic;
+   }
 
    ///<summary>Whether <paramref name="type"/> could be in another namespace. The compiler finds a polyfill of one of its own types only in<br/>
    /// that type's namespace, below <c>System</c>, and declares the class of top-level statements in the global namespace.</summary>
-   static bool CanMove(INamedTypeSymbol type) => !type.ContainingNamespace.IsSystem && !HasTopLevelStatements(type);
-
-   static bool HasTopLevelStatements(INamedTypeSymbol type) => !type.GetMembers(WellKnownMemberNames.TopLevelStatementsEntryPointMethodName).IsEmpty;
+   static bool CanMove(INamedTypeSymbol type) => !type.ContainingNamespace.IsSystem && !type.HasTopLevelStatements;
 
    ///<summary>Reports <paramref name="type"/> where its code says <c>public</c>. A part of a partial type that doesn't say it, such as the<br/>
    /// code beside a Razor component, is public only through generated code, which can't be changed.</summary>
    static void ReportPublicTypeInNonPublicNamespace(SymbolAnalysisContext context, INamedTypeSymbol type)
    {
-      foreach(var declaration in type.Locations.Where(it => IsDeclaredPublicAt(it, context.CancellationToken)))
+      foreach(var declaration in type.GetPublicDeclarations(context.CancellationToken))
          context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.PublicTypeInNonPublicNamespace, declaration, type, type.ContainingNamespace));
    }
-
-   static bool IsDeclaredPublicAt(Location location, CancellationToken cancellationToken) =>
-      location.SourceTree?.GetRoot(cancellationToken).FindNode(location.SourceSpan) is MemberDeclarationSyntax declaration && declaration.Modifiers.Any(SyntaxKind.PublicKeyword);
 
    static void ReportInternalTypeInPublicNamespace(SymbolAnalysisContext context, INamedTypeSymbol type)
    {

@@ -5,7 +5,7 @@ namespace Compze.CodePolicies.Analyzers.Specifications.NamespaceVisibility;
 public static class An_internal_type
 {
    static async Task<IReadOnlyList<string>> GetWarningsAsync(string code, OutputKind outputKind = OutputKind.DynamicallyLinkedLibrary) =>
-      await new AdoptersCsproj("Acme.Billing") { Code = code, OutputKind = outputKind }.GetWarningsAsync();
+      await new InMemoryCsproj("Acme.Billing") { Code = code, OutputKind = outputKind }.GetWarningsAsync();
 
    public class in_a_namespace_without_an__internal_or__private_section
    {
@@ -13,7 +13,7 @@ public static class An_internal_type
          (await GetWarningsAsync("namespace Acme.Billing; class Invoice;")).Must().SequenceEqual(["CompzeCodePolicies0002 at Invoice"]);
 
       [XF] public async Task gives_a_warning_that_names_the_type() =>
-         (await new AdoptersCsproj("Acme.Billing") { Code = "namespace Acme.Billing; class Invoice;" }.GetWarningMessagesAsync())
+         (await new InMemoryCsproj("Acme.Billing") { Code = "namespace Acme.Billing; class Invoice;" }.GetWarningMessagesAsync())
         .Single().Must().Contain("'Acme.Billing.Invoice' is internal, but its namespace doesn't say so");
 
       [XF] public async Task gives_a_warning_whatever_kind_of_type_it_is() =>
@@ -42,7 +42,7 @@ public static class An_internal_type
         .Must().SequenceEqual(["CompzeCodePolicies0002 at Program"]);
 
       [XF] public async Task gives_no_warning_in_test_code() =>
-         (await new AdoptersCsproj("Acme.Billing.Tests") { Code = "namespace Acme.Billing.Tests; class Invoice;", Properties = TestCodeProperties.TestProject }.GetWarningsAsync())
+         (await new InMemoryCsproj("Acme.Billing.Tests") { Code = "namespace Acme.Billing.Tests; class Invoice;", Properties = TestCodeProperties.TestProject }.GetWarningsAsync())
         .Must().BeEmpty();
    }
 

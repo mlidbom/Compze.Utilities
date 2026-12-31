@@ -24,27 +24,33 @@ public sealed class PrivateTypeUsageAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsTestCodeOfInternals && ReferencesAnAssemblyWithAPrivateNamespace(start.Compilation))
+         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsTestCodeOfInternals && ReferencesAssemblyWithPrivateNamespace(start.Compilation))
             start.RegisterSemanticModelAction(AnalyzeFile);
       });
    }
 
-   static bool ReferencesAnAssemblyWithAPrivateNamespace(Compilation compilation) =>
-      compilation.SourceModule.ReferencedAssemblySymbols.Any(it => it.NamespaceNames.Contains(NamespaceSymbolBX.PrivateSection));
+   static bool ReferencesAssemblyWithPrivateNamespace(Compilation compilation) => compilation.SourceModule.ReferencedAssemblySymbols.Any(it => it.HasPrivateNamespace);
 
    static void AnalyzeFile(SemanticModelAnalysisContext context)
    {
       var reportedTypes = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
       foreach(var name in FindNames(context))
-      foreach(var type in new UsedSymbol(context.SemanticModel.GetSymbolInfo(name, context.CancellationToken).Symbol).Types)
-         if(IsPrivateTypeOfAnotherAssembly(type, context.SemanticModel.Compilation) && reportedTypes.Add(type))
-            context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.PrivateTypeOfAnotherAssembly, name.Identifier.GetLocation(), type, type.ContainingAssembly.Name));
+      foreach(var type in FindPrivateTypesOfOtherAssemblies(context, name))
+         if(reportedTypes.Add(type))
+            ReportUse(context, name, type);
    }
 
    ///<summary>Every name in the file's code, in its order, except <c>var</c>: the expression that gives the variable its type names what it uses.</summary>
    static IEnumerable<SimpleNameSyntax> FindNames(SemanticModelAnalysisContext context) =>
       context.SemanticModel.SyntaxTree.GetRoot(context.CancellationToken).DescendantNodes().OfType<SimpleNameSyntax>().Where(it => !it.IsVar);
 
+   ///<summary>Each type in a <c>_private</c> namespace of another assembly that <paramref name="name"/> uses.</summary>
+   static IEnumerable<INamedTypeSymbol> FindPrivateTypesOfOtherAssemblies(SemanticModelAnalysisContext context, SimpleNameSyntax name) =>
+      new UsedSymbol(context.SemanticModel.GetSymbolInfo(name, context.CancellationToken).Symbol).Types.Where(it => IsPrivateTypeOfAnotherAssembly(it, context.SemanticModel.Compilation));
+
    static bool IsPrivateTypeOfAnotherAssembly(INamedTypeSymbol type, Compilation compilation) =>
       type.ContainingNamespace is { IsPrivate: true } && !SymbolEqualityComparer.Default.Equals(type.ContainingAssembly, compilation.Assembly);
+
+   static void ReportUse(SemanticModelAnalysisContext context, SimpleNameSyntax name, INamedTypeSymbol type) =>
+      context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.PrivateTypeOfAnotherAssembly, name.Identifier.GetLocation(), type, type.ContainingAssembly.Name));
 }

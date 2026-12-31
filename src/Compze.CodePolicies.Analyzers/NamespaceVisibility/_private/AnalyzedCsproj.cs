@@ -1,3 +1,4 @@
+using Compze.CodePolicies.Analyzers._private.MicrosoftBX.CodeAnalysisBX.DiagnosticsBX;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -19,13 +20,13 @@ sealed class AnalyzedCsproj
    }
 
    ///<summary>Whether only tests use the csproj's code, which then has no consumers that its namespaces could tell anything.</summary>
-   internal bool IsTestCode => FindBooleanProperty(IsTestCodeProperty) ?? FindBooleanProperty(IsTestProjectProperty) ?? false;
+   internal bool IsTestCode => _options.FindBooleanBuildProperty(IsTestCodeProperty) ?? _options.FindBooleanBuildProperty(IsTestProjectProperty) ?? false;
 
    ///<summary>Whether the csproj is test code whose name says that it tests internals.</summary>
    internal bool IsTestCodeOfInternals => IsTestCode && IsNamedForInternals;
 
-   bool IsNamedForInternals => _assemblyName.EndsWith("InternalSpecifications", StringComparison.Ordinal) || _assemblyName.EndsWith(".Internals", StringComparison.Ordinal);
+   ///<summary>Whether the csproj is test code whose name doesn't say that it tests internals.</summary>
+   internal bool IsOrdinaryTestCode => IsTestCode && !IsNamedForInternals;
 
-   bool? FindBooleanProperty(string name) =>
-      _options.TryGetValue($"build_property.{name}", out var text) && bool.TryParse(text, out var value) ? value : null;
+   bool IsNamedForInternals => _assemblyName.EndsWith("InternalSpecifications", StringComparison.Ordinal) || _assemblyName.EndsWith(".Internals", StringComparison.Ordinal);
 }

@@ -1,6 +1,3 @@
-using System.Reflection;
-using System.Reflection.Metadata;
-using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using Compze.Must;
 using Compze.Utilities.Tests.CodePolicies.Infrastructure;
@@ -8,7 +5,7 @@ using Compze.xUnitBDD;
 
 namespace Compze.Utilities.Tests.CodePolicies;
 
-///<summary>Enforces the part of the airule <c>Fproj - Compze - Shared/highlight-public-vs-internal-parts-of-projects</c> that<br/>
+///<summary>Enforces the part of the airule <c>Fproj - Public Library/highlight-public-vs-internal-parts-of-projects</c> that<br/>
 /// Compze.CodePolicies.Analyzers can't: an <c>_internal</c> namespace holds only types that another <em>library</em> uses, through<br/>
 /// <see cref="InternalsVisibleToAttribute"/>. A type that no other library uses belongs in a <c>_private</c> namespace.</summary>
 ///<remarks>An analyzer sees one project at a time, and this takes all of them. The analyzers enforce the rest of the airule in every<br/>
@@ -21,40 +18,22 @@ public static class InternalNamespaceSharingPolicy
    {
       AssemblyLoader.EnsureTheAssembliesOfThisRepositoryAreLoaded();
 
-      var foreignReferencedTypes = AppDomain.CurrentDomain.AllLibraryAssembliesOfThisRepository()
-                                  .SelectMany(ForeignCompzeTypeReferencesOf)
-                                  .ToHashSet();
+      var typesReferencedByAnotherLibrary = AppDomain.CurrentDomain.AllLibraryAssembliesOfThisRepository()
+                                                     .SelectMany(library => library.GetReferencedTopLevelTypes())
+                                                     .ToHashSet();
 
       var violations = AppDomain.CurrentDomain.AllLibraryTypesOfThisRepository()
-                      .Where(type => type is { IsNested: false }
-                                  && !type.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false)
-                                  && type.Namespace?.Split('.').Contains("_internal") == true
-                                  && !foreignReferencedTypes.Contains((type.Assembly.GetName().Name!, type.Namespace!, type.Name)))
-                      .Select(type => type.FullName!)
-                      .Order(StringComparer.Ordinal)
-                      .ToList();
+                                .Where(type => IsHandwrittenTopLevelType(type) && IsInInternalNamespace(type) && !IsReferencedByAnotherLibrary(type))
+                                .Select(type => type.FullName!)
+                                .Order(StringComparer.Ordinal)
+                                .ToList();
 
       violations.Must().SequenceEqual(Array.Empty<string>());
+
+      bool IsReferencedByAnotherLibrary(Type type) => typesReferencedByAnotherLibrary.Contains((type.Assembly.GetName().Name!, type.Namespace!, type.Name));
    }
 
-   ///<summary>Every type this assembly's compiled metadata references that a different Compze assembly declares: the declaring<br/>
-   /// assembly, the namespace, and the type name — nested types resolved to their outermost declaring type, which is what the<br/>
-   /// namespace sections classify.</summary>
-   static IEnumerable<(string DeclaringAssembly, string Namespace, string Name)> ForeignCompzeTypeReferencesOf(Assembly assembly)
-   {
-      using var peReader = new PEReader(File.OpenRead(assembly.Location));
-      var metadata = peReader.GetMetadataReader();
-      foreach(var handle in metadata.TypeReferences)
-      {
-         var typeReference = metadata.GetTypeReference(handle);
-         while(typeReference.ResolutionScope.Kind == HandleKind.TypeReference) // a nested type's namespace lives on its outermost declaring type
-            typeReference = metadata.GetTypeReference((TypeReferenceHandle)typeReference.ResolutionScope);
-         if(typeReference.ResolutionScope.Kind != HandleKind.AssemblyReference) continue;
+   static bool IsHandwrittenTopLevelType(Type type) => !type.IsNested && !type.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false);
 
-         var declaringAssembly = metadata.GetString(metadata.GetAssemblyReference((AssemblyReferenceHandle)typeReference.ResolutionScope).Name);
-         if(!declaringAssembly.StartsWith("Compze", StringComparison.Ordinal)) continue;
-
-         yield return (declaringAssembly, metadata.GetString(typeReference.Namespace), metadata.GetString(typeReference.Name));
-      }
-   }
+   static bool IsInInternalNamespace(Type type) => type.Namespace?.Split('.').Contains("_internal") == true;
 }

@@ -1,6 +1,6 @@
 namespace Compze.CodePolicies.Analyzers.Specifications.TestInfrastructure;
 
-/// <summary>The MSBuild properties that say whether an <see cref="AdoptersCsproj"/> is test code.</summary>
+/// <summary>The MSBuild properties that say whether an <see cref="InMemoryCsproj"/> is test code.</summary>
 static class TestCodeProperties
 {
    /// <summary>As the package Microsoft.NET.Test.Sdk sets it.</summary>

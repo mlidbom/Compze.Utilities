@@ -1,3 +1,4 @@
+using Compze.CodePolicies.Analyzers._private.MicrosoftBX.CodeAnalysisBX;
 using Microsoft.CodeAnalysis;
 
 namespace Compze.CodePolicies.Analyzers.NamespaceVisibility._private;
@@ -12,7 +13,9 @@ sealed class UsedSymbol
    ///<summary>The definition of each type that is used: the named type itself; or, of a member, the type that declares it and the types in<br/>
    /// its signature, type arguments among them, which code can use without naming them. A named type's own type arguments have names of<br/>
    /// their own.</summary>
-   internal IEnumerable<INamedTypeSymbol> Types => (_symbol is INamedTypeSymbol type ? [type] : TypesInSignature.SelectMany(GetNamedTypes)).Select(it => it.OriginalDefinition);
+   internal IEnumerable<INamedTypeSymbol> Types => ConstructedTypes.Select(it => it.OriginalDefinition);
+
+   IEnumerable<INamedTypeSymbol> ConstructedTypes => _symbol is INamedTypeSymbol type ? [type] : TypesInSignature.OfType<ITypeSymbol>().SelectMany(it => it.NamedTypes);
 
    IEnumerable<ITypeSymbol?> TypesInSignature => _symbol switch
    {
@@ -21,13 +24,5 @@ sealed class UsedSymbol
       IFieldSymbol usedField       => [usedField.ContainingType, usedField.Type],
       IEventSymbol usedEvent       => [usedEvent.ContainingType, usedEvent.Type],
       _                            => []
-   };
-
-   static IEnumerable<INamedTypeSymbol> GetNamedTypes(ITypeSymbol? type) => type switch
-   {
-      INamedTypeSymbol named     => [named, ..named.TypeArguments.SelectMany(GetNamedTypes)],
-      IArrayTypeSymbol array     => GetNamedTypes(array.ElementType),
-      IPointerTypeSymbol pointer => GetNamedTypes(pointer.PointedAtType),
-      _                          => []
    };
 }
