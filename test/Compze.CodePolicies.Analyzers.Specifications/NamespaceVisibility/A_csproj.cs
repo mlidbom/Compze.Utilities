@@ -19,4 +19,6 @@ public static class A_csproj
    ///<summary>As the .NET SDK passes a property that isn't set to the compiler.</summary>
    [XF] public static async Task whose_CompzeIsTestCode_is_empty_is_test_code_when_its_IsTestProject_is_true() =>
       (await GetWarningsAsync(new() { ["CompzeIsTestCode"] = "", ["IsTestProject"] = "true" })).Must().BeEmpty();
+
+   [XF] public static async Task whose_FileBasedProgram_is_false_is_checked() => (await GetWarningsAsync(new() { ["FileBasedProgram"] = "false" })).Must().NotBeEmpty();
 }

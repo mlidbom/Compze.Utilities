@@ -9,6 +9,7 @@ sealed class AnalyzedCsproj
 {
    const string IsTestCodeProperty = "CompzeIsTestCode";
    const string IsTestProjectProperty = "IsTestProject";
+   const string FileBasedProgramProperty = "FileBasedProgram";
 
    readonly string _assemblyName;
    readonly AnalyzerConfigOptions _options;
@@ -18,6 +19,10 @@ sealed class AnalyzedCsproj
       _assemblyName = compilation.Assembly.Name;
       _options = options.AnalyzerConfigOptionsProvider.GlobalOptions;
    }
+
+   ///<summary>Whether it is the one that the .NET SDK makes up for a program without a csproj, run with <c>dotnet run --file</c>. The analyzers<br/>
+   /// report nothing in these: there is no csproj to open, whose namespaces would show what is public.</summary>
+   internal bool IsFileBasedProgram => _options.FindBooleanBuildProperty(FileBasedProgramProperty) ?? false;
 
    ///<summary>Whether only tests use the csproj's code, which then has no consumers that its namespaces could tell anything.</summary>
    internal bool IsTestCode => _options.FindBooleanBuildProperty(IsTestCodeProperty) ?? _options.FindBooleanBuildProperty(IsTestProjectProperty) ?? false;

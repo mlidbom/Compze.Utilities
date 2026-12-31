@@ -4,6 +4,12 @@ All notable changes to Compze.CodePolicies.Analyzers will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.1.1-beta
+
+- **Programs without a csproj, run with `dotnet run --file`, are no longer checked.** They get the package through
+  `Directory.Build.props`, and those that declare types didn't compile where the checks are errors. Programs with a csproj are
+  checked as before.
+
 ## 0.1.0-beta
 
 - **Initial release:** four checks that keep the namespaces of a csproj honest about what is public.

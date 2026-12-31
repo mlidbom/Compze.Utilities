@@ -35,7 +35,7 @@ Reference the package in `Directory.Build.props`, so that every csproj has it:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Compze.CodePolicies.Analyzers" Version="0.1.0-beta" PrivateAssets="all" />
+  <PackageReference Include="Compze.CodePolicies.Analyzers" Version="0.1.1-beta" PrivateAssets="all" />
 </ItemGroup>
 ```
 
@@ -51,6 +51,7 @@ It requires the .NET SDK 9.0.300 or later, or Visual Studio 2022 17.14 or later.
 | `CompzeCodePolicies0004` | An assembly grants its internals to test code whose name doesn't say that it tests internals | Test the public API, or move the tests to a csproj whose name ends in `InternalSpecifications` or `.Internals` |
 
 - **Nested types** are not checked: they are found through the type that contains them.
+- **Programs without a csproj,** run with `dotnet run --file`, are not checked. There is no csproj to open and see what is public.
 - **Generated code** is not checked. A Razor component, which is always public, can be in a `_private` namespace.
 - **Two kinds of internal types can be where they are,** because they can be nowhere else: polyfills in `System` namespaces, and the `Program` class of top-level statements.
 - **`CompzeCodePolicies0003` warns once per type in each file,** where the file first uses it.

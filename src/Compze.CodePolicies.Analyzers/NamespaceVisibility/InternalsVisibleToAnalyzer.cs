@@ -25,7 +25,8 @@ public sealed class InternalsVisibleToAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsOrdinaryTestCode) return;
+         var csproj = new AnalyzedCsproj(start.Compilation, start.Options);
+         if(csproj.IsFileBasedProgram || !csproj.IsOrdinaryTestCode) return;
 
          var handwrittenFiles = new ConcurrentBag<SyntaxTree>();
          start.RegisterSyntaxTreeAction(file => handwrittenFiles.Add(file.Tree)); //Roslyn passes it no generated files, unlike Compilation.SyntaxTrees

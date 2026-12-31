@@ -24,7 +24,8 @@ public sealed class PrivateTypeUsageAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsTestCodeOfInternals && ReferencesAssemblyWithPrivateNamespace(start.Compilation))
+         var csproj = new AnalyzedCsproj(start.Compilation, start.Options);
+         if(!csproj.IsFileBasedProgram && !csproj.IsTestCodeOfInternals && ReferencesAssemblyWithPrivateNamespace(start.Compilation))
             start.RegisterSemanticModelAction(AnalyzeFile);
       });
    }

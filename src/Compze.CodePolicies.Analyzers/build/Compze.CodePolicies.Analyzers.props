@@ -1,8 +1,10 @@
 <Project>
-  <!-- The MSBuild properties that tell the analyzers whether a csproj is test code: CompzeIsTestCode where it is set, otherwise
-       IsTestProject. The compiler passes them only the properties named here. -->
+  <!-- The MSBuild properties that the analyzers read. The compiler passes them only the properties named here.
+       - Whether a csproj is test code: CompzeIsTestCode where it is set, otherwise IsTestProject.
+       - Whether it is a program without a csproj, which they skip: FileBasedProgram, which the .NET SDK sets. -->
   <ItemGroup>
     <CompilerVisibleProperty Include="CompzeIsTestCode" />
     <CompilerVisibleProperty Include="IsTestProject" />
+    <CompilerVisibleProperty Include="FileBasedProgram" />
   </ItemGroup>
 </Project>

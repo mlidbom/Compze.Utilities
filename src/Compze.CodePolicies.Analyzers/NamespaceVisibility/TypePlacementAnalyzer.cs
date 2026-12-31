@@ -23,7 +23,8 @@ public sealed class TypePlacementAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsTestCode)
+         var csproj = new AnalyzedCsproj(start.Compilation, start.Options);
+         if(!csproj.IsFileBasedProgram && !csproj.IsTestCode)
             start.RegisterSymbolAction(AnalyzeType, SymbolKind.NamedType);
       });
    }
