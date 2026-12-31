@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A package of analyzers alone: its assembly goes in the package's analyzers/dotnet/cs, which the compilers and IDEs of the csprojs
+       that reference it load. Nothing compiles against it, so it has no lib folder and no dependencies.
+       netstandard2.0, as every compiler host loads, and Microsoft.CodeAnalysis 4.14, as the analyzers of the other Compze packages.
+       Every other csproj of this repository runs these analyzers: see Directory.Build.props. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <Description>Roslyn analyzers that keep your namespaces honest about what is public: internal types are in namespaces named _internal or _private, public types are not, and the compiler warns when a type is in the wrong place.</Description>
+    <PackageTags>compze;analyzer;roslyn;architecture;encapsulation;namespaces;internal;csharp</PackageTags>
+  </PropertyGroup>
+  <!-- What NuGet needs to know of a package of analyzers. Its symbols are in the assembly, as a symbol package can hold only those of a
+       package's lib folder. -->
+  <PropertyGroup>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IncludeSymbols>false</IncludeSymbols>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="build/Compze.CodePolicies.Analyzers.props" Pack="true" PackagePath="build;buildTransitive" />
+  </ItemGroup>
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);CompzePackAnalyzerAssembly</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <Target Name="CompzePackAnalyzerAssembly">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(TargetPath)" PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
+  <!-- Roslyn's release tracking of the rules: which release shipped each, and what is new since. -->
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
+</Project>

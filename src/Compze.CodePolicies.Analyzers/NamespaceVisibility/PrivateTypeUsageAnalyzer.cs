@@ -1,0 +1,50 @@
+using System.Collections.Immutable;
+using Compze.CodePolicies.Analyzers.NamespaceVisibility._private;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+
+namespace Compze.CodePolicies.Analyzers.NamespaceVisibility;
+
+///<summary>Warns of each type in a <c>_private</c> namespace of another assembly that a file uses, where the file first uses it.</summary>
+///<remarks>
+/// The compiler can't tell <c>_private</c> from <c>_internal</c>: an <c>InternalsVisibleTo</c> gives access to every internal type. Test code<br/>
+/// that is there to test internals may use them all.
+///</remarks>
+[DiagnosticAnalyzer(LanguageNames.CSharp)]
+public sealed class PrivateTypeUsageAnalyzer : DiagnosticAnalyzer
+{
+   ///<inheritdoc/>
+   public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [NamespaceVisibilityRules.PrivateTypeOfAnotherAssembly];
+
+   ///<inheritdoc/>
+   public override void Initialize(AnalysisContext context)
+   {
+      context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+      context.EnableConcurrentExecution();
+      context.RegisterCompilationStartAction(start =>
+      {
+         if(!new AnalyzedCsproj(start.Compilation, start.Options).IsTestCodeOfInternals && ReferencesAnAssemblyWithAPrivateNamespace(start.Compilation))
+            start.RegisterSemanticModelAction(AnalyzeFile);
+      });
+   }
+
+   static bool ReferencesAnAssemblyWithAPrivateNamespace(Compilation compilation) =>
+      compilation.SourceModule.ReferencedAssemblySymbols.Any(it => it.NamespaceNames.Contains(NamespaceSymbolBX.PrivateSection));
+
+   static void AnalyzeFile(SemanticModelAnalysisContext context)
+   {
+      var reportedTypes = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+      foreach(var name in FindNames(context))
+      foreach(var type in new UsedSymbol(context.SemanticModel.GetSymbolInfo(name, context.CancellationToken).Symbol).Types)
+         if(IsPrivateTypeOfAnotherAssembly(type, context.SemanticModel.Compilation) && reportedTypes.Add(type))
+            context.ReportDiagnostic(Diagnostic.Create(NamespaceVisibilityRules.PrivateTypeOfAnotherAssembly, name.Identifier.GetLocation(), type, type.ContainingAssembly.Name));
+   }
+
+   ///<summary>Every name in the file's code, in its order, except <c>var</c>: the expression that gives the variable its type names what it uses.</summary>
+   static IEnumerable<SimpleNameSyntax> FindNames(SemanticModelAnalysisContext context) =>
+      context.SemanticModel.SyntaxTree.GetRoot(context.CancellationToken).DescendantNodes().OfType<SimpleNameSyntax>().Where(it => !it.IsVar);
+
+   static bool IsPrivateTypeOfAnotherAssembly(INamedTypeSymbol type, Compilation compilation) =>
+      type.ContainingNamespace is { IsPrivate: true } && !SymbolEqualityComparer.Default.Equals(type.ContainingAssembly, compilation.Assembly);
+}

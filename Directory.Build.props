@@ -21,6 +21,16 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
   </ItemGroup>
+  <!-- Our own Compze.CodePolicies.Analyzers, as this repository's source has them, in every project but their own: a project can't be
+       its own analyzer. As the package does for its consumers, this imports the properties that the analyzers read. Their warnings
+       are errors here: see .editorconfig. -->
+  <PropertyGroup>
+    <CompzeCodePoliciesAnalyzersProject>$(MSBuildThisFileDirectory)src/Compze.CodePolicies.Analyzers/Compze.CodePolicies.Analyzers.csproj</CompzeCodePoliciesAnalyzersProject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Compze.CodePolicies.Analyzers'">
+    <ProjectReference Include="$(CompzeCodePoliciesAnalyzersProject)" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)src/Compze.CodePolicies.Analyzers/build/Compze.CodePolicies.Analyzers.props" />
   <!-- Local builds don't write the source-root maps that Microsoft.CodeCoverage puts beside each test assembly,
        .msCoverageSourceRootsMapping_<assembly>, which only a coverage report reads. Set here, before the package's targets are
        imported: they read it as they are imported. -->

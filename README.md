@@ -5,6 +5,7 @@ cadence:
 
 | Release family | Packages | What they are |
 |---|---|---|
+| Compze.CodePolicies.Analyzers | Compze.CodePolicies.Analyzers | Roslyn analyzers that keep internal types in namespaces named `_internal` or `_private`, and public types out of them. |
 | Compze.Unit | Compze.Unit | The `Unit` type the BCL lacks. |
 | Compze.Must | Compze.Must | Assertions whose failure messages do the debugging for you, with a fluent API that is trivially easy to extend. |
 | Compze.Underscore | Compze.Underscore | Code that reads the way you would describe the algorithm in words: the pipe forward operator and friends. |

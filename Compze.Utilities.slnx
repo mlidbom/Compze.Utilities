@@ -5,6 +5,10 @@
     <File Path="ReleaseFamilies.props" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Compze.CodePolicies/">
+    <Project Path="src/Compze.CodePolicies.Analyzers/Compze.CodePolicies.Analyzers.csproj" />
+    <Project Path="test/Compze.CodePolicies.Analyzers.Specifications/Compze.CodePolicies.Analyzers.Specifications.csproj" />
+  </Folder>
   <Folder Name="/Compze.Internals.Contracts/">
     <Project Path="src/Compze.Internals.Contracts/Compze.Internals.Contracts.csproj" />
     <Project Path="test/Compze.Internals.Contracts.Specifications/Compze.Internals.Contracts.Specifications.csproj" />

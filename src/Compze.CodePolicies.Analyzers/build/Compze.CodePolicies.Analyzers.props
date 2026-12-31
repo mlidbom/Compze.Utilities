@@ -1,0 +1,8 @@
+<Project>
+  <!-- The MSBuild properties that tell the analyzers whether a csproj is test code: CompzeIsTestCode where it is set, otherwise
+       IsTestProject. The compiler passes them only the properties named here. -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="CompzeIsTestCode" />
+    <CompilerVisibleProperty Include="IsTestProject" />
+  </ItemGroup>
+</Project>

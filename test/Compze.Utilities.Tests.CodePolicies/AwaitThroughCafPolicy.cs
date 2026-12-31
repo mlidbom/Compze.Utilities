@@ -75,10 +75,11 @@ public static partial class AwaitThroughCafPolicy
    /// <c>ConfigureAwait(false)</c>, or not at all. The netstandard2.0 libraries, Compze.Internals.Contracts, Compze.Unit and Compze.Underscore,<br/>
    /// can't reference Compze.Threading, which targets .NET 11; their awaits use <c>ConfigureAwait(false)</c>, each with Magnus's<br/>
    /// approval of 2026-11-28 where it is written. The xUnit family stays off Compze.Threading as well.<br/>
-   /// Compze.SystemBX, conveniences over the BCL, stays below Compze.Threading, so that every library here may use it.</summary>
+   /// Compze.SystemBX, conveniences over the BCL, stays below Compze.Threading, so that every library here may use it.<br/>
+   /// Compze.CodePolicies.Analyzers runs in the compiler, with no dependencies.</summary>
    static readonly IReadOnlySet<string> LibrariesThatMustNotDependOnCompzeThreading = new HashSet<string>(StringComparer.Ordinal)
    {
-      "Compze.Internals.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix"
+      "Compze.CodePolicies.Analyzers", "Compze.Internals.Contracts", "Compze.Unit", "Compze.Underscore", "Compze.SystemBX", "Compze.xUnit", "Compze.xUnitBDD", "Compze.xUnitMatrix"
    };
 
    static readonly IReadOnlyList<string> ApprovedConfigureAwaitCalls =
