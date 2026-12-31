@@ -5,7 +5,7 @@ using Compze.xUnitBDD;
 
 namespace Compze.Utilities.Tests.CodePolicies;
 
-///<summary>Enforces the part of the airule <c>Fproj - Public Library/highlight-public-vs-internal-parts-of-projects</c> that<br/>
+///<summary>Enforces the part of the airule <c>highlight-public-vs-internal-parts-of-projects</c> that<br/>
 /// Compze.CodePolicies.Analyzers can't: an <c>_internal</c> namespace holds only types that another <em>library</em> uses, through<br/>
 /// <see cref="InternalsVisibleToAttribute"/>. A type that no other library uses belongs in a <c>_private</c> namespace.</summary>
 ///<remarks>An analyzer sees one project at a time, and this takes all of them. The analyzers enforce the rest of the airule in every<br/>
