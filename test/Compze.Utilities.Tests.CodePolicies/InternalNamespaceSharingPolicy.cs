@@ -18,6 +18,11 @@ public static class InternalNamespaceSharingPolicy
    {
       AssemblyLoader.EnsureTheAssembliesOfThisRepositoryAreLoaded();
 
+      //bug: This doesn't find a library that uses only constants of a type, such as an enum's members: the compiler replaces them by their
+      //   values, so the library's metadata has no reference to the type. CompzeCodePolicies0003 [A type in a _private namespace of another
+      //   assembly is used] does see that use, so such a type is reported in both an _internal and a _private namespace. No type here is
+      //   used that way. When one is, name it as an exception, as InternalNamespaceSharingPolicy.TypesOfWhichOtherLibrariesUseOnlyConstants
+      //   does in Compze.Tessaging, where InboxTessageStatus is such a type.
       var typesReferencedByAnotherLibrary = AppDomain.CurrentDomain.AllLibraryAssembliesOfThisRepository()
                                                      .SelectMany(library => library.GetReferencedTopLevelTypes())
                                                      .ToHashSet();
