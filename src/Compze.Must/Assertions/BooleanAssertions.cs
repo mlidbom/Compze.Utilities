@@ -1,7 +1,6 @@
 // ReSharper disable RedundantBoolCompare
 // ReSharper disable InconsistentNaming
 
-
 namespace Compze.Must;
 
 /// <summary>
