@@ -1,5 +1,3 @@
-using Xunit;
-
 namespace Compze.xUnitBDD._private.ExclusiveFacts;
 
 /// <summary>
@@ -10,8 +8,7 @@ sealed class ExclusiveFactTestRun
 {
    readonly ExclusiveFactAttribute _attribute;
    readonly Func<ValueTask<TimeSpan>> _runTest;
-   readonly ITestContext _testContext = TestContext.Current;
-   readonly ExecutionContext? _executionContext = ExecutionContext.Capture();
+   readonly CapturedTestContext _testContext = CapturedTestContext.Capture();
 
    State _state = State.NotStarted;
    TimeSpan _elapsedTime;
@@ -56,22 +53,8 @@ sealed class ExclusiveFactTestRun
             throw MistakeInAttribute("ran the test more than once. It must call runTest only once.");
       }
 
-      _elapsedTime = await RunTestInItsTestContextAsync().ConfigureAwait(false);
+      _elapsedTime = await _testContext.Run(_runTest).ConfigureAwait(false);
       Interlocked.CompareExchange(ref _state, State.Finished, comparand: State.Running);
-   }
-
-   /// <summary>
-   /// Runs the test with the <see cref="TestContext"/> that xUnit made for it, which flows with the <see cref="ExecutionContext"/>.<br/>
-   /// When that didn't flow to the thread that the attribute runs the test on, such as one that takes its work from a queue, this<br/>
-   /// restores it. When it did, this leaves it alone, since the attribute may have changed it, such as by setting the culture.
-   /// </summary>
-   ValueTask<TimeSpan> RunTestInItsTestContextAsync()
-   {
-      if(_executionContext is null || ReferenceEquals(TestContext.Current, _testContext)) return _runTest();
-
-      ValueTask<TimeSpan> run = default;
-      ExecutionContext.Run(_executionContext, _ => run = _runTest(), state: null);
-      return run;
    }
 
    InvalidOperationException MistakeInAttribute(string mistake) => new($"{_attribute.GetType()}.{nameof(ExclusiveFactAttribute.RunTestAsync)} {mistake}");
