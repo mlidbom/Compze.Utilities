@@ -29,8 +29,8 @@ class ExclusiveFactTestCase : ConstructorArgumentForwardingTestCase, ISelfExecut
       FixtureMappingManager methodFixtureMappings)
    {
       var tests = await aggregator.RunAsync(CreateTests, []).ConfigureAwait(true); // xUnit limits how many tests run in parallel with a SynchronizationContext, which the test must start in.
-      if(aggregator.ToException() is {} whyThereAreNoTests)
-         return XunitRunnerHelper.FailTestCases(messageBus, cancellationTokenSource, [this], whyThereAreNoTests);
+      if(aggregator.ToException() is {} testCreationFailure)
+         return XunitRunnerHelper.FailTestCases(messageBus, cancellationTokenSource, [this], testCreationFailure);
 
       return await ExclusiveFactTestCaseRunner.Instance.Run(this,
                                                             tests,

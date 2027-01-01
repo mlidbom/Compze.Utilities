@@ -13,18 +13,18 @@ namespace Compze.xUnitBDD._private.ExclusiveFacts;
 sealed class ExclusiveFactTestRunner : XunitTestRunner
 {
    readonly ExclusiveFactAttribute _attribute;
-   readonly bool _runsInParallel;
+   readonly bool _canRunInParallel;
 
-   ExclusiveFactTestRunner(ExclusiveFactAttribute attribute, bool runsInParallel)
+   ExclusiveFactTestRunner(ExclusiveFactAttribute attribute, bool canRunInParallel)
    {
       _attribute = attribute;
-      _runsInParallel = runsInParallel;
+      _canRunInParallel = canRunInParallel;
    }
 
    internal static ValueTask<RunSummary> RunAsync(XunitTestCaseRunnerContext testCase, IXunitTest test)
    {
       var runner = new ExclusiveFactTestRunner(attribute: test.TestMethod.FactAttributes.OfType<ExclusiveFactAttribute>().Single(),
-                                               runsInParallel: testCase.ParallelMode == ParallelMode.All && !test.DisableParallelization);
+                                               canRunInParallel: testCase.ParallelMode == ParallelMode.All && !test.DisableParallelization);
       return runner.Run(test,
                         testCase.MessageBus,
                         testCase.ConstructorArguments,
@@ -39,7 +39,7 @@ sealed class ExclusiveFactTestRunner : XunitTestRunner
 
    protected override ValueTask<TimeSpan> RunTest(XunitTestRunnerContext ctxt)
    {
-      return _runsInParallel
+      return _canRunInParallel
                 ? ctxt.Scheduler.RunParallelTask(RunTestWithAttributeAsync, ctxt.CancellationTokenSource.Token)
                 : RunTestWithAttributeAsync();
 
