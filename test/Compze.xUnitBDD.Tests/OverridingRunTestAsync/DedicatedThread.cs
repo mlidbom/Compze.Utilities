@@ -24,6 +24,7 @@ sealed class DedicatedThread
    DedicatedThread() => new Thread(RunQueuedWork) { Name = Name, IsBackground = true }.UnsafeStart();
 
    public static string? CurrentThreadName => Thread.CurrentThread.Name;
+   public static bool IsCurrent => CurrentThreadName == Name;
 
    public ValueTask RunAsync(Func<ValueTask> work)
    {
