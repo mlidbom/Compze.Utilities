@@ -23,7 +23,18 @@ sealed class ExclusiveFactTestRun
    }
 
    /// <summary>Has the attribute run the test, and returns how long the test itself took.</summary>
+   /// <remarks>
+   /// An attribute that runs the test on another thread, such as a UI thread, may be done on that thread. xUnit continues on the<br/>
+   /// thread that this is done on: there it would run the tests that follow, and dispose the fixtures of the class. So this<br/>
+   /// leaves the attribute's thread, unless the attribute is done as it returns, and so still on the thread that xUnit called this on.
+   /// </remarks>
    internal async ValueTask<TimeSpan> RunAsync()
+   {
+      await RunAttributeAsync().LeaveCompletingThreadAsync().ConfigureAwait(false);
+      return _elapsedTime;
+   }
+
+   async Task RunAttributeAsync()
    {
       State stateBeforeEnd;
       try
@@ -36,7 +47,6 @@ sealed class ExclusiveFactTestRun
       }
 
       AssertAttributeRanTestOnce(stateBeforeEnd);
-      return _elapsedTime;
    }
 
    async ValueTask RunTestAsync()

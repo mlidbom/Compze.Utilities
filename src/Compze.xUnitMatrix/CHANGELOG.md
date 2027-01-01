@@ -4,11 +4,15 @@ All notable changes to Compze.xUnitMatrix will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## 0.19.1-beta
+## 0.19.2-beta
 
 - **Internal only:** names that were clauses are nouns and verbs, as most .NET code names such things. Nothing changed for a
   consumer.
-- Requires exactly Compze.xUnit 0.19.1-beta (was 0.19.0-beta).
+- Requires exactly Compze.xUnit 0.19.2-beta (was 0.19.1-beta).
+
+## 0.19.1-beta
+
+- Compze.xUnitMatrix is unchanged. It now requires exactly Compze.xUnit 0.19.1-beta (was 0.19.0-beta).
 
 ## 0.19.0-beta
 

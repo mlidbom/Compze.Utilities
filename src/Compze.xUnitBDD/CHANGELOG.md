@@ -4,10 +4,25 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## 0.19.1-beta
+## 0.19.2-beta
 
 - **Internal only:** names that were clauses are nouns and verbs, as most .NET code names such things. Nothing changed for a
   consumer.
+- Requires exactly Compze.xUnit 0.19.2-beta (was 0.19.1-beta).
+
+## 0.19.1-beta
+
+- **Fixed: after an attribute had run a fact on another thread, xUnit could continue on that thread.** When the task of an
+  override of `ExclusiveFactAttribute.RunTestAsync` completed on a UI thread, as with the README.md's example for Avalonia,
+  the facts that xUnit ran next, and the disposal of the class's fixtures, ran on the UI thread too. This included facts
+  with `[XF]`, and what the class shares through `ISharesOneScenario`. Any of it that blocked while it waited for the UI
+  thread would have deadlocked. Now xUnit continues on the thread pool, or in its own `SynchronizationContext` if it has
+  one, also when the override throws.
+  - **Who was affected:** only test projects with an attribute that overrides `ExclusiveFactAttribute.RunTestAsync`. In such a
+    project, this could also affect classes without the attribute, if xUnit ran them after one that has it, and not in
+    parallel with it.
+  - **A workaround to delete:** an `await Task.Yield()` at the end of such an override, added to leave the UI thread, is no
+    longer needed.
 - Requires exactly Compze.xUnit 0.19.1-beta (was 0.19.0-beta).
 
 ## 0.19.0-beta
