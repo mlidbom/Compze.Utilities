@@ -22,8 +22,7 @@
     <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
   </ItemGroup>
   <!-- Our own Compze.CodePolicies.Analyzers, as this repository's source has them, in every project but their own: a project can't be
-       its own analyzer. As the package does for its consumers, this imports the properties that the analyzers read. Their warnings
-       are errors here: see .editorconfig. -->
+       its own analyzer. As the package does for its consumers, this imports the properties that the analyzers read. -->
   <PropertyGroup>
     <CompzeCodePoliciesAnalyzersProject>$(MSBuildThisFileDirectory)src/Compze.CodePolicies.Analyzers/Compze.CodePolicies.Analyzers.csproj</CompzeCodePoliciesAnalyzersProject>
   </PropertyGroup>

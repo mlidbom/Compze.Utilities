@@ -57,16 +57,9 @@ It requires the .NET SDK 9.0.300 or later, or Visual Studio 2022 17.14 or later.
 - **`CompzeCodePolicies0003` warns once per type in each file,** where the file first uses it.
 - **`CompzeCodePolicies0004` is reported in the test csproj,** at the start of its first file. The grant itself is in the other csproj.
 
-### Make them errors
+### Clean up existing code gradually
 
-The four checks have the category `NamespaceVisibility`. One line in `.editorconfig` sets them all:
-
-```ini
-[*.cs]
-dotnet_analyzer_diagnostic.category-NamespaceVisibility.severity = error
-```
-
-To clean up existing code gradually, set a check to `none` in an `.editorconfig` in the folders that aren't done yet:
+Set a check to `none` in an `.editorconfig` in the folders that aren't done yet:
 
 ```ini
 [*.cs]
