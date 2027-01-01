@@ -53,7 +53,7 @@ sealed class XunitRunOfAClass
       var recorded = new ConcurrentQueue<string>();
       RecordOfTheRunNow.Value = recorded;
       using var reported = new ReportedMessages();
-      await using var scheduler = parallelAlgorithm is {} algorithm ? ExecutionScheduler.Create(maxParallelThreads: 2, algorithm) : ExecutionScheduler.CreateUnlimited();
+      await using var scheduler = CreateScheduler(parallelAlgorithm);
       await using var collectionFixtures = new FixtureMappingManager("Collection");
       using var cancellation = new CancellationTokenSource();
 
@@ -71,6 +71,11 @@ sealed class XunitRunOfAClass
 
       bool PickedByTheFilter(IXunitTestCase testCase) => factsAFilterPicked?.Contains(testCase.TestMethod.Method.Name) ?? true;
    }
+
+   static ExecutionScheduler CreateScheduler(ParallelAlgorithm? parallelAlgorithm) =>
+      parallelAlgorithm is {} algorithm
+         ? ExecutionScheduler.Create(maxParallelThreads: 2, algorithm)
+         : ExecutionScheduler.CreateUnlimited();
 
    /// <summary>Records <paramref name="happening"/> in the run that runs the calling code, as it happens.</summary>
    public static void Record(string happening) => RecordOfTheRunThatRunsTheCallingCode().Enqueue(happening);
