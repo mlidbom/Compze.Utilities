@@ -18,6 +18,7 @@ public abstract class When_an_attribute_has_run_a_fact_on_another_thread : IShar
    [Fact] public async Task a_plain_fact_does_not_run_on_that_thread() => (await _run).Recorded.Must().Contain(OffDedicatedThread(APlainFactRan));
    [Fact] public async Task the_shared_scenario_is_not_disposed_on_that_thread() => (await _run).Recorded.Must().Contain(OffDedicatedThread(TheSharedScenarioWasDisposed));
 
+   // ReSharper disable UnusedMember.Global xUnit runs the facts that these classes inherit, which ReSharper doesn't see.
    public class and_xUnit_runs_facts_one_at_a_time() : When_an_attribute_has_run_a_fact_on_another_thread(
       () => XunitRunOfAClass.Of(typeof(AClassWithFactsOnTwoThreads)));
 
@@ -26,6 +27,7 @@ public abstract class When_an_attribute_has_run_a_fact_on_another_thread : IShar
 
    public class and_xUnit_runs_facts_in_parallel_with_its_aggressive_algorithm() : When_an_attribute_has_run_a_fact_on_another_thread(
       () => XunitRunOfAClass.Of(typeof(AClassWithFactsOnTwoThreads), ParallelMode.All, parallelAlgorithm: ParallelAlgorithm.Aggressive));
+   // ReSharper restore UnusedMember.Global
 
    public class and_then_throws_on_that_thread() : When_an_attribute_has_run_a_fact_on_another_thread(
       () => XunitRunOfAClass.Of(typeof(AClassWithFactsWhoseAttributeThrowsOnTheDedicatedThread)))
