@@ -94,6 +94,31 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void Contain_throws_AssertionFailedException() => Invoking(() => _subject.Must().Contain(1)).Must().Throw<AssertionFailedException>();
    }
 
+   public class that_is_a_null_exception : When_asserting_on_a_subject_declared_nullable
+   {
+      readonly Exception? _subject = null;
+
+      [XF] public void BeExactType_throws_AssertionFailedException() => Invoking(() => _subject.Must().BeExactType<IOException>()).Must().Throw<AssertionFailedException>();
+      [XF] public void BeAssignableTo_throws_AssertionFailedException() => Invoking(() => _subject.Must().BeAssignableTo<IOException>()).Must().Throw<AssertionFailedException>();
+
+      [XF] public void the_message_of_a_failing_BeExactType_says_the_exception_was_null_so_BeExactType_had_no_value_to_check() =>
+         Invoking(() => _subject.Must().BeExactType<IOException>())
+           .Must().Throw<AssertionFailedException>()
+           .Which.Message.Must().Be("""
+
+                                    --------------------------------------------------
+                                    Failing assertion:
+                                    --------------------------------------------------
+                                    _subject.Must().BeExactType<IOException>()
+                                    --------------------------------------------------
+                                    _subject was null, so BeExactType<IOException> had no value to check.
+                                    --------------------------------------------------
+                                    """.ReplaceLineEndings());
+
+      [XF] public void the_message_of_a_failing_BeAssignableTo_says_the_exception_was_null_so_BeAssignableTo_had_no_value_to_check() =>
+         Invoking(() => _subject.Must().BeAssignableTo<IOException>()).Must().Throw<AssertionFailedException>().Which.Message.Must().Contain("_subject was null, so BeAssignableTo<IOException> had no value to check.");
+   }
+
    public class that_is_an_int_without_a_value : When_asserting_on_a_subject_declared_nullable
    {
       readonly int? _subject = null;
@@ -125,6 +150,14 @@ public class When_asserting_on_a_subject_declared_nullable : UniversalTestBase
       [XF] public void SequenceEqual_returns_a_context_holding_the_list() => _subject.Must().SequenceEqual([1]).Actual.Must().ReferenceEqual(_subject);
       [XF] public void ContainExactlyInAnyOrder_returns_a_context_holding_the_list() => _subject.Must().ContainExactlyInAnyOrder([1]).Actual.Must().ReferenceEqual(_subject);
       [XF] public void Contain_returns_a_context_holding_the_list() => _subject.Must().Contain(1).Actual.Must().ReferenceEqual(_subject);
+   }
+
+   public class that_holds_an_exception : When_asserting_on_a_subject_declared_nullable
+   {
+      readonly Exception? _subject = new IOException();
+
+      [XF] public void BeExactType_returns_a_context_holding_the_exception() => _subject.Must().BeExactType<IOException>().Actual.Must().ReferenceEqual(_subject);
+      [XF] public void BeAssignableTo_returns_a_context_holding_the_exception() => _subject.Must().BeAssignableTo<IOException>().Actual.Must().ReferenceEqual(_subject);
    }
 
    public class that_is_an_int_with_a_value : When_asserting_on_a_subject_declared_nullable

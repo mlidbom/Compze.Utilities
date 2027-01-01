@@ -4,6 +4,12 @@ All notable changes to Compze.Must will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.23.1
+
+- **Fixed: `BeExactType` and `BeAssignableTo` threw a `NullReferenceException` on a `null` value.** They now fail it as the other
+  assertions that need a value do, with a message that shows the assertion and says that the value was `null`, such as
+  `exception was null, so BeExactType<IOException> had no value to check.`
+
 ## 0.23.0
 
 Nothing changed in Compze.Must's API or its failure messages. One dependency did:

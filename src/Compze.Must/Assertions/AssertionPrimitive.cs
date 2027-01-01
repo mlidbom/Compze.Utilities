@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Compze.Must._private;
 
 // ReSharper disable InconsistentNaming
 
@@ -13,14 +12,6 @@ namespace Compze.Must;
 /// </summary>
 public static class AssertionPrimitive
 {
-   internal static IAssertionContext RunAssertion(this IAssertionContext context,
-                                                  Func<object, bool> predicate,
-                                                  [CallerArgumentExpression(nameof(predicate))] string predicateExpression = null!,
-                                                  Func<AssertionCallInfo<object>, string>? messageOverride = null,
-                                                  Func<object, string>? failureMessage = null,
-                                                  ExpressionValue[]? expressionValues = null,
-                                                  [CallerMemberName] string caller = null!) => context.Cast<object>().RunAssertion(predicate, predicateExpression, messageOverride, failureMessage, expressionValues, caller);
-
    /// <summary>
    /// The extension point for authoring custom assertions: write an extension method on <see cref="IAssertionContext{T}"/> and
    /// call this. It checks <paramref name="predicate"/> and, on failure, throws an <see cref="AssertionFailedException"/> whose

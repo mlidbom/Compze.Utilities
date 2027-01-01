@@ -41,6 +41,7 @@ public abstract class When_a_consumer_compiles_an_assertion : UniversalTestBase
       [XF] public void BePositive_narrows_the_context_to_a_non_nullable_string() => Compiling("string narrowed = subject.Must().BePositive().Actual;").WarningsAndErrors.Must().BeEmpty();
       [XF] public void BeNegative_narrows_the_context_to_a_non_nullable_string() => Compiling("string narrowed = subject.Must().BeNegative().Actual;").WarningsAndErrors.Must().BeEmpty();
       [XF] public void BeExactType_narrows_the_context_to_a_non_nullable_string() => Compiling("string narrowed = subject.Must().BeExactType<string>().Actual;").WarningsAndErrors.Must().BeEmpty();
+      [XF] public void BeAssignableTo_narrows_the_context_to_a_non_nullable_string() => Compiling("string narrowed = subject.Must().BeAssignableTo<string>().Actual;").WarningsAndErrors.Must().BeEmpty();
 
       [XF] public void RunAssertionRequiringValue_hands_its_predicate_a_non_nullable_string_and_narrows_the_context_to_one() =>
          Compiling("string narrowed = subject.Must().RunAssertionRequiringValue(it => it.Length > 0, failureMessage: it => it.ToUpperInvariant()).Actual;").WarningsAndErrors.Must().BeEmpty();
