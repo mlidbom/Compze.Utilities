@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace Compze.xUnitBDD._private.ExclusiveFacts;
 
 /// <summary>
@@ -32,21 +30,11 @@ sealed class ExclusiveFactTestRun
    /// </remarks>
    internal async ValueTask<TimeSpan> RunAsync()
    {
-      var attributeRun = RunAttributeAsync();
-      var isOnXunitsThread = attributeRun.IsCompleted;
-      try
-      {
-         await attributeRun.ConfigureAwait(false);
-      }
-      finally
-      {
-         if(!isOnXunitsThread) await SwitchToThreadPool();
-      }
-
+      await RunAttributeAsync().LeaveCompletingThreadAsync().ConfigureAwait(false);
       return _elapsedTime;
    }
 
-   async ValueTask RunAttributeAsync()
+   async Task RunAttributeAsync()
    {
       State stateBeforeEnd;
       try
@@ -60,13 +48,6 @@ sealed class ExclusiveFactTestRun
 
       AssertAttributeRanTestOnce(stateBeforeEnd);
    }
-
-   /// <summary>Once awaited, continues on the thread pool, whatever the current <see cref="SynchronizationContext"/> is.</summary>
-   /// <remarks>
-   /// <see cref="ConfigureAwaitOptions.ForceYielding"/> only affects a task that is completed when it is awaited. So awaiting the<br/>
-   /// attribute's own task with it could still continue on the attribute's thread.
-   /// </remarks>
-   static ConfiguredTaskAwaitable SwitchToThreadPool() => Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
 
    async ValueTask RunTestAsync()
    {
