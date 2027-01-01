@@ -7,8 +7,8 @@ namespace Compze.xUnitBDD._private.ExclusiveFacts;
 /// <remarks>
 /// xUnit's runner schedules a test that runs in parallel with others inside <see cref="RunTest"/>. With xUnit's aggressive<br/>
 /// algorithm, that replaces the <see cref="SynchronizationContext"/> of the thread it is called on, and runs the test on one of<br/>
-/// the algorithm's threads. So this runner schedules the test before its attribute runs it, and then has xUnit's runner run it as a test that<br/>
-/// doesn't run in parallel: the test stays on the thread that the attribute runs it on.
+/// the algorithm's threads. So this runner schedules the test before its attribute runs it, and then has xUnit's runner run<br/>
+/// it as a test that doesn't run in parallel: the test stays on the thread that the attribute runs it on.
 /// </remarks>
 sealed class ExclusiveFactTestRunner : XunitTestRunner
 {
