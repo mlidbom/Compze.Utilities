@@ -6,6 +6,8 @@ namespace Compze.xUnitBDD._private.ExclusiveFacts;
 /// </summary>
 sealed class ExclusiveFactTestRun
 {
+   const string RanTestMoreThanOnce = "ran the test more than once. It must call runTest only once.";
+
    readonly ExclusiveFactAttribute _attribute;
    readonly Func<ValueTask<TimeSpan>> _runTest;
    readonly CapturedTestContext _testContext = CapturedTestContext.Capture();
@@ -23,41 +25,56 @@ sealed class ExclusiveFactTestRun
    /// <summary>Has the attribute run the test, and returns how long the test itself took.</summary>
    internal async ValueTask<TimeSpan> RunAsync()
    {
-      State stateWhenAttributeWasDone;
+      State stateBeforeEnd;
       try
       {
          await _attribute.RunTestAsync(RunTestAsync).ConfigureAwait(false);
       }
       finally
       {
-         stateWhenAttributeWasDone = Interlocked.Exchange(ref _state, State.Ended);
+         stateBeforeEnd = End();
       }
 
-      return stateWhenAttributeWasDone switch
-      {
-         State.NotStarted                     => throw MistakeInAttribute("never ran the test. It must call runTest, and await what it returns."),
-         State.Running                        => throw MistakeInAttribute("was done before the test was. It must await what runTest returns."),
-         State.Finished when _wasStartedAgain => throw MistakeInAttribute("ran the test more than once. It must call runTest only once."),
-         _                                    => _elapsedTime
-      };
+      AssertAttributeRanTestOnce(stateBeforeEnd);
+      return _elapsedTime;
    }
 
    async ValueTask RunTestAsync()
    {
-      switch(Interlocked.CompareExchange(ref _state, State.Running, comparand: State.NotStarted))
-      {
-         case State.NotStarted: break;
-         case State.Ended:      throw MistakeInAttribute("ran the test after it was done itself. It must await what runTest returns.");
-         default:
-            _wasStartedAgain = true;
-            throw MistakeInAttribute("ran the test more than once. It must call runTest only once.");
-      }
-
+      Start();
       _elapsedTime = await _testContext.Run(_runTest).ConfigureAwait(false);
-      Interlocked.CompareExchange(ref _state, State.Finished, comparand: State.Running);
+      Finish();
    }
 
-   InvalidOperationException MistakeInAttribute(string mistake) => new($"{_attribute.GetType()}.{nameof(ExclusiveFactAttribute.RunTestAsync)} {mistake}");
+   void Start()
+   {
+      switch(Interlocked.CompareExchange(ref _state, State.Running, comparand: State.NotStarted))
+      {
+         case State.NotStarted: return;
+         case State.Ended:      throw CreateMistakeException("ran the test after it was done itself. It must await what runTest returns.");
+         default:
+            _wasStartedAgain = true;
+            throw CreateMistakeException(RanTestMoreThanOnce);
+      }
+   }
+
+   /// <summary>Leaves a run that has <see cref="State.Ended"/> as it is: its attribute was done before the test was.</summary>
+   void Finish() => Interlocked.CompareExchange(ref _state, State.Finished, comparand: State.Running);
+
+   /// <summary>Ends the run, and returns the state it was in until then.</summary>
+   State End() => Interlocked.Exchange(ref _state, State.Ended);
+
+   void AssertAttributeRanTestOnce(State stateBeforeEnd)
+   {
+      switch(stateBeforeEnd)
+      {
+         case State.NotStarted:                     throw CreateMistakeException("never ran the test. It must call runTest, and await what it returns.");
+         case State.Running:                        throw CreateMistakeException("was done before the test was. It must await what runTest returns.");
+         case State.Finished when _wasStartedAgain: throw CreateMistakeException(RanTestMoreThanOnce);
+      }
+   }
+
+   InvalidOperationException CreateMistakeException(string mistake) => new($"{_attribute.GetType()}.{nameof(ExclusiveFactAttribute.RunTestAsync)} {mistake}");
 
    enum State
    {
