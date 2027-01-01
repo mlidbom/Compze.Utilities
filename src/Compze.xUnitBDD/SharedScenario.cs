@@ -42,27 +42,27 @@ public sealed class SharedScenario : IAsyncDisposable
    }
 
    /// <summary>The scenario of the class whose fact runs now, which xUnit made as the class started, as its fixture.</summary>
-   internal static SharedScenario OfTheClassThatRunsNow(string caller)
+   internal static SharedScenario GetCurrent(string caller)
    {
       try
       {
-         return TestContext.Current.FixtureOfTheClass<SharedScenario>()
+         return TestContext.Current.FindClassFixture<SharedScenario>()
              ?? throw new InvalidOperationException($"{DescribeCall(caller)}, so it must implement {nameof(ISharesOneScenario)}: only the facts of such a class share a scenario, which xUnit ends as the class finishes.");
       }
-      catch(ObjectDisposedException fixturesOfTheClassAreDisposed)
+      catch(ObjectDisposedException exception)
       {
-         throw CreateScenarioHasEndedException(caller, fixturesOfTheClassAreDisposed);
+         throw CreateScenarioEndedException(caller, exception);
       }
    }
 
    /// <summary>
-   /// The part that <paramref name="build"/> builds at <paramref name="whereItIsBuilt"/>, under the combination the fact that runs<br/>
+   /// The part that <paramref name="build"/> builds at <paramref name="location"/>, under the combination the fact that runs<br/>
    /// now runs under, if any: built by the first call, and the same for each call after it under that combination.
    /// </summary>
-   internal TPart Part<TPart>(PlaceInTheCode whereItIsBuilt, Func<TPart> build, string caller) =>
-      _parts.TryUse(it => it.GetOrBuild(whereItIsBuilt, build), out var part) ? part : throw CreateScenarioHasEndedException(caller);
+   internal TPart GetOrBuildPart<TPart>(CallLocation location, Func<TPart> build, string caller) =>
+      _parts.TryUse(it => it.GetOrBuild(location, build), out var part) ? part : throw CreateScenarioEndedException(caller);
 
-   static InvalidOperationException CreateScenarioHasEndedException(string caller, Exception? innerException = null) =>
+   static InvalidOperationException CreateScenarioEndedException(string caller, Exception? innerException = null) =>
       new($"{DescribeCall(caller)} after its scenario has ended. xUnit ends the scenario as the class finishes: what the class started and that outlives it, " +
           "such as a task or a timer, can't use the scenario then, and neither can a part of the scenario as it is disposed.",
           innerException);

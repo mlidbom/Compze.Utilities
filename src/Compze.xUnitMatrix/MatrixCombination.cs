@@ -90,14 +90,14 @@ public sealed class MatrixCombination : IXunitSerializable
 
    /// <summary>
    /// Runs <paramref name="testCase"/>, whose <see cref="Current"/> is this combination, and which the rest of the xUnit family<br/>
-   /// sees run under it: <see cref="CombinationATestCaseRunsUnder.OfTheTestCaseThatRunsNow"/>.
+   /// sees run under it: <see cref="TestCaseCombination.Current"/>.
    /// </summary>
-   internal async Task<TReturn> RunUnderItAsync<TReturn>(Func<Task<TReturn>> testCase)
+   internal async Task<TReturn> RunTestCaseAsync<TReturn>(Func<Task<TReturn>> testCase)
    {
       CurrentInternal.Value = this;
       try
       {
-         return await new CombinationATestCaseRunsUnder(DimensionValues).RunUnderItAsync(testCase).ConfigureAwait(false);
+         return await new TestCaseCombination(DimensionValues).RunTestCaseAsync(testCase).ConfigureAwait(false);
       }
       finally
       {

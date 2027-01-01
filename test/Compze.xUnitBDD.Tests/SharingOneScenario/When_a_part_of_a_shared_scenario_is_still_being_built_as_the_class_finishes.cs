@@ -4,9 +4,9 @@ namespace Compze.xUnitBDD.Tests.SharingOneScenario;
 
 public class When_a_part_of_a_shared_scenario_is_still_being_built_as_the_class_finishes : ISharesOneScenario
 {
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatFinishesWhileAPartIsBeingBuilt)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassThatFinishesWhileAPartIsBeingBuilt)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassThatFinishesWhileAPartIsBeingBuilt : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -22,7 +22,7 @@ public class When_a_part_of_a_shared_scenario_is_still_being_built_as_the_class_
             return new PartOfAScenario("second", builtOn: _first);
          }));
          await buildHasStarted.Task;
-         XunitRunOfAClass.Record("the fact is done");
+         TestClassRun.Record("the fact is done");
       }
    }
 
@@ -30,5 +30,5 @@ public class When_a_part_of_a_shared_scenario_is_still_being_built_as_the_class_
       (await _run).Recorded.Must().SequenceEqual(["first built", "the fact is done", "second built", "second disposed", "first disposed"]);
 
    [XF] public async Task the_class_cleans_up_without_failing() =>
-      (await _run).FailuresToCleanUpTheClass.Must().BeEmpty();
+      (await _run).CleanupFailures.Must().BeEmpty();
 }

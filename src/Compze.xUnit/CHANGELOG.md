@@ -4,6 +4,11 @@ All notable changes to Compze.xUnit will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.19.1-beta
+
+- **Internal only:** names that were clauses are nouns and verbs, as most .NET code names such things. Nothing changed for a
+  consumer.
+
 ## 0.19.0-beta
 
 - Compze.xUnit is unchanged. Released with Compze.xUnitBDD and Compze.xUnitMatrix 0.19.0-beta.

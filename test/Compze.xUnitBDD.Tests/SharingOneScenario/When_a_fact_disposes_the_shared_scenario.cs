@@ -5,9 +5,9 @@ namespace Compze.xUnitBDD.Tests.SharingOneScenario;
 
 public class When_a_fact_disposes_the_shared_scenario : ISharesOneScenario
 {
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactDisposesTheScenario)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhoseFactDisposesTheScenario)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassWhoseFactDisposesTheScenario(SharedScenario scenario) : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -17,9 +17,9 @@ public class When_a_fact_disposes_the_shared_scenario : ISharesOneScenario
       {
          ThePart();
          await _scenario.DisposeAsync();
-         XunitRunOfAClass.Record("the scenario is disposed");
-         XunitRunOfAClass.Record(WhyItFails(() => ThePart()));
-         XunitRunOfAClass.Record(WhyItFails(() => ISharesOneScenario.BuildOnce(() => new PartOfAScenario("a new part"))));
+         TestClassRun.Record("the scenario is disposed");
+         TestClassRun.Record(WhyItFails(() => ThePart()));
+         TestClassRun.Record(WhyItFails(() => ISharesOneScenario.BuildOnce(() => new PartOfAScenario("a new part"))));
       }
 
       static PartOfAScenario ThePart() => ISharesOneScenario.BuildOnce(() => new PartOfAScenario("the part"));
@@ -38,8 +38,8 @@ public class When_a_fact_disposes_the_shared_scenario : ISharesOneScenario
 
    [XF] public async Task the_class_passes_and_cleans_up_without_failing()
    {
-      (await _run).FailuresOfTheFacts.Must().BeEmpty();
-      (await _run).FailuresToCleanUpTheClass.Must().BeEmpty();
+      (await _run).FactFailures.Must().BeEmpty();
+      (await _run).CleanupFailures.Must().BeEmpty();
    }
 
    static bool SaysThatTheScenarioHasEnded(string failure) =>

@@ -6,9 +6,9 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
 {
    const string AFactUnder = "a fact under";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenarioUnderEachCombination)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassThatSharesOneScenarioUnderEachCombination)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassThatSharesOneScenarioUnderEachCombination : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -20,13 +20,13 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
          ISharesOneScenario.RunOnce(FirstStep);
       }
 
-      static void FirstStep() => XunitRunOfAClass.Record($"first step under {AnimationsMatrixAttribute.Animations}");
-      static void SecondStep() => XunitRunOfAClass.Record($"second step under {AnimationsMatrixAttribute.Animations}");
+      static void FirstStep() => TestClassRun.Record($"first step under {AnimationsMatrixAttribute.Animations}");
+      static void SecondStep() => TestClassRun.Record($"second step under {AnimationsMatrixAttribute.Animations}");
 
       [AnimationsMatrix] public void a_fact() => LookAtThePart();
       [AnimationsMatrix] public void another_fact() => LookAtThePart();
 
-      void LookAtThePart() => XunitRunOfAClass.Record($"{AFactUnder} {AnimationsMatrixAttribute.Animations} looked at {_part}");
+      void LookAtThePart() => TestClassRun.Record($"{AFactUnder} {AnimationsMatrixAttribute.Animations} looked at {_part}");
    }
 
    [XF] public async Task its_two_facts_pass_under_each_of_the_two_combinations() =>
@@ -57,6 +57,6 @@ public class When_xUnitMatrix_runs_the_facts_of_a_class_that_shares_one_scenario
       (await _run).Recorded.Where(it => it.EndsWith(" disposed", StringComparison.Ordinal)).Order(StringComparer.Ordinal)
                   .Must().SequenceEqual(["animations Off disposed", "animations On disposed"]);
 
-   static IReadOnlyList<string> LooksOfTheFacts(XunitRunOfAClass run) =>
+   static IReadOnlyList<string> LooksOfTheFacts(TestClassRun run) =>
       [.. run.Recorded.Where(it => it.StartsWith(AFactUnder, StringComparison.Ordinal))];
 }

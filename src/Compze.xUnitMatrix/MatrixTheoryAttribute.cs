@@ -84,7 +84,7 @@ public abstract class MatrixTheoryAttribute(
    string[]? IDataAttribute.Traits => null;
 
    ValueTask<IReadOnlyCollection<ITheoryDataRow>> IDataAttribute.GetData(MethodInfo testMethod, DisposalTracker disposalTracker) =>
-      new(CombinationRowsFor(testMethod));
+      new(GetCombinationRows(testMethod));
 
    /// <summary>
    /// One theory data row for each combination this matrix runs <paramref name="testMethod"/> with, skipped where a
@@ -92,21 +92,21 @@ public abstract class MatrixTheoryAttribute(
    /// Throws <see cref="InvalidMatrixConfigurationException"/> when the matrix's configuration cannot be used.
    /// <see cref="MatrixTheoryDiscoverer"/> asks for the rows before xUnit's theory discovery does, to turn that into a failing test.
    /// </summary>
-   internal IReadOnlyCollection<ITheoryDataRow> CombinationRowsFor(MethodInfo testMethod)
+   internal IReadOnlyCollection<ITheoryDataRow> GetCombinationRows(MethodInfo testMethod)
    {
-      var dimensions = MatrixDimensions.OfEnumTypes(_dimensionEnumTypes);
-      var skipSpecification = MatrixSkipSpecification.DeclaredOn(testMethod, dimensions);
-      return CombinationsOf(dimensions)
+      var dimensions = MatrixDimensions.FromEnumTypes(_dimensionEnumTypes);
+      var skipSpecification = MatrixSkipSpecification.FromTestMethod(testMethod, dimensions);
+      return GetCombinations(dimensions)
             .Select(ITheoryDataRow (combination) => new TheoryDataRow(combination) // Pass combination object as argument
                                                     {
-                                                       Skip = skipSpecification.SkippedDimensionValueFor(combination)?.ToString()
+                                                       Skip = skipSpecification.FindSkippedDimensionValue(combination)?.ToString()
                                                     })
             .ToArray();
    }
 
-   IReadOnlyList<MatrixCombination> CombinationsOf(MatrixDimensions dimensions) =>
+   IReadOnlyList<MatrixCombination> GetCombinations(MatrixDimensions dimensions) =>
       _configurationFileName != null
-         ? MatrixConfigurationFile.CombinationsListedIn(_configurationFileName, dimensions)
+         ? MatrixConfigurationFile.GetCombinations(_configurationFileName, dimensions)
          : dimensions.AllCombinations;
 
    bool IDataAttribute.SupportsDiscoveryEnumeration() => true;

@@ -8,7 +8,7 @@ public class When_an_attribute_runs_code_around_a_fact : ISharesOneScenario
 {
    const string CultureOfTheAttribute = "ja-JP";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactPasses)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhoseFactPasses)));
 
    [AttributeUsage(AttributeTargets.Method)]
    sealed class XFWithCodeAroundItAttribute([CallerFilePath] string? sourceFilePath = null, [CallerLineNumber] int sourceLineNumber = -1)
@@ -16,21 +16,21 @@ public class When_an_attribute_runs_code_around_a_fact : ISharesOneScenario
    {
       protected override async ValueTask RunTestAsync(Func<ValueTask> runTest)
       {
-         XunitRunOfAClass.Record("before");
+         TestClassRun.Record("before");
          CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(CultureOfTheAttribute);
          await runTest();
-         XunitRunOfAClass.Record("after");
+         TestClassRun.Record("after");
       }
    }
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassWhoseFactPasses : IDisposable
 #pragma warning restore CA1812, xUnit1000
    {
-      public AClassWhoseFactPasses() => XunitRunOfAClass.Record("constructed");
-      public void Dispose() => XunitRunOfAClass.Record("disposed");
+      public AClassWhoseFactPasses() => TestClassRun.Record("constructed");
+      public void Dispose() => TestClassRun.Record("disposed");
 
-      [XFWithCodeAroundIt] public void a_fact() => XunitRunOfAClass.Record($"ran with the culture {CultureInfo.CurrentCulture.Name}");
+      [XFWithCodeAroundIt] public void a_fact() => TestClassRun.Record($"ran with the culture {CultureInfo.CurrentCulture.Name}");
    }
 
    [XF] public async Task it_runs_before_the_constructor_and_after_the_disposal_and_what_it_sets_flows_to_the_fact() =>
@@ -42,28 +42,28 @@ public class When_an_attribute_runs_code_around_a_fact : ISharesOneScenario
    {
       const string WhyTheFactFails = "The fact failed.";
 
-      readonly Task<XunitRunOfAClass> _runOfAFactThatFails = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactFails)));
+      readonly Task<TestClassRun> _runOfAFactThatFails = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhoseFactFails)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
       internal sealed class AClassWhoseFactFails
 #pragma warning restore CA1812, xUnit1000
       {
          [XFWithCodeAroundIt] public void a_fact() => throw new InvalidOperationException(WhyTheFactFails);
       }
 
-      [XF] public async Task the_fact_is_reported_failed_with_its_own_exception() => (await _runOfAFactThatFails).FailuresOfTheFacts.Must().SequenceEqual([WhyTheFactFails]);
+      [XF] public async Task the_fact_is_reported_failed_with_its_own_exception() => (await _runOfAFactThatFails).FactFailures.Must().SequenceEqual([WhyTheFactFails]);
       [XF] public async Task the_code_after_it_runs_too() => (await _runOfAFactThatFails).Recorded.Must().SequenceEqual(["before", "after"]);
    }
 
    public class and_the_fact_is_skipped : When_an_attribute_runs_code_around_a_fact
    {
-      readonly Task<XunitRunOfAClass> _runOfASkippedFact = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactIsSkipped)));
+      readonly Task<TestClassRun> _runOfASkippedFact = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhoseFactIsSkipped)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
       internal sealed class AClassWhoseFactIsSkipped
 #pragma warning restore CA1812, xUnit1000
       {
-         [XFWithCodeAroundIt(Skip = "It is skipped.")] public void a_fact() => XunitRunOfAClass.Record("ran");
+         [XFWithCodeAroundIt(Skip = "It is skipped.")] public void a_fact() => TestClassRun.Record("ran");
       }
 
       [XF] public async Task neither_the_code_nor_the_fact_runs() => (await _runOfASkippedFact).Recorded.Must().BeEmpty();

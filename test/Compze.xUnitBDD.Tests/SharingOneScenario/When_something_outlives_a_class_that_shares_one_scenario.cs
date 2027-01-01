@@ -9,9 +9,9 @@ public class When_something_outlives_a_class_that_shares_one_scenario : ISharesO
    const string TheDisposablePart = "the disposable part";
    const string WhatTheTaskCompletedWith = "what the task completed with";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSomethingOutlives)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassThatSomethingOutlives)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassThatSomethingOutlives : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -28,7 +28,7 @@ public class When_something_outlives_a_class_that_shares_one_scenario : ISharesO
          ISharesOneScenario.RunOnce(() => ContextThatOutlivesIt = new CapturedExecutionContext());
       }
 
-      [XF] public async Task a_fact() => XunitRunOfAClass.Record($"a fact looked at {_notDisposable}, {_disposable} and {await _task}");
+      [XF] public async Task a_fact() => TestClassRun.Record($"a fact looked at {_notDisposable}, {_disposable} and {await _task}");
 
       static async Task<PartOfAScenario> BuiltAsynchronously()
       {

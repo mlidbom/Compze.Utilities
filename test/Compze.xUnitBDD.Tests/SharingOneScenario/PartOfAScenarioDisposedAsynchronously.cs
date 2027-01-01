@@ -13,13 +13,13 @@ sealed class PartOfAScenarioDisposedAsynchronously : IAsyncDisposable
    public PartOfAScenarioDisposedAsynchronously(string name)
    {
       _name = name;
-      XunitRunOfAClass.Record($"{name} built");
+      TestClassRun.Record($"{name} built");
    }
 
    public async ValueTask DisposeAsync()
    {
       await Task.Yield();
-      XunitRunOfAClass.Record($"{_name} disposed asynchronously");
+      TestClassRun.Record($"{_name} disposed asynchronously");
    }
 
    public override string ToString() => $"{_name} #{_number}";

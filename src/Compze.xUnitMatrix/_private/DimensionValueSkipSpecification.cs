@@ -19,7 +19,7 @@ class DimensionValueSkipSpecification
    internal Type DimensionEnumType => _dimensionValue.GetType();
    internal Enum DimensionValue => _dimensionValue;
 
-   internal bool Skips(MatrixCombination combination) =>
+   internal bool IsMatch(MatrixCombination combination) =>
       combination.DimensionValues.Any(it => it.Equals(_dimensionValue));
 
    public override string ToString() => $"{_dimensionValue}: {_reason}";

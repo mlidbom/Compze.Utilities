@@ -71,5 +71,5 @@ public interface ISharesOneScenario : IClassFixture<SharedScenario>
    }
 
    private static TPart GetOrBuildPart<TPart>(Delegate callback, string file, int line, Func<TPart> build, [CallerMemberName] string caller = "") =>
-      SharedScenario.OfTheClassThatRunsNow(caller).Part(new PlaceInTheCode(file, line, callback.Method), build, caller);
+      SharedScenario.GetCurrent(caller).GetOrBuildPart(new CallLocation(file, line, callback.Method), build, caller);
 }

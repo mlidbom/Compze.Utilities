@@ -36,10 +36,10 @@ class MatrixCombinationTestCase : ConstructorArgumentForwardingTestCase, ISelfEx
       FixtureMappingManager methodFixtureMappings)
    {
       return Combination is {} combination
-                ? await combination.RunUnderItAsync(RunItAsync).ConfigureAwait(false)
-                : await RunItAsync().ConfigureAwait(false);
+                ? await combination.RunTestCaseAsync(RunWithoutArgumentsAsync).ConfigureAwait(false)
+                : await RunWithoutArgumentsAsync().ConfigureAwait(false);
 
-      async Task<RunSummary> RunItAsync()
+      async Task<RunSummary> RunWithoutArgumentsAsync()
       {
          var withoutArguments = new ArgumentDiscardingTestCase(this);
          await using(withoutArguments.ConfigureAwait(false))

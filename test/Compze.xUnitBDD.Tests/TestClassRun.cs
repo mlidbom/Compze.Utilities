@@ -12,13 +12,13 @@ namespace Compze.xUnitBDD.Tests;
 ///<remarks>
 /// The classes it runs are internal, so that xUnit's own discovery skips them: only the specifications that run them do.
 ///</remarks>
-sealed class XunitRunOfAClass
+sealed class TestClassRun
 {
-   static readonly AsyncLocal<ConcurrentQueue<string>?> RecordOfTheRunNow = new();
+   static readonly AsyncLocal<ConcurrentQueue<string>?> CurrentRecord = new();
 
    readonly IReadOnlyList<IMessageSinkMessage> _reported;
 
-   XunitRunOfAClass(RunSummary summary, IReadOnlyList<IMessageSinkMessage> reported, IReadOnlyList<string> recorded)
+   TestClassRun(RunSummary summary, IReadOnlyList<IMessageSinkMessage> reported, IReadOnlyList<string> recorded)
    {
       Summary = summary;
       _reported = reported;
@@ -32,26 +32,26 @@ sealed class XunitRunOfAClass
    public IReadOnlyList<string> Recorded { get; }
 
    /// <summary>For each fact that failed, the messages of its exception and of the exceptions inside it, one per line.</summary>
-   public IReadOnlyList<string> FailuresOfTheFacts => [.. _reported.OfType<ITestFailed>().Select(MessagesOf)];
+   public IReadOnlyList<string> FactFailures => [.. _reported.OfType<ITestFailed>().Select(GetMessages)];
 
    /// <summary>The messages of the exception the class failed to clean up with, such as its fixture's disposal's, one per line.</summary>
-   public IReadOnlyList<string> FailuresToCleanUpTheClass => [.. _reported.OfType<ITestClassCleanupFailure>().Select(MessagesOf)];
+   public IReadOnlyList<string> CleanupFailures => [.. _reported.OfType<ITestClassCleanupFailure>().Select(GetMessages)];
 
    /// <summary>
    /// Runs the facts of <paramref name="testClass"/> with xUnit's class runner: all of them, or only those named in<br/>
-   /// <paramref name="factsAFilterPicked"/>, as a filtered run would. With <see cref="ParallelMode.All"/>, xUnit runs them in parallel:<br/>
+   /// <paramref name="includedFacts"/>, as a filtered run would. With <see cref="ParallelMode.All"/>, xUnit runs them in parallel:<br/>
    /// as many at once as it likes, or up to two with <paramref name="parallelAlgorithm"/>.
    /// </summary>
-   public static async Task<XunitRunOfAClass> Of(Type testClass,
-                                                 ParallelMode parallelMode = ParallelMode.None,
-                                                 IReadOnlyCollection<string>? factsAFilterPicked = null,
-                                                 ParallelAlgorithm? parallelAlgorithm = null)
+   public static async Task<TestClassRun> RunAsync(Type testClass,
+                                                   ParallelMode parallelMode = ParallelMode.None,
+                                                   IReadOnlyCollection<string>? includedFacts = null,
+                                                   ParallelAlgorithm? parallelAlgorithm = null)
    {
-      var xunitTestClass = XunitDiscovery.TestClassOf(testClass);
-      var testCases = (await XunitDiscovery.TestCases(xunitTestClass)).Where(PickedByTheFilter).ToList();
+      var xunitTestClass = XunitDiscovery.CreateTestClass(testClass);
+      var testCases = (await XunitDiscovery.TestCases(xunitTestClass)).Where(IsIncluded).ToList();
 
       var recorded = new ConcurrentQueue<string>();
-      RecordOfTheRunNow.Value = recorded;
+      CurrentRecord.Value = recorded;
       using var reported = new ReportedMessages();
       await using var scheduler = CreateScheduler(parallelAlgorithm);
       await using var collectionFixtures = new FixtureMappingManager("Collection");
@@ -67,9 +67,9 @@ sealed class XunitRunOfAClass
                                                             scheduler,
                                                             collectionFixtures);
 
-      return new XunitRunOfAClass(summary, [.. reported.Messages], [.. recorded]);
+      return new TestClassRun(summary, [.. reported.Messages], [.. recorded]);
 
-      bool PickedByTheFilter(IXunitTestCase testCase) => factsAFilterPicked?.Contains(testCase.TestMethod.Method.Name) ?? true;
+      bool IsIncluded(IXunitTestCase testCase) => includedFacts?.Contains(testCase.TestMethod.Method.Name) ?? true;
    }
 
    static ExecutionScheduler CreateScheduler(ParallelAlgorithm? parallelAlgorithm) =>
@@ -77,16 +77,16 @@ sealed class XunitRunOfAClass
          ? ExecutionScheduler.Create(maxParallelThreads: 2, algorithm)
          : ExecutionScheduler.CreateUnlimited();
 
-   /// <summary>Records <paramref name="happening"/> in the run that runs the calling code, as it happens.</summary>
-   public static void Record(string happening) => RecordOfTheRunThatRunsTheCallingCode().Enqueue(happening);
+   /// <summary>Records <paramref name="entry"/> in the run that runs the calling code, as it happens.</summary>
+   public static void Record(string entry) => GetCurrentRecord().Enqueue(entry);
 
    /// <summary>What has been recorded so far in the run that runs the calling code, in order.</summary>
-   public static IReadOnlyList<string> RecordedSoFar => [.. RecordOfTheRunThatRunsTheCallingCode()];
+   public static IReadOnlyList<string> RecordedSoFar => [.. GetCurrentRecord()];
 
-   static ConcurrentQueue<string> RecordOfTheRunThatRunsTheCallingCode() =>
-      RecordOfTheRunNow.Value ?? throw new InvalidOperationException($"No {nameof(XunitRunOfAClass)} runs the calling code.");
+   static ConcurrentQueue<string> GetCurrentRecord() =>
+      CurrentRecord.Value ?? throw new InvalidOperationException($"No {nameof(TestClassRun)} runs the calling code.");
 
-   static string MessagesOf(IErrorMetadata error) => string.Join(Environment.NewLine, error.Messages);
+   static string GetMessages(IErrorMetadata error) => string.Join(Environment.NewLine, error.Messages);
 
    sealed class ReportedMessages : IMessageBus
    {

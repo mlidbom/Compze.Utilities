@@ -7,16 +7,16 @@ namespace Compze.xUnitBDD._private;
 /// <see cref="ISharesOneScenario.BuildOnce{TPart}"/> or <see cref="ISharesOneScenario.RunOnce"/> and the method passed to it.
 /// </summary>
 /// <remarks>The method that builds the part tells two calls on one line apart, which the file and line alone can't.</remarks>
-sealed class PlaceInTheCode(string file, int line, MethodInfo buildsThePart) : IEquatable<PlaceInTheCode>
+sealed class CallLocation(string file, int line, MethodInfo buildMethod) : IEquatable<CallLocation>
 {
    readonly string _file = file;
    readonly int _line = line;
-   readonly MethodInfo _buildsThePart = buildsThePart;
+   readonly MethodInfo _buildMethod = buildMethod;
 
-   public bool Equals(PlaceInTheCode? other) =>
-      other is not null && _line == other._line && _file == other._file && _buildsThePart.Equals(other._buildsThePart);
+   public bool Equals(CallLocation? other) =>
+      other is not null && _line == other._line && _file == other._file && _buildMethod.Equals(other._buildMethod);
 
-   public override bool Equals(object? obj) => obj is PlaceInTheCode other && Equals(other);
+   public override bool Equals(object? obj) => obj is CallLocation other && Equals(other);
 
-   public override int GetHashCode() => HashCode.Combine(_file, _line, _buildsThePart);
+   public override int GetHashCode() => HashCode.Combine(_file, _line, _buildMethod);
 }

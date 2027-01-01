@@ -16,23 +16,23 @@ class MatrixSkipSpecification
    /// Throws <see cref="InvalidMatrixConfigurationException"/> when one skips a value of a type that is not one of
    /// <paramref name="dimensions"/>, or gives no reason.
    /// </summary>
-   internal static MatrixSkipSpecification DeclaredOn(MethodInfo testMethod, MatrixDimensions dimensions)
+   internal static MatrixSkipSpecification FromTestMethod(MethodInfo testMethod, MatrixDimensions dimensions)
    {
-      var skippedDimensionValues = SkippedDimensionValuesDeclaredOn(testMethod);
+      var skippedDimensionValues = GetSkippedDimensionValues(testMethod);
 
-      if(skippedDimensionValues.FirstOrDefault(it => !dimensions.Contains(it.DimensionEnumType)) is {} notADimensionValue)
+      if(skippedDimensionValues.FirstOrDefault(it => !dimensions.Contains(it.DimensionEnumType)) is {} invalidValue)
          throw new InvalidMatrixConfigurationException(
-            $"{testMethod.DeclaringType?.Name}.{testMethod.Name} skips {notADimensionValue.DimensionValue}, a value of {notADimensionValue.DimensionEnumType.Name}, "
+            $"{testMethod.DeclaringType?.Name}.{testMethod.Name} skips {invalidValue.DimensionValue}, a value of {invalidValue.DimensionEnumType.Name}, "
           + $"which is not one of the matrix's dimensions: {dimensions}.");
 
       return new MatrixSkipSpecification(skippedDimensionValues);
    }
 
    /// <summary>Finds the first skipped dimension value that matches the given combination, if any.</summary>
-   internal DimensionValueSkipSpecification? SkippedDimensionValueFor(MatrixCombination combination) =>
-      _skippedDimensionValues.FirstOrDefault(skip => skip.Skips(combination));
+   internal DimensionValueSkipSpecification? FindSkippedDimensionValue(MatrixCombination combination) =>
+      _skippedDimensionValues.FirstOrDefault(skip => skip.IsMatch(combination));
 
-   static IReadOnlyList<DimensionValueSkipSpecification> SkippedDimensionValuesDeclaredOn(MethodInfo testMethod)
+   static IReadOnlyList<DimensionValueSkipSpecification> GetSkippedDimensionValues(MethodInfo testMethod)
    {
       var skipAttributeType = typeof(SkipAttribute<>);
       return testMethod.GetCustomAttributes(inherit: true)

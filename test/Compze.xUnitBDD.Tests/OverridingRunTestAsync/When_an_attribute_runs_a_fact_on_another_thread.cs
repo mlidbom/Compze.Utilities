@@ -27,7 +27,7 @@ public class When_an_attribute_runs_a_fact_on_another_thread : ISharesOneScenari
    }
 
    [XF] public async Task a_fact_that_takes_longer_than_its_timeout_fails() =>
-      (await XunitRunOfAClass.Of(typeof(AClassWhoseFactTakesLongerThanItsTimeout))).FailuresOfTheFacts
+      (await TestClassRun.RunAsync(typeof(AClassWhoseFactTakesLongerThanItsTimeout))).FactFailures
      .Must().HaveCount(1).Satisfy(it => it.Single().Contains("timed out", StringComparison.Ordinal));
 
    [XFOnDedicatedThread] public void xUnits_context_of_the_test_is_there() =>
@@ -36,15 +36,15 @@ public class When_an_attribute_runs_a_fact_on_another_thread : ISharesOneScenari
    [XFOnDedicatedThread] public void the_fact_can_share_a_scenario() => _partOfTheScenario.Must().Be("the part");
 
    [XF] public async Task the_instance_of_the_class_is_disposed_on_that_thread() =>
-      (await XunitRunOfAClass.Of(typeof(AClassThatRecordsItsThreads))).Recorded.Must().SequenceEqual(EveryStepOnTheDedicatedThread);
+      (await TestClassRun.RunAsync(typeof(AClassThatRecordsItsThreads))).Recorded.Must().SequenceEqual(EveryStepOnTheDedicatedThread);
 
    [XF] public async Task all_of_it_stays_on_that_thread_when_xUnit_runs_facts_in_parallel_with_its_conservative_algorithm() =>
-      (await XunitRunOfAClass.Of(typeof(AClassThatRecordsItsThreads), ParallelMode.All, parallelAlgorithm: ParallelAlgorithm.Conservative))
+      (await TestClassRun.RunAsync(typeof(AClassThatRecordsItsThreads), ParallelMode.All, parallelAlgorithm: ParallelAlgorithm.Conservative))
      .Recorded.Must().SequenceEqual(EveryStepOnTheDedicatedThread);
 
    /// <summary>This algorithm replaces the <see cref="SynchronizationContext"/> of the thread that it schedules a test on.</summary>
    [XF] public async Task all_of_it_stays_on_that_thread_when_xUnit_runs_facts_in_parallel_with_its_aggressive_algorithm() =>
-      (await XunitRunOfAClass.Of(typeof(AClassThatRecordsItsThreads), ParallelMode.All, parallelAlgorithm: ParallelAlgorithm.Aggressive))
+      (await TestClassRun.RunAsync(typeof(AClassThatRecordsItsThreads), ParallelMode.All, parallelAlgorithm: ParallelAlgorithm.Aggressive))
      .Recorded.Must().SequenceEqual(EveryStepOnTheDedicatedThread);
 
    static IReadOnlyList<string> EveryStepOnTheDedicatedThread =>
@@ -54,7 +54,7 @@ public class When_an_attribute_runs_a_fact_on_another_thread : ISharesOneScenari
       $"disposed on {DedicatedThread.Name}"
    ];
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips them: only XunitRunOfAClass has xUnit run them, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips them: only TestClassRun has xUnit run them, for these specifications.
    internal sealed class AClassWhoseFactTakesLongerThanItsTimeout
    {
       [XFOnDedicatedThread(Timeout = 50)] public async Task a_fact() => await Task.Delay(Timeout.InfiniteTimeSpan, TestContext.Current.CancellationToken);
@@ -67,7 +67,7 @@ public class When_an_attribute_runs_a_fact_on_another_thread : ISharesOneScenari
 
       [XFOnDedicatedThread] public void a_fact() => RecordThatItWas("ran");
 
-      static void RecordThatItWas(string what) => XunitRunOfAClass.Record($"{what} on {DedicatedThread.CurrentThreadName}");
+      static void RecordThatItWas(string what) => TestClassRun.Record($"{what} on {DedicatedThread.CurrentThreadName}");
    }
 #pragma warning restore CA1812, xUnit1000
 }

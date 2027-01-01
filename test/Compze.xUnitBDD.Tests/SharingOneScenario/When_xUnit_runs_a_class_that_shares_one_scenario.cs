@@ -7,9 +7,9 @@ public class When_xUnit_runs_a_class_that_shares_one_scenario : ISharesOneScenar
 {
    const string AFactLookedAt = "a fact looked at";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSharesOneScenario)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassThatSharesOneScenario)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassThatSharesOneScenario : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -21,7 +21,7 @@ public class When_xUnit_runs_a_class_that_shares_one_scenario : ISharesOneScenar
       [XF] public void another_fact() => LookAtTheParts();
       [Theory, InlineData(1), InlineData(2)] public void a_theory(int _) => LookAtTheParts();
 
-      void LookAtTheParts() => XunitRunOfAClass.Record($"{AFactLookedAt} {_first}, {_second}, {_third} and {_fourth}");
+      void LookAtTheParts() => TestClassRun.Record($"{AFactLookedAt} {_first}, {_second}, {_third} and {_fourth}");
    }
 
    [XF] public async Task its_two_facts_and_the_two_data_rows_of_its_theory_pass() =>

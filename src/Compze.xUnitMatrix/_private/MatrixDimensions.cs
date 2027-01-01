@@ -15,13 +15,13 @@ sealed class MatrixDimensions : IEquatable<MatrixDimensions>
    /// The dimensions whose enum types are <paramref name="dimensionEnumTypes"/>, in that order.<br/>
    /// Throws <see cref="InvalidMatrixConfigurationException"/> when there are none, or one of them is not an enum type.
    /// </summary>
-   public static MatrixDimensions OfEnumTypes(IReadOnlyList<Type> dimensionEnumTypes)
+   public static MatrixDimensions FromEnumTypes(IReadOnlyList<Type> dimensionEnumTypes)
    {
       if(dimensionEnumTypes.Count == 0)
          throw new InvalidMatrixConfigurationException("A matrix needs at least one dimension, but its matrix attribute declares no dimension enum types.");
 
-      if(dimensionEnumTypes.FirstOrDefault(it => !it.IsEnum) is {} notAnEnumType)
-         throw new InvalidMatrixConfigurationException($"Each dimension of a matrix must be an enum type, but {notAnEnumType.Name} is not.");
+      if(dimensionEnumTypes.FirstOrDefault(it => !it.IsEnum) is {} invalidType)
+         throw new InvalidMatrixConfigurationException($"Each dimension of a matrix must be an enum type, but {invalidType.Name} is not.");
 
       return new MatrixDimensions(dimensionEnumTypes.Select(it => new MatrixDimension(it)).ToList());
    }

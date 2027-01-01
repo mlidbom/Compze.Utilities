@@ -6,9 +6,9 @@ public class When_a_part_of_a_shared_scenario_is_a_task : ISharesOneScenario
 {
    const string WhyThePartFailed = "The part could not be built.";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhosePartsAreTasks)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhosePartsAreTasks)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassWhosePartsAreTasks : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -16,10 +16,10 @@ public class When_a_part_of_a_shared_scenario_is_a_task : ISharesOneScenario
       readonly Task<PartOfAScenario> _thePartNoFactAwaits = ISharesOneScenario.BuildOnce(() => BuiltAsynchronously("the part no fact awaits", TimeSpan.FromMilliseconds(300)));
       readonly Task<PartOfAScenario> _thePartThatFails = ISharesOneScenario.BuildOnce(FailsAsynchronously);
 
-      [XF] public async Task a_fact() => XunitRunOfAClass.Record($"a fact looked at {await _thePartItsFactsAwait}");
-      [XF] public async Task another_fact() => XunitRunOfAClass.Record($"a fact looked at {await _thePartItsFactsAwait}");
-      [XF] public async Task a_fact_that_awaits_the_part_that_fails() => XunitRunOfAClass.Record($"a fact looked at {await _thePartThatFails}");
-      [XF] public void a_fact_that_looks_at_whether_the_part_no_fact_awaits_has_completed() => XunitRunOfAClass.Record($"the part no fact awaits has completed: {_thePartNoFactAwaits.IsCompleted}");
+      [XF] public async Task a_fact() => TestClassRun.Record($"a fact looked at {await _thePartItsFactsAwait}");
+      [XF] public async Task another_fact() => TestClassRun.Record($"a fact looked at {await _thePartItsFactsAwait}");
+      [XF] public async Task a_fact_that_awaits_the_part_that_fails() => TestClassRun.Record($"a fact looked at {await _thePartThatFails}");
+      [XF] public void a_fact_that_looks_at_whether_the_part_no_fact_awaits_has_completed() => TestClassRun.Record($"the part no fact awaits has completed: {_thePartNoFactAwaits.IsCompleted}");
 
       static async Task<PartOfAScenario> BuiltAsynchronously(string name, TimeSpan after)
       {
@@ -43,8 +43,8 @@ public class When_a_part_of_a_shared_scenario_is_a_task : ISharesOneScenario
                   .Must().SequenceEqual(["the part no fact awaits disposed", "the part its facts await disposed"]);
 
    [XF] public async Task a_task_that_fails_fails_the_fact_that_awaits_it() =>
-      (await _run).FailuresOfTheFacts.Must().SequenceEqual([WhyThePartFailed]);
+      (await _run).FactFailures.Must().SequenceEqual([WhyThePartFailed]);
 
    [XF] public async Task the_class_cleans_up_without_failing() =>
-      (await _run).FailuresToCleanUpTheClass.Must().BeEmpty();
+      (await _run).CleanupFailures.Must().BeEmpty();
 }

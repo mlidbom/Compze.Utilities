@@ -5,9 +5,9 @@ namespace Compze.xUnitBDD.Tests.SharingOneScenario;
 
 public class When_something_that_outlives_a_shared_scenario_uses_it : ISharesOneScenario
 {
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassThatSomethingOutlives)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassThatSomethingOutlives)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassThatSomethingOutlives : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -18,7 +18,7 @@ public class When_something_that_outlives_a_shared_scenario_uses_it : ISharesOne
       public AClassThatSomethingOutlives() =>
          ISharesOneScenario.RunOnce(() => ContextThatOutlivesIt = new CapturedExecutionContext());
 
-      [XF] public void a_fact() => XunitRunOfAClass.Record($"a fact looked at {_part}");
+      [XF] public void a_fact() => TestClassRun.Record($"a fact looked at {_part}");
 
       internal static PartOfAScenario ThePart() => ISharesOneScenario.BuildOnce(() => new PartOfAScenario("the part"));
    }

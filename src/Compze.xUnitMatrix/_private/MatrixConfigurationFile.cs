@@ -31,7 +31,7 @@ class MatrixConfigurationFile
    /// Throws <see cref="InvalidMatrixConfigurationException"/> when the file does not exist, lists no combination, or has a
    /// line that lists no valid combination of the dimensions' values.
    /// </summary>
-   public static IReadOnlyList<MatrixCombination> CombinationsListedIn(string fileName, MatrixDimensions dimensions) =>
+   public static IReadOnlyList<MatrixCombination> GetCombinations(string fileName, MatrixDimensions dimensions) =>
       CombinationsCache.GetOrAdd((fileName, dimensions), key => new MatrixConfigurationFile(key.FileName, key.Dimensions).ReadCombinations());
 
    IReadOnlyList<MatrixCombination> ReadCombinations()

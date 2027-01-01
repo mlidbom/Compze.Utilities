@@ -13,39 +13,42 @@ namespace Compze.xUnit._internal;
 /// xUnit never runs an abstract class, though, so a test declared in one would run nowhere, and nothing would say so.<br/>
 /// Instead it is one failing test of each class derived from the abstract class, whose message says why.
 /// </remarks>
-static class TestThatRunsOnlyInTheClassThatDeclaresIt
+static class ExclusiveTest
 {
    /// <summary>
    /// The test cases of <paramref name="testMethod"/> when the class xUnit discovers it in inherits it, or
    /// <see langword="null"/> when that class declares it, and its discoverer discovers it as usual.<br/>
-   /// None when the class that declares it isn't abstract, and one failing test when it is, whose message ends saying,
-   /// to run it in each derived class, to <paramref name="howToRunItInEachDerivedClass"/>.
+   /// None when the class that declares it isn't abstract, and one failing test when it is, whose message ends with how to<br/>
+   /// run it in each derived class: as a [Fact] when <paramref name="isReplaceableByFact"/>, and otherwise declared in each.
    /// </summary>
-   public static IReadOnlyCollection<IXunitTestCase>? TestCasesWhenInherited(
+   public static IReadOnlyCollection<IXunitTestCase>? FindInheritedTestCases(
       ITestFrameworkDiscoveryOptions discoveryOptions,
       IXunitTestMethod testMethod,
       IFactAttribute testAttribute,
-      string howToRunItInEachDerivedClass)
+      bool isReplaceableByFact)
    {
       var declaringClass = testMethod.Method.DeclaringType!;
 
       if(declaringClass == testMethod.TestClass.Class) return null;
       if(!declaringClass.IsAbstract) return [];
-      return [FailingTestCase.InPlaceOf(testMethod, testAttribute, discoveryOptions, saying: WhyItWouldRunNowhere())];
+      return [FailingTestCase.New(testMethod, testAttribute, discoveryOptions, message: CreateErrorMessage())];
 
-      string WhyItWouldRunNowhere() =>
-         $"{AsWritten(testAttribute)} runs a test only in the class that declares it, and {declaringClass}, which declares {testMethod.Method.Name}, is abstract. " +
-         $"xUnit never runs an abstract class, so the test would run nowhere. To run it in each class derived from {declaringClass}, {howToRunItInEachDerivedClass}.";
+      string CreateErrorMessage()
+      {
+         var adviceForDerivedClasses = isReplaceableByFact ? "make it a [Fact]" : "declare it in each of them instead";
+         return $"{GetNameInSourceCode(testAttribute)} runs a test only in the class that declares it, and {declaringClass}, which declares {testMethod.Method.Name}, is abstract. " +
+                $"xUnit never runs an abstract class, so the test would run nowhere. To run it in each class derived from {declaringClass}, {adviceForDerivedClasses}.";
+      }
    }
 
    /// <summary>
    /// <paramref name="testAttribute"/> as a test's author writes it, such as <c>[XF]</c> for an <c>XFAttribute</c>.
    /// </summary>
-   static string AsWritten(IFactAttribute testAttribute)
+   static string GetNameInSourceCode(IFactAttribute testAttribute)
    {
       const string attributeSuffix = "Attribute";
       var typeName = testAttribute.GetType().Name;
-      var nameAsWritten = typeName.EndsWith(attributeSuffix, StringComparison.Ordinal) ? typeName[..^attributeSuffix.Length] : typeName;
-      return $"[{nameAsWritten}]";
+      var nameInSourceCode = typeName.EndsWith(attributeSuffix, StringComparison.Ordinal) ? typeName[..^attributeSuffix.Length] : typeName;
+      return $"[{nameInSourceCode}]";
    }
 }

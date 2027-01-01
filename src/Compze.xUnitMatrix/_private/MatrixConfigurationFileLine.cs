@@ -24,7 +24,7 @@ class MatrixConfigurationFileLine
       _file = file;
       _lineNumber = lineNumber;
       _text = text;
-      Combinations = ValuesGivenForEachDimension()
+      Combinations = GetDimensionValues()
                     .CartesianProduct()
                     .Select(MatrixCombination.FromDimensionValues)
                     .ToList();
@@ -33,24 +33,24 @@ class MatrixConfigurationFileLine
    /// <summary>The combinations the line lists: one, or with wildcards, every combination of the values it gives.</summary>
    public IReadOnlyList<MatrixCombination> Combinations { get; }
 
-   IReadOnlyList<IReadOnlyList<Enum>> ValuesGivenForEachDimension()
+   IReadOnlyList<IReadOnlyList<Enum>> GetDimensionValues()
    {
       var dimensions = _file.Dimensions;
       var valueNamesOrWildcards = _text.Split(MatrixCombination.Separator).Select(it => it.Trim()).ToList();
       if(valueNamesOrWildcards.Count != dimensions.Count)
-         throw Invalid($"has {Quantity(valueNamesOrWildcards.Count, "value")}, but the matrix has {Quantity(dimensions.Count, "dimension")}: {dimensions}.");
+         throw CreateException($"has {Quantity(valueNamesOrWildcards.Count, "value")}, but the matrix has {Quantity(dimensions.Count, "dimension")}: {dimensions}.");
 
-      return valueNamesOrWildcards.Select((valueNameOrWildcard, dimensionIndex) => ValuesGivenFor(dimensions[dimensionIndex], valueNameOrWildcard))
+      return valueNamesOrWildcards.Select((valueNameOrWildcard, dimensionIndex) => GetValues(dimensions[dimensionIndex], valueNameOrWildcard))
                                   .ToList();
    }
 
-   IReadOnlyList<Enum> ValuesGivenFor(MatrixDimension dimension, string valueNameOrWildcard) =>
+   IReadOnlyList<Enum> GetValues(MatrixDimension dimension, string valueNameOrWildcard) =>
       valueNameOrWildcard == Wildcard
          ? dimension.AllValues
-         : [dimension.ValueNamed(valueNameOrWildcard) ?? throw Invalid($"gives \"{valueNameOrWildcard}\" for the dimension {dimension}, which has no value of that name. Its values are {dimension.ValueNames}.")];
+         : [dimension.FindValue(valueNameOrWildcard) ?? throw CreateException($"gives \"{valueNameOrWildcard}\" for the dimension {dimension}, which has no value of that name. Its values are {dimension.ValueNames}.")];
 
-   InvalidMatrixConfigurationException Invalid(string whatIsWrong) =>
-      new($"Line {_lineNumber} of the matrix configuration file {_file.FileName}, \"{_text}\", {whatIsWrong}");
+   InvalidMatrixConfigurationException CreateException(string error) =>
+      new($"Line {_lineNumber} of the matrix configuration file {_file.FileName}, \"{_text}\", {error}");
 
    static string Quantity(int count, string noun) => count == 1 ? $"1 {noun}" : $"{count} {noun}s";
 }

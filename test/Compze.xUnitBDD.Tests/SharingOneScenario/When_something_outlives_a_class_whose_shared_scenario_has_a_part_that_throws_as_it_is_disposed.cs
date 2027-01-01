@@ -8,9 +8,9 @@ public class When_something_outlives_a_class_whose_shared_scenario_has_a_part_th
    const string ThePartThatThrows = "the part that throws";
    const string ThePartBuiltAfter = "the part built after";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhosePartThrowsAsItIsDisposed)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhosePartThrowsAsItIsDisposed)));
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassWhosePartThrowsAsItIsDisposed : ISharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -24,7 +24,7 @@ public class When_something_outlives_a_class_whose_shared_scenario_has_a_part_th
       public AClassWhosePartThrowsAsItIsDisposed() =>
          ISharesOneScenario.RunOnce(() => ContextThatOutlivesIt = new CapturedExecutionContext());
 
-      [XF] public void a_fact() => XunitRunOfAClass.Record($"a fact looked at {_before}, {_throws} and {_after}");
+      [XF] public void a_fact() => TestClassRun.Record($"a fact looked at {_before}, {_throws} and {_after}");
    }
 
    [XF] public async Task the_part_that_throws_is_freed() =>
@@ -38,7 +38,7 @@ public class When_something_outlives_a_class_whose_shared_scenario_has_a_part_th
 
    async Task<bool> IsFreedOnceTheClassHasFailedToCleanUp(string name)
    {
-      (await _run).FailuresToCleanUpTheClass.Must().HaveCount(1);
+      (await _run).CleanupFailures.Must().HaveCount(1);
       return await AClassWhosePartThrowsAsItIsDisposed.Followed.IsFreed(name);
    }
 }

@@ -6,14 +6,14 @@ public class When_xUnit_runs_a_class_derived_from_one_that_shares_one_scenario :
 {
    const string AFactLookedAt = "a fact looked at";
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassDerivedFromOneThatSharesOneScenario)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassDerivedFromOneThatSharesOneScenario)));
 
    internal abstract class AClassThatSharesOneScenario : ISharesOneScenario
    {
       protected readonly PartOfAScenario PartTheBaseClassBuilds = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("the base class's part"));
    }
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassDerivedFromOneThatSharesOneScenario : AClassThatSharesOneScenario
 #pragma warning restore CA1812, xUnit1000
    {
@@ -22,8 +22,8 @@ public class When_xUnit_runs_a_class_derived_from_one_that_shares_one_scenario :
       public AClassDerivedFromOneThatSharesOneScenario() =>
          _itsOwnPart = ISharesOneScenario.BuildOnce(() => new PartOfAScenario("its own part", builtOn: PartTheBaseClassBuilds));
 
-      [XF] public void a_fact() => XunitRunOfAClass.Record($"{AFactLookedAt} {_itsOwnPart}");
-      [XF] public void another_fact() => XunitRunOfAClass.Record($"{AFactLookedAt} {_itsOwnPart}");
+      [XF] public void a_fact() => TestClassRun.Record($"{AFactLookedAt} {_itsOwnPart}");
+      [XF] public void another_fact() => TestClassRun.Record($"{AFactLookedAt} {_itsOwnPart}");
    }
 
    [XF] public async Task it_builds_the_part_its_base_class_builds_and_then_its_own_on_top_of_it_once_each_for_a_scenario_of_its_own() =>

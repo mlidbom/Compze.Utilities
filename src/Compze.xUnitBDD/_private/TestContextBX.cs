@@ -3,7 +3,7 @@ using Xunit;
 namespace Compze.xUnitBDD._private;
 
 /// <summary>What Compze.xUnitBDD reads from xUnit's context of the test that runs now.</summary>
-static class ITestContextBX
+static class TestContextBX
 {
    extension(ITestContext @this)
    {
@@ -16,7 +16,7 @@ static class ITestContextBX
       /// a later xUnit not, rather than wait for it.<br/>
       /// Throws <see cref="ObjectDisposedException"/> once xUnit has begun to dispose the fixtures of the class, as the class finishes.
       /// </remarks>
-      internal TFixture? FixtureOfTheClass<TFixture>() where TFixture : class
+      internal TFixture? FindClassFixture<TFixture>() where TFixture : class
       {
          var lookup = @this.GetFixture(typeof(TFixture));
          if(!lookup.IsCompleted)

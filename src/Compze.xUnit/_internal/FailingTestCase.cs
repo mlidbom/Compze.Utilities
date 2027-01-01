@@ -14,14 +14,14 @@ namespace Compze.xUnit._internal;
 static class FailingTestCase
 {
    /// <summary>
-   /// A test case of <paramref name="testMethod"/>, declared with <paramref name="testAttribute"/>, that fails
-   /// <paramref name="saying"/> why.
+   /// A test case of <paramref name="testMethod"/>, declared with <paramref name="testAttribute"/>, that fails with<br/>
+   /// <paramref name="message"/>, which says why.
    /// </summary>
-   public static ExecutionErrorTestCase InPlaceOf(
+   public static ExecutionErrorTestCase New(
       IXunitTestMethod testMethod,
       IFactAttribute testAttribute,
       ITestFrameworkDiscoveryOptions discoveryOptions,
-      string saying)
+      string message)
    {
       var details = TestIntrospectionHelper.GetTestCaseDetails(discoveryOptions, testMethod, testAttribute);
       return new ExecutionErrorTestCase(details.ResolvedTestMethod,
@@ -29,6 +29,6 @@ static class FailingTestCase
                                         details.UniqueID,
                                         details.SourceFilePath,
                                         details.SourceLineNumber,
-                                        saying);
+                                        message);
    }
 }

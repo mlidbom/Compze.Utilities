@@ -17,7 +17,7 @@ sealed record MatrixDimension(Type EnumType)
    /// may not define, and a comma-separated list of names, which yields their values combined bit by bit, possibly into another
    /// of the enum's values.
    /// </remarks>
-   public Enum? ValueNamed(string name) => Enum.GetNames(EnumType).Contains(name) ? (Enum)Enum.Parse(EnumType, name) : null;
+   public Enum? FindValue(string name) => Enum.GetNames(EnumType).Contains(name) ? (Enum)Enum.Parse(EnumType, name) : null;
 
    /// <summary>The names of the dimension's values, comma-separated, for messages.</summary>
    public string ValueNames => string.Join(", ", Enum.GetNames(EnumType));

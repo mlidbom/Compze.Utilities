@@ -8,7 +8,7 @@ public class When_an_attribute_never_runs_a_fact : ISharesOneScenario
 {
    static readonly TaskCompletionSource<Func<ValueTask>> RunTestOfTheAttribute = new();
 
-   readonly Task<XunitRunOfAClass> _run = ISharesOneScenario.BuildOnce(() => XunitRunOfAClass.Of(typeof(AClassWhoseFactNeverRuns)));
+   readonly Task<TestClassRun> _run = ISharesOneScenario.BuildOnce(() => TestClassRun.RunAsync(typeof(AClassWhoseFactNeverRuns)));
 
    [AttributeUsage(AttributeTargets.Method)]
    sealed class XFNeverRunAttribute([CallerFilePath] string? sourceFilePath = null, [CallerLineNumber] int sourceLineNumber = -1)
@@ -21,15 +21,15 @@ public class When_an_attribute_never_runs_a_fact : ISharesOneScenario
       }
    }
 
-#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only XunitRunOfAClass has xUnit run it, for these specifications.
+#pragma warning disable CA1812, xUnit1000 // Internal, so that xUnit's own discovery skips it: only TestClassRun has xUnit run it, for these specifications.
    internal sealed class AClassWhoseFactNeverRuns
 #pragma warning restore CA1812, xUnit1000
    {
-      [XFNeverRun] public void a_fact() => XunitRunOfAClass.Record("a fact ran");
+      [XFNeverRun] public void a_fact() => TestClassRun.Record("a fact ran");
    }
 
    [XF] public async Task the_fact_fails_saying_so() =>
-      (await _run).FailuresOfTheFacts.Must().HaveCount(1).Actual.Single()
+      (await _run).FactFailures.Must().HaveCount(1).Actual.Single()
                   .Must().Contain($"{nameof(XFNeverRunAttribute)}.RunTestAsync never ran the test");
 
    [XF] public async Task the_fact_does_not_run() => (await _run).Recorded.Must().BeEmpty();

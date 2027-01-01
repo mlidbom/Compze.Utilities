@@ -13,11 +13,11 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
       IXunitTestMethod testMethod,
       IFactAttribute factAttribute)
    {
-      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, howToRunItInEachDerivedClass: "declare it in each of them instead") is {} testCasesWhenInherited)
-         return testCasesWhenInherited;
+      if(ExclusiveTest.FindInheritedTestCases(discoveryOptions, testMethod, factAttribute, isReplaceableByFact: false) is {} inheritedTestCases)
+         return inheritedTestCases;
 
-      if(WhyTheConfigurationCannotBeUsed((MatrixTheoryAttribute)factAttribute, testMethod) is {} whyTheConfigurationCannotBeUsed)
-         return [FailingTestCase.InPlaceOf(testMethod, factAttribute, discoveryOptions, saying: whyTheConfigurationCannotBeUsed)];
+      if(GetConfigurationError((MatrixTheoryAttribute)factAttribute, testMethod) is {} configurationError)
+         return [FailingTestCase.New(testMethod, factAttribute, discoveryOptions, message: configurationError)];
 
       var theoryTestCases = await base.Discover(new ReadOnlyDiscoveryOptionsWithTheoryPreEnumeration(discoveryOptions), testMethod, factAttribute).ConfigureAwait(false);
       return [..theoryTestCases.Select(ToMatrixTestCase)];
@@ -28,19 +28,19 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
    /// </summary>
    /// <remarks>
    /// Asked before xUnit's theory discovery reads the combinations, because that discovery hides why reading them failed: it
-   /// falls back to a single test case, which <see cref="CombinationsWereNotExpandedError"/> can only report as not expanded,
+   /// falls back to a single test case, which <see cref="CreateUnexpandedCombinationsError"/> can only report as not expanded,
    /// and reports the exception only as a diagnostic message.
    /// </remarks>
-   static string? WhyTheConfigurationCannotBeUsed(MatrixTheoryAttribute matrix, IXunitTestMethod testMethod)
+   static string? GetConfigurationError(MatrixTheoryAttribute matrix, IXunitTestMethod testMethod)
    {
       try
       {
-         _ = matrix.CombinationRowsFor(testMethod.Method);
+         _ = matrix.GetCombinationRows(testMethod.Method);
          return null;
       }
-      catch(InvalidMatrixConfigurationException invalidConfiguration)
+      catch(InvalidMatrixConfigurationException exception)
       {
-         return invalidConfiguration.Message;
+         return exception.Message;
       }
 #pragma warning disable CA1031 // Thrown out of Discover, an exception makes xUnit drop the rest of the test class's tests and say why only in a diagnostic message; a failing test is the one place it reaches the developer.
       catch(Exception exception)
@@ -52,8 +52,8 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
 
    static IXunitTestCase ToMatrixTestCase(IXunitTestCase theoryTestCase) => theoryTestCase switch
    {
-      IXunitDelayEnumeratedTestCase notExpandedIntoCombinations => CombinationsWereNotExpandedError(notExpandedIntoCombinations),
-      XunitTestCase oneCombination => new MatrixCombinationTestCase(oneCombination),
+      IXunitDelayEnumeratedTestCase unexpandedTestCase => CreateUnexpandedCombinationsError(unexpandedTestCase),
+      XunitTestCase combinationTestCase => new MatrixCombinationTestCase(combinationTestCase),
       _ => theoryTestCase // ExecutionErrorTestCase and other special cases already carry their own outcome
    };
 
@@ -64,7 +64,7 @@ class MatrixTheoryDiscoverer : TheoryDiscoverer
    /// diagnostic message. Such a test cannot run as a matrix test, so it becomes a failing test saying so, instead of an
    /// obscure crash when it runs.
    /// </summary>
-   static ExecutionErrorTestCase CombinationsWereNotExpandedError(IXunitDelayEnumeratedTestCase theoryTestCase) =>
+   static ExecutionErrorTestCase CreateUnexpandedCombinationsError(IXunitDelayEnumeratedTestCase theoryTestCase) =>
       new(theoryTestCase.TestMethod,
           theoryTestCase.TestCaseDisplayName,
           theoryTestCase.UniqueID,
