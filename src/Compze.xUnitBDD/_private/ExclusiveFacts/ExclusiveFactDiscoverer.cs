@@ -13,7 +13,7 @@ class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer
       IXunitTestMethod testMethod,
       IFactAttribute factAttribute)
    {
-      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, HowToRunItInEachDerivedClass(factAttribute)) is {} testCasesWhenInherited)
+      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, GetAdviceForDerivedClasses(factAttribute)) is {} testCasesWhenInherited)
          return new(testCasesWhenInherited);
 
       #pragma warning disable CA2000// We are passing this disposable into a constructor of an object we don't own
@@ -23,13 +23,16 @@ class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer
       #pragma warning restore CA2000
    }
 
+   static string GetAdviceForDerivedClasses(IFactAttribute factAttribute) =>
+      CanBeReplacedByFact(factAttribute)
+         ? "make it a [Fact]"
+         : "declare it in each of them instead";
+
    /// <summary>
    /// A [Fact] runs a test just as <see cref="ExclusiveFactAttribute"/> and <see cref="XFAttribute"/> do, but not as an attribute<br/>
    /// derived from <see cref="ExclusiveFactAttribute"/> may, such as one that runs it on a UI thread.
    /// </summary>
-   static string HowToRunItInEachDerivedClass(IFactAttribute factAttribute) =>
-      factAttribute is XFAttribute || factAttribute.GetType() == typeof(ExclusiveFactAttribute)
-         ? "make it a [Fact]"
-         : "declare it in each of them instead";
+   static bool CanBeReplacedByFact(IFactAttribute factAttribute) =>
+      factAttribute is XFAttribute || factAttribute.GetType() == typeof(ExclusiveFactAttribute);
 }
 #pragma warning restore CA1812 // Avoid uninstantiated internal classes : This class is instantiated by xUnit via reflection.
