@@ -3,7 +3,7 @@ using Xunit.Sdk;
 using Xunit.v3;
 using Compze.xUnit._internal;
 
-namespace Compze.xUnitBDD._private;
+namespace Compze.xUnitBDD._private.ExclusiveFacts;
 
 #pragma warning disable CA1812 // Avoid uninstantiated internal classes : This class is instantiated by xUnit via reflection.
 class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer
@@ -13,7 +13,7 @@ class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer
       IXunitTestMethod testMethod,
       IFactAttribute factAttribute)
    {
-      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, howToRunItInEachDerivedClass: "make it a [Fact]") is {} testCasesWhenInherited)
+      if(TestThatRunsOnlyInTheClassThatDeclaresIt.TestCasesWhenInherited(discoveryOptions, testMethod, factAttribute, HowToRunItInEachDerivedClass(factAttribute)) is {} testCasesWhenInherited)
          return new(testCasesWhenInherited);
 
       #pragma warning disable CA2000// We are passing this disposable into a constructor of an object we don't own
@@ -22,5 +22,14 @@ class ExclusiveFactDiscoverer : IXunitTestCaseDiscoverer
                      traits: testMethod.Traits.ToReadWrite(StringComparer.OrdinalIgnoreCase))]);
       #pragma warning restore CA2000
    }
+
+   /// <summary>
+   /// A [Fact] runs a test just as <see cref="ExclusiveFactAttribute"/> and <see cref="XFAttribute"/> do, but not as an attribute<br/>
+   /// derived from <see cref="ExclusiveFactAttribute"/> may, such as one that runs it on a UI thread.
+   /// </summary>
+   static string HowToRunItInEachDerivedClass(IFactAttribute factAttribute) =>
+      factAttribute is XFAttribute || factAttribute.GetType() == typeof(ExclusiveFactAttribute)
+         ? "make it a [Fact]"
+         : "declare it in each of them instead";
 }
 #pragma warning restore CA1812 // Avoid uninstantiated internal classes : This class is instantiated by xUnit via reflection.

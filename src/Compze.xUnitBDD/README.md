@@ -153,6 +153,37 @@ public class When_a_user_registers_with_valid_data : ISharesOneScenario
 
 For each class that implements `xUnitBDD.ISharesOneScenario`, xUnit creates a `xUnitBDD.SharedScenario` fixture as the class starts and disposes it as the class finishes.
 
+## Running facts your own way: override `RunTestAsync`
+
+Some facts can't run on just any thread: a specification that uses UI controls must create and use them on the UI thread. Derive an attribute from `ExclusiveFactAttribute` and override `RunTestAsync`, and every fact with that attribute runs the way you decide. Here on the UI thread of a headless [Avalonia](https://avaloniaui.net) application:
+
+```csharp
+[AttributeUsage(AttributeTargets.Method)]
+public sealed class XFOnUIThreadAttribute([CallerFilePath] string? sourceFilePath = null, [CallerLineNumber] int sourceLineNumber = -1)
+   : ExclusiveFactAttribute(sourceFilePath, sourceLineNumber)
+{
+   static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(App));
+
+   protected override async ValueTask RunTestAsync(Func<ValueTask> runTest) =>
+      await Session.Dispatch(async () => { await runTest(); return true; }, CancellationToken.None);
+}
+
+public class When_a_text_box_is_created
+{
+   readonly TextBox _textBox = new();
+
+   [XFOnUIThread] public void it_is_empty() => _textBox.Text.Must().BeNull();
+}
+```
+
+- **`runTest` runs the whole test:** the constructors, the fact and the disposal of the instance.
+- **The rest works as with `[XF]`:** the fact runs only in the class that declares it, and can use `ISharesOneScenario`, `Skip` and `Timeout`.
+- **Call `runTest` once, and await it.** If the override never runs the fact, runs it twice, is done before the fact is, or throws, the fact fails, saying so. So a mistake in the override can't make facts pass that never ran.
+- **`runTest` doesn't throw when the fact fails.** xUnit has recorded the failure, and reports it.
+- **The fixtures of the class are outside it.** xUnit creates them before the facts and disposes them after the last one, on a thread it chooses. So what a class shares through `ISharesOneScenario` is built on your thread, but not disposed on it.
+- **A thread to run facts on needs a `SynchronizationContext`,** as every UI thread has. Without one, .NET continues the fact on the thread pool after an `await`, and xUnit runs the whole of a fact that has a `Timeout` there.
+- **A `Timeout` doesn't stop a fact that blocks the thread,** such as in a deadlock on the UI thread: the time is measured on that same thread.
+
 ## Key benefits
 
 - **Reads like a specification** — class names are the context ("Given…", "When…", "And…"), method names are the assertions
@@ -161,6 +192,7 @@ For each class that implements `xUnitBDD.ISharesOneScenario`, xUnit creates a `x
 - **Works with standard xUnit tooling** — Test Explorer, `dotnet test`, CI — everything sees a clean hierarchy
 - **Zero ceremony** — swap `[Fact]` for `[XF]`, nest your classes, done
 - **Expensive scenarios built once per class** — `ISharesOneScenario` builds what the facts look at once for all of them, and ends it as the class finishes
+- **Facts on the thread they need** — derive an attribute, override one method, and a whole specification runs on the UI thread
 - **xUnit v3 native** — built on the v3 extensibility APIs (`IXunitTestCaseDiscoverer`)
 
 ## Installation

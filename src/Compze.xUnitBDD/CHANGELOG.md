@@ -4,6 +4,21 @@ All notable changes to Compze.xUnitBDD will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.19.0-beta
+
+- **An attribute derived from `xUnitBDD.ExclusiveFactAttribute` can control how its facts run, such as on which thread.**
+  Override the new method `ExclusiveFactAttribute.RunTestAsync(Func<ValueTask> runTest)`, which runs the whole test: the
+  constructors, the test method and the disposal of the instance. For example, an attribute can run every fact that has it
+  on a UI thread, constructors included, without a discoverer or a test case of its own.
+  - **A mistake in the override fails the fact, saying so:** if it never runs the fact, runs it twice, is done before the
+    fact is, or throws.
+  - **The fixtures of the class are outside the method,** and so is the disposal of a scenario shared through
+    `ISharesOneScenario`. The README.md and the method's documentation say more.
+- **A fact with such a derived attribute that is declared on an abstract class fails with other advice:** to declare the fact in
+  each derived class. Before, it said to make it a `[Fact]`, as it still does for an `[XF]`, but a `[Fact]` wouldn't run as
+  the derived attribute has it run.
+- Requires exactly Compze.xUnit 0.19.0-beta (was 0.18.1-beta).
+
 ## 0.18.1-beta
 
 - **Fixed a memory leak: a scenario that has ended no longer keeps its parts in memory.** `xUnitBDD.SharedScenario` still

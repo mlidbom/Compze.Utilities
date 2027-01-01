@@ -39,9 +39,13 @@ sealed class XunitRunOfAClass
 
    /// <summary>
    /// Runs the facts of <paramref name="testClass"/> with xUnit's class runner: all of them, or only those named in<br/>
-   /// <paramref name="factsAFilterPicked"/>, as a filtered run would. With <see cref="ParallelMode.All"/>, xUnit runs them in parallel.
+   /// <paramref name="factsAFilterPicked"/>, as a filtered run would. With <see cref="ParallelMode.All"/>, xUnit runs them in parallel:<br/>
+   /// as many at once as it likes, or up to two with <paramref name="parallelAlgorithm"/>.
    /// </summary>
-   public static async Task<XunitRunOfAClass> Of(Type testClass, ParallelMode parallelMode = ParallelMode.None, IReadOnlyCollection<string>? factsAFilterPicked = null)
+   public static async Task<XunitRunOfAClass> Of(Type testClass,
+                                                 ParallelMode parallelMode = ParallelMode.None,
+                                                 IReadOnlyCollection<string>? factsAFilterPicked = null,
+                                                 ParallelAlgorithm? parallelAlgorithm = null)
    {
       var xunitTestClass = XunitDiscovery.TestClassOf(testClass);
       var testCases = (await XunitDiscovery.TestCases(xunitTestClass)).Where(PickedByTheFilter).ToList();
@@ -49,7 +53,7 @@ sealed class XunitRunOfAClass
       var recorded = new ConcurrentQueue<string>();
       RecordOfTheRunNow.Value = recorded;
       using var reported = new ReportedMessages();
-      await using var scheduler = ExecutionScheduler.CreateUnlimited();
+      await using var scheduler = parallelAlgorithm is {} algorithm ? ExecutionScheduler.Create(maxParallelThreads: 2, algorithm) : ExecutionScheduler.CreateUnlimited();
       await using var collectionFixtures = new FixtureMappingManager("Collection");
       using var cancellation = new CancellationTokenSource();
 
