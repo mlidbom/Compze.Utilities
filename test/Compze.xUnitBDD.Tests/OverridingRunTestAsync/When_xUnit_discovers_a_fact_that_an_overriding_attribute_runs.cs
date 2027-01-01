@@ -30,7 +30,10 @@ public class When_xUnit_discovers_a_fact_that_an_overriding_attribute_runs
       (await XunitDiscovery.TestCases(typeof(ADerivedClass), nameof(AClass.a_fact)))
         .Must().BeEmpty();
 
-   //A [Fact] would not run as the attribute has it run, so the advice that an [XF] gives would be wrong.
+   /// <summary>
+   /// A [Fact] would not run as the attribute has it run, so the advice that an <see cref="XFAttribute">[XF]</see> gives would<br/>
+   /// be wrong.
+   /// </summary>
    [XF] public async Task inherited_from_an_abstract_class_it_is_a_test_that_fails_saying_to_declare_it_in_each_derived_class()
    {
       var testCases = await XunitDiscovery.TestCases(typeof(DerivedFromAnAbstractClass), nameof(AnAbstractClass.a_fact_declared_on_an_abstract_class));

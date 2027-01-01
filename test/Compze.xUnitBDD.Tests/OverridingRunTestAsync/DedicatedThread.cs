@@ -15,9 +15,9 @@ sealed class DedicatedThread : SynchronizationContext
 
    readonly BlockingCollection<Action> _queue = [];
 
-   DedicatedThread() => new Thread(RunWhatIsQueued) { Name = Name, IsBackground = true }.UnsafeStart();
+   DedicatedThread() => new Thread(RunQueuedWork) { Name = Name, IsBackground = true }.UnsafeStart();
 
-   public static string? NameOfTheThreadThatRunsNow => Thread.CurrentThread.Name;
+   public static string? CurrentThreadName => Thread.CurrentThread.Name;
 
    public async ValueTask RunAsync(Func<ValueTask> work)
    {
@@ -34,7 +34,7 @@ sealed class DedicatedThread : SynchronizationContext
       _queue.Add(() => ExecutionContext.Run(executionContext, d.Invoke, state));
    }
 
-   void RunWhatIsQueued()
+   void RunQueuedWork()
    {
       SetSynchronizationContext(this);
       foreach(var work in _queue.GetConsumingEnumerable()) work();
